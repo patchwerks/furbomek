@@ -1326,3 +1326,12 @@ do not authorize merge or deployment.
   no UI screenshot re-review was needed. Final documentation-head checks and
   independent review remain pending. No merge, deployment, rights approval or
   live authority is claimed.
+
+- 2026-11-06T10:50:48Z (codex/13-proxy-error-hardening): Prepared issue 13's
+  separate bounded proxy error hardening: fixed non-sensitive provider/parser
+  errors, preserved successful metadata/audio contracts, and cancelled/terminated
+  failed streams without raw error disclosure. Added real-process regressions
+  and a server-only isolated Node 22/26 advisory workflow. Static syntax checks
+  passed; hosted execution and independent acceptance remain pending. See the
+  [candidate record](docs/operations/proxy-error-hardening-2026-11-06.md).
+  No dependency, live-operation, deployment or complete-production-security claim.
