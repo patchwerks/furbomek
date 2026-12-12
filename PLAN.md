@@ -1,6 +1,16 @@
 # Furb-o-Mek implementation plan
 
-Status: evidence-backed architecture baseline, robot checkpoint and media integration updated 2026-10-20
+Status: evidence-backed architecture baseline; direct head-drive decision and reference archive updated 2026-10-28. Head hardware/firmware are not installed or qualified.
+
+## Head-control decision, 2026-10-28
+
+The preferred build is now **existing Mega/RF -> onboard H-bridge -> existing two head-motor wires**, powered by the existing four-AA holder relocated onto the robot. Hermes stays on the PC. The yellow box, its buttons/speed potentiometer and long tether are removed from this path. No additional MCU/radio, head USB protocol, legacy-button emulation, original speech-chip control or exact Furby generation identification is required to implement basic coupled forward/reverse/stop/speed control.
+
+The existing Mega assumes the robot-local gateway role; the word "gateway" does not require buying another controller. Keep its local STOP, expiry and watchdog behavior, and extend those paths to the separately powered head. Current radio sequencing is not authentication; stronger link identity remains a separate autonomy gate. Current USB/RF chassis acceptance does not qualify head motion or unattended use.
+
+Adafruit DRV8833 #3297 remains the preferred current-limited prototype carrier. Its Amazon listing is unavailable as checked 2026-10-28. The genuine Adafruit TB6612 #2448 is an Amazon-stocked **conditional alternative**, not an equivalent current-limited board: use the manufacturer's 4.5 V minimum motor-supply guidance, verify current/duty, and add default-off standby bias because this carrier pulls STBY up. Final driver/fuse ratings remain dependent on actual motor and supply tests. Do not substitute an undocumented marketplace module from its chip name alone.
+
+See [direct-drive design and software contract](.schematics/08-head-direct-drive.md), [head-only procurement](FUNDING.md#head-only-remote-control-update-2026-10-28), [chassis reference dimensions](.schematics/07-chassis-reference-measurements.md), and [manufacturer and patent source index](.schematics/reference/README.md). The gothic cathedral is an optional removable facade over an internal battery/driver cradle, not a head-control dependency or part of the head-only budget.
 
 ## Current implementation checkpoint, 2026-10-18
 
@@ -84,7 +94,7 @@ Furb-o-Mek can be made to look and behave like a self-contained autonomous strea
 | Capability | Possible now? | What is missing |
 |---|---:|---|
 | Hermes controls walking/poses | Supported USB/RF bench slice accepted | Eight bounded actions implemented; floor/autonomous operation and guarded Wi-Fi actuation remain unqualified |
-| Hermes speaks through the stream and synchronizes the Furby face | Yes, with limitations | Digitize the two-button head controller; add position/homing feedback for repeatable expressions |
+| Hermes speaks through the stream and synchronizes the Furby face | Planned, not head-qualified | Add direct H-bridge control to the existing Mega/RF/MCP path; basic coupled motion needs no button emulation. Repeatable poses need feedback |
 | Hermes controls OBS and appears to self-stream | Yes | OBS scene contract, authenticated WebSocket worker, capture/audio routing, reconnect policy |
 | Live object/part recognition and segmentation overlays | Yes on the Omen-class GPU host | Camera, detector/segmenter pipeline, overlay renderer, latency benchmark |
 | Twitch/Kick streaming | Yes when RTMP credentials are available | Platform credentials and per-platform soak tests |
@@ -145,23 +155,15 @@ The working assumption from the carrier-board form factor and Freenove reference
 
 These parts do not provide a Linux-like OS. They run firmware, generally as a single program with interrupts and libraries. They cannot realistically run Hermes, an LLM, speech recognition, SAM-class vision, or OBS. Their correct long-term role is the robot's hardware abstraction and safety layer.
 
-### 2.4 Furby head control deck
+### 2.4 Direct drive of the two-wire head motor
 
-The yellow wired deck contains two external momentary controls, a speed potentiometer, and a reversible PWM DC-motor board with two `SRD-05VDC-SL-C` relays. It appears consistent with a common reversible motor-controller family, but the exact controller model and Furby generation are unconfirmed. The visible mechanism appears mechanically coupled rather than independently servo-controlled. The safest identity is “salvaged Furby-like head mechanism, externally driven through a reversible motor controller; most compatible with original 1998-era architecture.”
+The owner explicitly confirms that only two active conductors connect the yellow controller to the head, that eyes/ears/beak move together, and that the separate black holder supplies four AA cells. The supplied path photographs and reversing controller support a two-wire DC-motor drive of the coupled mechanism. This is sufficient to choose the direct-drive architecture without identifying the original Furby electronics. It does not establish motor current, loaded voltage, safe duty or cam position.
 
-Do **not** wire the ATmega directly to those button leads based only on photographs. First measure each lead relative to controller ground with the button released and pressed.
+Relocate the existing AA holder aboard the chassis; replace the yellow controller with a suitable H-bridge. The existing robot-mounted Mega drives logic inputs and a dedicated disable; motor current flows through the AA/H-bridge/motor circuit. Verify the shared logic reference; never tie the head and chassis battery positives together by assumption. No external yellow-box cable or human runtime control remains.
 
-Decision rule:
+The old button/relay/potentiometer characterization and isolated contact-emulation path is a fallback **only if the legacy PCB is retained**. Those measurements are not prerequisites for the replacement-driver path. Required replacement-path checks are supply/motor voltage and current, current-limited startup or equivalent controlled characterization, stopping/reversal, temperature, boot/reset and link-loss behavior. The source-level timer/STOP work is described in [sheet 08](.schematics/08-head-direct-drive.md).
 
-- If input topology, reference, voltage, or polarity is unknown, make no connection. After measuring, default to an optocoupler, PhotoMOS, or dry-contact relay rated for the measured signal.
-- An open-drain or transistor output is permitted only after a compatible shared reference and voltage/current levels are confirmed.
-- Never route motor current through the MCU.
-- Treat the controls only as legacy circuit inputs for characterization and autonomous electrical emulation; they are not retained as a human runtime interface.
-- Never permit both direction commands simultaneously.
-
-Timed pulses can produce early demonstrations, including mouth-like motion during speech, but they will accumulate positional error. Repeatable named expressions require a home/limit switch, Hall sensor, encoder, or a verified existing position signal.
-
-After characterization, remove the yellow enclosure, external cable, buttons, and knob from normal operation. Either mount the necessary PCB entirely inside the robot behind an electrically appropriate isolation/driver interface, or replace it with a measured driver. Both directions must default released on boot, reset, watchdog expiry, and link loss.
+Timed pulses provide coupled motion and approximate speech gestures. The H-bridge does not independently control eyes, ears and beak or add position feedback; repeatable named expressions need a separately qualified position/homing method.
 
 ### 2.5 Factory audio and speaker evidence
 
@@ -305,8 +307,8 @@ flowchart LR
   Policy --> Transport[Authenticated wireless bounded protocol]
   Transport --> MCU[Robot-mounted MCU/radio gateway + watchdog]
   MCU --> Legs[18 leg servos]
-  MCU --> HeadIF[Internal isolation / level / driver interface]
-  HeadIF --> Head[Internal head PCB or measured replacement driver]
+  MCU --> HeadIF[Onboard H-bridge with default-off disable]
+  HeadIF --> Head[Existing two-wire coupled head motor]
   Hermes -->|speech request| Voice
   Voice --> PCM[Timestamped PCM + speech/viseme events]
   PCM --> Character
@@ -336,7 +338,7 @@ stream.show_overlay(payload, ttl_ms)
 
 Do not expose raw serial, arbitrary GPIO, shell, OBS credentials, or unrestricted URL fetches to the model.
 
-“Isolated microcontroller gateway” means the **physical robot-mounted assembly**: a microcontroller, robot-side radio, independent watchdog, power conditioning, and an isolation/level-translation/protected-driver board. It is distinct from the offboard Linux embodiment-gateway service, which authenticates requests, applies semantic policy, and sends the bounded protocol. The robot-mounted gateway owns last-line TTL expiry, sequence rejection, head-direction interlock, and stop behavior even if every offboard process fails.
+The physical robot-mounted gateway role is now assigned to the **existing Mega and robot radio**, extended with protected motor drive and default-off head outputs. It is distinct from the offboard Linux embodiment-gateway service. A new MCU, radio or galvanic-isolation board is not automatically required. The proposed direct-drive interface is non-isolated and requires verified compatible logic/reference wiring. The robot-mounted firmware owns final TTL expiry, sequence rejection, reversal interlock and STOP even if every offboard process fails.
 
 ### 4.2 Four-plane authority boundary
 
@@ -445,7 +447,7 @@ Required invariants:
 
 - `STOP` is local, unconditional, idempotent, and higher priority than every other command.
 - Every motion command has a short TTL; movement never depends on a later stop command arriving.
-- Loss of agent, gateway, Wi-Fi, serial, or heartbeat returns the robot to a defined neutral posture.
+- Loss of agent, gateway, Wi-Fi, serial or heartbeat stops locally into the qualified safe output state. A head return-to-pose movement is not assumed without position feedback.
 - The MCU rejects unknown protocol versions, illegal ranges, conflicting head directions, and stale sequence numbers.
 - Physical e-stop removes actuator power without depending on Linux, network, or the model.
 - Public messages and on-chain events can request actions but never bypass policy.
@@ -880,22 +882,22 @@ radio and an OS-enforced Hermes serial sandbox are not established by this run.
 Keep those gates open; do not redo preservation or demand new tools as a
 substitute for already recorded evidence.
 
-### Phase 3 — Digitize and instrument the Furby head
+### Phase 3 — Add direct onboard head drive
 
 Deliverables:
 
-- measured head-controller schematic and button truth table;
-- isolated two-channel button-emulation interface;
-- yellow external deck removed after characterization; any retained PCB mounted inside the robot with no external cable/control authority;
-- legacy control inputs driven only by the robot-mounted gateway, with no human runtime button or knob operation;
-- non-blocking forward/reverse/stop firmware commands;
-- home/position sensing decision and calibration tool.
+- record the two-wire motor and four-AA observations, then qualify supply/current/duty for a suitable H-bridge;
+- mount the retained AA holder and driver inside the robot; retire the yellow deck and external tether;
+- reserve PWM resources explicitly and add non-blocking bounded forward/reverse/stop/speed actions to Mega firmware, RF framing and Hermes MCP;
+- keep head-only actions independent of leg-bank arming; extend STOP/DISARM/reset/expiry to hardware PWM and head-driver disable;
+- qualify default-off behavior and separate head-power isolation, with no human runtime buttons or dial;
+- separate basic open-loop gestures from later repeatable-expression position feedback. Legacy button emulation is fallback work, not a mandatory first phase.
 
 Acceptance:
 
 - direction outputs cannot overlap electrically or in firmware;
 - timeout returns both outputs to released state;
-- 1,000 repeated cycles do not accumulate unsafe travel or heat;
+- repeated operation at the intended duty stays within qualified travel/current/temperature limits; repeatable absolute facial poses are a separate feedback milestone;
 - independent actuator cutoff works when Linux/Hermes are off;
 - boot, reset, radio loss, and watchdog expiry leave both head directions released.
 
@@ -1086,9 +1088,9 @@ list retains the broader full-autonomy dependencies, not an unchecked restart.
 3. Photograph controller silkscreen/MCU and connectors with plug-in radios removed; identify WLAN/remote-radio chipsets rather than assuming ESP8266/nRF24; archive selected photos under `docs/hardware/evidence/` at web-sized resolution.
 4. Locate the actual robot firmware or establish a clean, licensed baseline from hardware behavior and public documentation.
 5. Bench-test stock USB/Wi-Fi movement with the robot supported and an independent power cut.
-6. Measure the red/green head-button voltages and continuity before designing the interface.
+6. Qualify the two-wire motor/AA supply for direct H-bridge drive. Button/potentiometer measurements are needed only if retaining the old controller.
 7. Implement the protocol simulator, then the offboard gateway service, robot-mounted MCU/radio gateway, and Hermes MCP wrapper.
-8. Add head control only after the leg-control watchdog and contract tests pass; then internalize or replace the head PCB and remove the external yellow deck/cable/controls from runtime.
+8. Extend the existing Mega/RF/MCP path with head-only actions and head STOP/disable behavior, qualify it on the supported bench, and remove the external yellow deck/tether. No additional MCU/radio or original Furby generation identification is inherently required.
 9. Pin and qualify jabberWERK as the sole STT/TTS/STS/voice/DSP plane; establish one jabberWERK/OBS/avatar/local-playback timing path and use the existing external camera before embedded-camera work.
 10. Bring up the broker, OBS/A2UI HUD, avatar failover, and recovery tests before adding public community automation.
 11. Qualify one C922x/Kinect v2 capture path, then run **all three** §6.3.1 visual-effects trials in order and compare their recorded OBS outputs; run the tandem trial and document the renderer ADR before committing to a production effects stack.

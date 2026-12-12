@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-10-19",
+  "updated_on": "2026-10-28",
   "maintenance": {
     "protocol": "docs/operations/robot-wired-maintenance.md",
     "latest_software_record": "docs/operations/robot-stop-ack-2026-10-18.md",
@@ -56,7 +56,39 @@
         },
         "precaution": "Motor power off during inspection; do not force powered joints or run repeated startup/gait tests against possible binding/stall"
       }
-    ]
+    ],
+    "chassis_reference_geometry": {
+      "recorded_on": "2026-10-28",
+      "status": "derived from official scaled alignment drawing, not measured installed upper plate",
+      "source": ".schematics/reference/freenove/CalibrationGraph-for-V3.pdf",
+      "source_commit": "1596c5ffe07a262fa7dc6d0189de6c2321270278",
+      "scale_bar_mm": 90,
+      "render_width_px": 1500,
+      "approx_scale_bar_px": 455,
+      "approx_outline_px": [
+        572,
+        581
+      ],
+      "derived_outline_mm": [
+        113.1,
+        114.9
+      ],
+      "rounded_body_envelope_mm": [
+        115,
+        115
+      ],
+      "planning_range_per_axis_mm": [
+        110,
+        120
+      ],
+      "owner_clear_area": "About half clear; contoured facade may overlap back of head and most chassis except partly covered front corners",
+      "rear_half_bounding_estimate_mm": [
+        115,
+        57
+      ],
+      "limits": "Chassis alignment/bottom outline is not a precise upper-plate cut/hole pattern. Cutouts, leg/head sweep, AA-holder cavity, installed height, center of gravity and payload not established",
+      "evidence": ".schematics/07-chassis-reference-measurements.md"
+    }
   },
   "motion_controller": {
     "board_model": "Freenove robot motion controller",
@@ -205,7 +237,7 @@
     "evidence": "docs/operations/hermes-robot.md"
   },
   "head": {
-    "mechanism": "Furby-like coupled mechanism; generation unconfirmed",
+    "mechanism": "Two-wire motor drive of coupled eyes/ears/beak mechanism, owner-confirmed; original generation unconfirmed",
     "separate_control_device": {
       "status": "Observed legacy yellow head-control deck; distinct from the Freenove chassis movement handheld",
       "documented_elements": "Red/green momentary controls, speed potentiometer, reversible PWM motor board, two SRD-05VDC-SL-C relays and cable to head mechanism",
@@ -215,14 +247,42 @@
       "identity_limit": "If the device being inspected differs from the documented yellow deck, identify it separately. Do not assign the chassis handheld's ATmega328P/USB bridge identity or firmware to it",
       "next_gate": "With head motor power isolated, identify any actual USB data connector and controller before host enumeration/probing; a USB-shaped connector may be power-only. Preserve any supported firmware before writes, characterize protocol and independently bounded STOP/interlocks before actuation",
       "scope": "A verified temporary host-to-head bridge may support controlled bench integration. Final normal operation remains untethered with the retained measured PCB internalized or replaced; no requirement for human button operation",
-      "no_changes": "No head USB connection, electrical measurement, firmware write, wire attachment or movement was performed in this software slice"
+      "no_changes": "No head USB connection, electrical measurement, firmware write, wire attachment or movement was performed in this software slice",
+      "preferred_path_note": "Historical USB/button characterization applies only if retaining the legacy yellow PCB. It is not a prerequisite for the selected replacement-motor-driver architecture."
     },
     "electrical_interface_measured": false,
     "driver_pin_map": null,
     "motor_current": null,
     "travel_limits": null,
     "speaker_impedance": null,
-    "evidence": ".schematics/03-head-actuation-control-deck.md and .schematics/05-furby-audio-mechanism.md"
+    "evidence": ".schematics/03-head-actuation-control-deck.md and .schematics/05-furby-audio-mechanism.md",
+    "owner_clarification": {
+      "recorded_on": "2026-10-28",
+      "source": "Owner statements and six traced-path photographs in this conversation; earlier research synthesis dated 2026-10-24",
+      "active_head_conductors": 2,
+      "supply": "Existing separate black four-AA holder supplies external yellow controller",
+      "movement": "Eyes, ears and beak move together; blue potentiometer varies speed",
+      "status": "operator-confirmed/photo-supported, not electrical measurement",
+      "limits": "AA chemistry, exact motor part/current, waveform, safe duty and position feedback unmeasured"
+    },
+    "preferred_build": {
+      "decided_on": "2026-10-28",
+      "status": "proposed, not installed or head-qualified",
+      "path": "Existing PC Hermes/MCP -> existing USB/RF bridge -> existing robot Mega -> onboard H-bridge -> existing two motor wires",
+      "power": "Relocate existing four-AA holder onboard; keep head motor power separate from chassis battery positive",
+      "not_required": [
+        "additional MCU/radio",
+        "head USB discovery",
+        "button-emulation interface",
+        "digital potentiometer",
+        "factory speech electronics",
+        "exact original Furby generation for basic motor drive"
+      ],
+      "preferred_prototype": "Adafruit DRV8833 #3297, current-limited; Amazon exact listing unavailable on 2026-10-28",
+      "amazon_alternative": "Adafruit TB6612 #2448, conditional on supply/current qualification and default-off standby modification; no adjustable motor current limit",
+      "safety": "Extend local STOP/DISARM/reset/expiry to head PWM and dedicated disable; head-only action must not arm legs",
+      "evidence": ".schematics/08-head-direct-drive.md"
+    }
   },
   "power": {
     "operator_charging_arrangement": "2026-10-19 clarification: removable batteries charge in a separate container outside the robot. Downtime software maintenance does not imply a charger is attached to the robot",

@@ -42,6 +42,14 @@ toolchain. Never describe an artifact as preserving the installed gait release:
 the installed application release is unknown. The package preserves the
 pinned vendor reference gait source through a reproducible overlay only.
 
+When a change alters movement phases, trajectory, cadence, or measured
+physical behavior, update the matching
+[numbered movement schematic](../../.schematics/movements/README.md)
+and phase data in the same change. Use the imagegen skill for the updated
+illustration, then verify its phase order, joint roles, foot contact and
+directions against the actual targets and camera evidence. Treat the
+illustration and measurements as documentation of the exact tested scope.
+
 Normal DISARM must quiesce hardware before ACK and may resume only through exact
 next global sequence plus changed session ID. It never clears Fault. Emergency
 STOP, parser faults and expired deadlines stay reset-only. Save/restore only

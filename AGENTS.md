@@ -115,6 +115,8 @@ hardware evidence, not an invented `CONTEXT.md` or ADR tree. See
 
 ## Autonomous runtime topology
 
+- Preferred head build, 2026-10-28: existing Mega/RF plus an onboard H-bridge and existing four-AA holder; see `.schematics/08-head-direct-drive.md`. The gateway is a safety role fulfilled by existing robot hardware, not an automatic second MCU/radio purchase. Legacy button emulation is fallback work only. Head actions remain proposed, not deployed.
+
 - Normal operation is untethered from both the handheld movement remote and the yellow facial-control box. Neither retains external cable or runtime authority.
 - No person operates a legacy button or speed knob during runtime. Legacy inputs may be characterized and then emulated electrically.
 - The yellow box may be removed after reverse-engineering. A useful PCB may remain only if mounted inside the robot and driven through a measured, protected interface.

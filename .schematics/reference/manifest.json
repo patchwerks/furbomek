@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "freenove/FNM0019B-V3.1-controller.pdf",
+      "source_archive": "docs/hardware/vendor/freenove/schematics/FNM0019B_Freenove Crawling Robot Controller V3.1_Schematic.pdf",
+      "url": "https://raw.githubusercontent.com/Freenove/Freenove_Hexapod_Robot_Kit/1596c5ffe07a262fa7dc6d0189de6c2321270278/Hardware/FNM0019B_Freenove%20Crawling%20Robot%20Controller%20V3.1_Schematic.pdf",
+      "classification": "vendor V3/V3.1 reference; installed V3.1 silkscreen confirmed; no electrical acceptance inferred",
+      "sha256": "39e5efe1e242a4152b9642f6f18583a2f30071474cdf620b7a14a296225a80fd",
+      "bytes": 643818,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "freenove/CalibrationGraph-for-V3.pdf",
+      "source_archive": "docs/hardware/vendor/freenove/calibration/CalibrationGraph_for_V3.pdf",
+      "url": "https://raw.githubusercontent.com/Freenove/Freenove_Hexapod_Robot_Kit/1596c5ffe07a262fa7dc6d0189de6c2321270278/CalibrationGraph_for_V3.pdf",
+      "classification": "vendor V3/V3.1 reference; installed V3.1 silkscreen confirmed; no electrical acceptance inferred",
+      "sha256": "6aa42f67c1e099eb53379a5ae0a64a19a4d86c6c9292026170601d38b52c3da0",
+      "bytes": 71613,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "freenove/Tutorial-for-V3.pdf",
+      "source_archive": "docs/hardware/vendor/freenove/manuals/Tutorial_for_V3.pdf",
+      "url": "https://raw.githubusercontent.com/Freenove/Freenove_Hexapod_Robot_Kit/1596c5ffe07a262fa7dc6d0189de6c2321270278/Tutorial_for_V3.pdf",
+      "classification": "vendor V3/V3.1 reference; installed V3.1 silkscreen confirmed; no electrical acceptance inferred",
+      "sha256": "3d644a4913d6e17d064e11774661cdb5891ce083b721267acebe23cdc512bf02",
+      "bytes": 5324334,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "freenove/AboutBattery-for-V3.pdf",
+      "source_archive": "docs/hardware/vendor/freenove/battery/AboutBattery_for_V3.pdf",
+      "url": "https://raw.githubusercontent.com/Freenove/Freenove_Hexapod_Robot_Kit/1596c5ffe07a262fa7dc6d0189de6c2321270278/AboutBattery_for_V3.pdf",
+      "classification": "vendor V3/V3.1 reference; installed V3.1 silkscreen confirmed; no electrical acceptance inferred",
+      "sha256": "899fa32fe1bb68c7d9b57fb0dfaf6788ef5190e9fcb367bda17aba7fe4ce41ef",
+      "bytes": 340493,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "freenove/TroubleShooting.pdf",
+      "source_archive": "docs/hardware/vendor/freenove/troubleshooting/TroubleShooting.pdf",
+      "url": "https://raw.githubusercontent.com/Freenove/Freenove_Hexapod_Robot_Kit/1596c5ffe07a262fa7dc6d0189de6c2321270278/TroubleShooting.pdf",
+      "classification": "vendor V3/V3.1 reference; installed V3.1 silkscreen confirmed; no electrical acceptance inferred",
+      "sha256": "482a250941593d1c1549f0bdecb0c05c7d8c928942ad27c110053c51bd7581a0",
+      "bytes": 251224,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "freenove/LICENSE.txt",
+      "source_archive": "docs/hardware/vendor/freenove/upstream/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/Freenove/Freenove_Hexapod_Robot_Kit/1596c5ffe07a262fa7dc6d0189de6c2321270278/LICENSE.txt",
+      "classification": "vendor V3/V3.1 reference; installed V3.1 silkscreen confirmed; no electrical acceptance inferred",
+      "sha256": "6f0ad05bd210c96bf7541c7fe9d117dab0542613594a3aa4d22c8a28a0a7b105",
+      "bytes": 19499,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "furby-patent-family/US6149490.pdf",
+      "url": "https://patentimages.storage.googleapis.com/3b/a5/02/056427284106a1/US6149490.pdf",
+      "classification": "patent-described mechanism family; exact installed head generation unconfirmed",
+      "sha256": "7ff1d23767a54ee323ee3a0711aa9b75e3651631765290c7e198c95152ba2dd4",
+      "bytes": 4102703,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "furby-patent-family/US6497607.pdf",
+      "url": "https://patentimages.storage.googleapis.com/06/78/60/223c7b97fc94f6/US6497607.pdf",
+      "classification": "patent-described mechanism family; not an installed-unit wiring drawing",
+      "sha256": "1ee6ce495a744b7907c09fdf2b6f1f54dd886fc19e88026565b96ac93445d230",
+      "bytes": 4128447,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "furby-patent-family/US6544098.pdf",
+      "url": "https://patentimages.storage.googleapis.com/82/75/e2/13a4a9268abff4/US6544098.pdf",
+      "classification": "patent-described motor/audio architecture; not proof factory electronics are retained",
+      "sha256": "e6b2b9b9f39cdce9bf41186eade2991dab6f58e0ee2f03e0a2cf6f4d0bb2575f",
+      "bytes": 3954733,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "components/ESP8266EX-datasheet.pdf",
+      "url": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
+      "classification": "observed ESP8266EX chipset; module wiring remains board-specific",
+      "sha256": "3a038e2fd3040ad06d95d41b16afc8292090339e9f8e728ce46a83db439cecf1",
+      "bytes": 1244466,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "components/ATmega2560-family-datasheet.pdf",
+      "url": "https://ww1.microchip.com/downloads/en/devicedoc/atmel-2549-8-bit-avr-microcontroller-atmega640-1280-1281-2560-2561_datasheet.pdf",
+      "classification": "ATmega2560 bootloader-reported identity; applicable manufacturer family datasheet",
+      "sha256": "89db28704377bf06f9bbf3006048e1a5e320a8865616c626234b38bb06c86b02",
+      "bytes": 8823111,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "components/DRV8833-datasheet.pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/drv8833.pdf",
+      "classification": "proposed driver only, not installed",
+      "sha256": "3e400e333f08f1b93ec99a2d52a6af2a864e88462cc892282208548d9e9f0de4",
+      "bytes": 1009440,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "components/Adafruit-3297-guide.pdf",
+      "url": "https://cdn-learn.adafruit.com/downloads/pdf/adafruit-drv8833-dc-stepper-motor-driver-breakout-board.pdf",
+      "classification": "proposed carrier only, not installed",
+      "sha256": "502e96641a15052af8aa905cd5be3a8db4609c2924f09db4c26b5356b944bfdc",
+      "bytes": 2844506,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "components/Adafruit-2448-guide.pdf",
+      "url": "https://cdn-learn.adafruit.com/downloads/pdf/adafruit-tb6612-h-bridge-dc-stepper-motor-driver-breakout.pdf",
+      "classification": "Amazon alternative carrier/chip, not installed or qualified",
+      "sha256": "baf9897802f4a6c6dfb525fd3ba2af8a9745d21aaae8f335410e307fdf2912c7",
+      "bytes": 1690804,
+      "archived_on": "2026-10-28"
+    },
+    {
+      "path": "components/TB6612FNG-datasheet.pdf",
+      "url": "https://www.adafruit.com/datasheets/TB6612FNG_datasheet_en_20121101.pdf",
+      "classification": "Amazon alternative carrier/chip, not installed or qualified",
+      "sha256": "a9ed019e0583012c6d49426826980aed548f3d439e58c30827667ad81b756d93",
+      "bytes": 364305,
+      "archived_on": "2026-10-28"
+    }
+  ],
+  "unfetched": []
+}

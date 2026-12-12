@@ -1,5 +1,7 @@
 # Sheet 04 — Control path blueprint
 
+**2026-10-28 correction:** Eight bounded chassis actions already passed the recorded USB/RF bench slice. The proposed head extension is PC Hermes/MCP -> USB handheld/RF bridge -> existing robot Mega -> onboard H-bridge -> two motor wires. No cable returns from head to handheld; no person operates runtime controls. Head actions remain unimplemented. Older new-gateway/authenticated-link labels below are architectural goals, not deployment evidence. [Sheet 08](08-head-direct-drive.md) is authoritative for the new head path.
+
 Companion image: [04-control-path-blueprint.png](./04-control-path-blueprint.png)
 
 ## Purpose
@@ -10,16 +12,16 @@ Define control authority, failure containment, and the transition from legacy co
 
 | Path | Status | Runtime authority |
 |---|---|---|
-| Handheld remote -> robot wireless module -> motion controller | Legacy/reference | None in final normal operation |
+| PC USB -> handheld electronics/RF -> guarded robot Mega | Existing eight-action supported chassis path; head extension proposed | Electronic bridge only; no human button/knob authority |
 | Yellow box/buttons/knob -> head motor | Legacy/observed | None in final normal operation |
 | Stock USB/WLAN development path | Reference/bench | Characterization and controlled development only |
 | Offboard Linux gateway service -> authenticated wireless link | Proposed | Validates semantic requests, identity, schema, mode, rate, lease |
-| Robot-mounted MCU/radio + isolation/driver board | Proposed physical gateway | Final local authority for watchdog, TTL, interlock, stop, and translation |
+| Existing Mega/radio + proposed onboard H-bridge | Existing local control role; head extension unqualified | Local TTL, interlock, STOP, PWM and driver disable |
 | Internal motion/head controller links | Proposed/measured later | Short, enclosed, serviceable; no external legacy control cable |
 
 ## Command lifecycle
 
-1. Hermes requests a named action such as `walk(forward, 0.2, 300 ms)`.
+1. Hermes requests a named qualified action; new head-action names/presets must be implemented before they are exposed as tools. Do not interpret this document as a currently runnable head command or arbitrary speed/duration API.
 2. The offboard service validates identity, schema, policy, state, rate, mode, and lease.
 3. The authenticated wireless protocol carries a version, sequence, action bounds, TTL, and integrity protection.
 4. The robot-mounted gateway revalidates, acknowledges, and translates the action to local high-level motion/head commands.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-10-18",
+  "updated_on": "2026-10-28",
   "pending_deployment": {
     "date": "2026-10-18",
     "status": "STOP ACK routing fixed and software-tested; NOT FLASHED. active_deployment remains authoritative for installed images",
@@ -423,5 +423,12 @@
       "safety": "No serial access or device writes this stage. Physical cutoff, gait adapter, authenticated freshness, watchdog reset and HIL remain unqualified",
       "rollback": "No installed firmware change. Remove/revert project source commits if needed; preserve original private flash/EEPROM backups and unrelated media changes"
     }
-  ]
+  ],
+  "head_integration_plan": {
+    "recorded_on": "2026-10-28",
+    "status": "documentation only; no source implementation, flash, EEPROM change, reset or hardware test",
+    "design": ".schematics/08-head-direct-drive.md",
+    "remaining": "Head MCP/frame actions, explicit timer reservation, head-only arming, dedicated disable and PWM shutdown on STOP/DISARM/reset/expiry",
+    "installed_image_unchanged": true
+  }
 }

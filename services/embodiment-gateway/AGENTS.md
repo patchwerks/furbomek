@@ -19,6 +19,11 @@ serial, GPIO, reset or arbitrary actuator operations as model tools.
 - Keep private endpoint settings, full Hermes configuration, credentials, live
   camera frames, logs and `.venv` outside project Git. The Chezmoi overlay owns
   only its marked `mcp_servers.furbomek` entry and preserves unrelated text.
+- When action mappings, timing or movement tests change depicted behavior,
+  update the relevant [movement schematic](../../.schematics/movements/README.md)
+  and use the imagegen skill to generate or revise its numbered phase plate.
+  Verify against the actual firmware and recorded motion before updating the
+  plate's evidence scope.
 
 ## Guard serial adapter
 

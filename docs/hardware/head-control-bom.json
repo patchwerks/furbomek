@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-10-28",
+  "currency": "USD",
+  "status": "Amazon-only conditional prototype basket; not physically qualified",
+  "items": [
+    {
+      "item": "Adafruit TB6612 #2448",
+      "asin": "B00VY32VU4",
+      "url": "https://www.amazon.com/dp/B00VY32VU4",
+      "retail_pack_quantity": 1,
+      "price_cents": 1158,
+      "stock_observed": "in stock",
+      "offer": "one-time/new; no subscription discount"
+    },
+    {
+      "item": "ELEGOO signal jumper kit",
+      "asin": "B01EV70C78",
+      "url": "https://www.amazon.com/dp/B01EV70C78",
+      "retail_pack_quantity": 1,
+      "price_cents": 698,
+      "stock_observed": "in stock",
+      "offer": "one-time/new; no subscription discount"
+    },
+    {
+      "item": "ELEGOO resistor kit",
+      "asin": "B072BL2VX1",
+      "url": "https://www.amazon.com/dp/B072BL2VX1",
+      "retail_pack_quantity": 1,
+      "price_cents": 999,
+      "stock_observed": "in stock",
+      "offer": "one-time/new; no subscription discount"
+    },
+    {
+      "item": "BOJACK fuse/holder kit",
+      "asin": "B0813Q4S6P",
+      "url": "https://www.amazon.com/dp/B0813Q4S6P",
+      "retail_pack_quantity": 1,
+      "price_cents": 1199,
+      "stock_observed": "in stock",
+      "offer": "one-time/new; no subscription discount"
+    },
+    {
+      "item": "Eventronic heat-shrink kit",
+      "asin": "B072PCQ2LW",
+      "url": "https://www.amazon.com/dp/B072PCQ2LW",
+      "retail_pack_quantity": 1,
+      "price_cents": 699,
+      "stock_observed": "in stock",
+      "offer": "one-time/new; no subscription discount"
+    },
+    {
+      "item": "LOCKLOCK mixed nylon ties",
+      "asin": "B0CSXGZXM8",
+      "url": "https://www.amazon.com/dp/B0CSXGZXM8",
+      "retail_pack_quantity": 1,
+      "price_cents": 449,
+      "stock_observed": "in stock",
+      "offer": "one-time/new; no subscription discount"
+    }
+  ],
+  "subtotal_cents": 5202,
+  "excludes": [
+    "tax/shipping",
+    "assembly tools/solder access",
+    "cathedral",
+    "custom printed mount",
+    "additional power wire if existing leads fail inspection"
+  ],
+  "reuse": [
+    "four-AA holder and cells",
+    "head motor leads and adequate power wiring",
+    "Mega and RF",
+    "PC USB/RF bridge"
+  ],
+  "preferred_current_limited_carrier": {
+    "item": "Adafruit DRV8833 #3297",
+    "amazon_url": "https://www.amazon.com/dp/B01MFE1CZU",
+    "amazon_stock": "currently unavailable",
+    "manufacturer_reference_price_cents": 595,
+    "manufacturer_price_is_amazon_quote": false
+  }
+}
