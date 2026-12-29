@@ -1301,3 +1301,28 @@ do not authorize merge or deployment.
 - 2026-11-06T09:47:10Z: PR 50 merged at `2026-11-06T09:44:01Z` into accepted main `63184419ab5c5437ffc37028ba7829ae53c4f289` after exact-head approval. Prepared a separate issue 13 [CI cleanup candidate](docs/operations/ci-qualification-cleanup-2026-11-06.md): preserve the historical Nuxt/Nitro comparison as manual-only and restore regular viewer admission to exact accepted root/server manifests and locks. Runtime qualification and independent acceptance of the cleanup remain pending; future dependency changes still need separate reviewed admission. PR 51 remains separate and unmerged. Glob/minimatch residuals, the narrow deepmerge disposition and unresolved prior picker-timeout cause remain unchanged. No deployment, issue closure, advisory dismissal or new risk acceptance.
 
 - 2026-11-06T09:55:56Z: CI cleanup source `ffb2e6c8042172657d9fc7c7816494049a817f87` passed ten automatic PR checks and the separate two-job manual historical comparator. Viewer run 42197933777 passed 66 units per Node, 16-file clean lint, negative type control/restoration and all four 43-case browser configurations against accepted enforcement `63184419ab5c5437ffc37028ba7829ae53c4f289`. Manual run 42197971669 passed against historical `6d829351c305a56fb8104469446ae574a07dec7b` with the exact persisted lock and unchanged rule/direct-version gates. The [source evidence and four verified artifact digests](docs/operations/ci-qualification-cleanup-2026-11-06.md#artifact-provenance-and-final-head-boundary) retain npm audit residuals, the Node 26 esbuild warning and unresolved picker cause. No CSP/console absence or new visual review is claimed. Final documentation-head automatic checks and independent PR 52 acceptance remain pending; no merge, deployment, issue closure or new risk acceptance.
+
+- 2026-11-06: Prepared issue 32 browser-only companion validation on accepted
+  `63184419ab5c5437ffc37028ba7829ae53c4f289`: bounded synchronous input snapshots,
+  unchanged strict parsers, native Web Crypto exact-byte SHA-256 and frozen branded
+  results. Added wrapper tests and a separate ten-case Chromium/Firefox harness;
+  existing viewer checks and enforcement baseline are preserved. See the
+  [preparation record](docs/operations/browser-metadata-2026-11-06.md). Only static
+  syntax is checked locally; hosted qualification and independent review remain
+  pending. No UI wiring, merge, deployment, rights approval or live authority.
+
+- 2026-11-06T10:57:06Z: Issue 32 / PR 53 source
+  `7350419b5585a6379d90c84d3a7f658352536e61` passed all 14 source checks:
+  [metadata run 42205915021](https://github.com/patchwerks/furbomek/actions/runs/42205915021)
+  passed 94/94 tests per Node runtime with zero failures/skips, while
+  [viewer run 42205915244](https://github.com/patchwerks/furbomek/actions/runs/42205915244)
+  attempt 1 passed 66 viewer units per runtime and all four Chromium/Firefox
+  configurations, each retaining 43 existing viewer cases plus ten separately
+  recorded native metadata cases. The coordinator verified exact source,
+  enforcement revision, official artifact hashes and empty recorded
+  outbound/blocked/error arrays. See the
+  [source qualification record](docs/operations/browser-metadata-2026-11-06.md#observed-source-qualification--2026-11-06t105706z).
+  The unconsumed declaration remains outside viewer typecheck qualification;
+  no UI screenshot re-review was needed. Final documentation-head checks and
+  independent review remain pending. No merge, deployment, rights approval or
+  live authority is claimed.
