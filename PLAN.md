@@ -1351,3 +1351,10 @@ do not authorize merge or deployment.
   This documentation-only follow-up preserves qualified application/test/workflow
   and dependency bytes. Final-head checks and independent PR 54 acceptance remain
   pending; no live provider, production-security, merge or deployment claim.
+
+- 2026-12-29: Rebased PR 54 onto current main, keeping both changelog tails in
+  order. Fixed the three root ESLint errors in `server/tts-proxy.js` without
+  disabling rules, and limited successful audio header forwarding to
+  `content-type`. Added regressions proving `set-cookie` and `x-request-id` are
+  not forwarded on successful upstream responses. Independent re-review remains
+  pending; no merge or deployment.

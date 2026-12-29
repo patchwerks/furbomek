@@ -86,7 +86,9 @@ failure, partial-content success, staged-header failure, large-chunk backpressur
 client disconnect both during fetch and during streaming, cancellation and
 same-process recovery. Rejected bodies are instrumented to detect JSON parsing;
 response headers/body and captured stdout/stderr are checked for sentinel leaks.
-Successful audio headers and successful metadata fields retain their contract.
+Successful audio forwards only `content-type`; other upstream headers such as
+`set-cookie` and `x-request-id` are not copied. Successful metadata fields retain
+their contract.
 
 Run only on disposable credential-free workers: use the new advisory
 `proxy-error-qualification.yml` workflow for accepted-proxy, lifecycle-disabled
@@ -97,3 +99,5 @@ binding, authentication, timeouts, retries, devices or deployment.
 
 - 2026-11-06T10:50:48Z (codex/13-proxy-error-hardening): Appended error-boundary
   test scope and pending qualification; preserved prior dependency evidence.
+- 2026-12-29: Added successful-response header allowlist coverage for
+  `content-type` and non-forwarded `set-cookie` / `x-request-id`.

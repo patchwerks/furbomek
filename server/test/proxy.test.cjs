@@ -209,14 +209,36 @@ for (const mode of ['disconnect', 'large-disconnect']) test(`${mode} cancels pro
   noLeak(proxy, {});
 });
 
-test('successful audio retains partial status and content headers', { timeout: 6000 }, async t => {
+test('successful audio retains partial status and content-type only', { timeout: 6000 }, async t => {
   const proxy = await startProxy(t, 'success206');
   const response = await request(proxy, routeOptions('/proxy/playht/stream'));
   assert.equal(response.status, 206);
   assert.equal(response.body, 'RIFF-fixture-audio');
-  assert.equal(response.headers['content-length'], '18');
-  assert.equal(response.headers['content-range'], 'bytes 0-17/18');
+  assert.equal(response.headers['content-type'], 'audio/wav');
+  assert.equal(response.headers['content-range'], undefined);
+  assert.equal(response.headers['set-cookie'], undefined);
+  assert.equal(response.headers['x-request-id'], undefined);
 });
+
+for (const route of routes) {
+  test(`${route} successful responses forward only content-type`, { timeout: 6000 }, async t => {
+    const proxy = await startProxy(t, 'success-headers');
+    const response = await request(proxy, routeOptions(route));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers['set-cookie'], undefined);
+    assert.equal(response.headers['x-request-id'], undefined);
+    assert.equal(response.headers['x-provider-secret'], undefined);
+    if (route.endsWith('/stream')) {
+      assert.equal(response.headers['content-type'], 'audio/wav');
+      assert.equal(response.body, 'RIFF-fixture-audio');
+    } else {
+      assert.match(String(response.headers['content-type']), /application\/json/);
+      assert.equal(JSON.parse(response.body).fixture, true);
+    }
+    noLeak(proxy, response);
+    await remainsResponsive(proxy);
+  });
+}
 
 for (const [headers, body, status, error] of [
   [{ 'content-type': 'application/json' }, '{"fixture-secret-token":', 400, 'Invalid JSON request body.'],

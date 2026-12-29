@@ -19,7 +19,9 @@ cancelled without parsing, and their headers are not forwarded. Invalid,
 non-integer, informational and unhandled redirect statuses fail closed as 502.
 Successful metadata JSON remains unchanged, including any provider-defined fields.
 
-Successful audio retains bytes, status and provider headers. The reader pump
+Successful audio retains bytes, status and only the allowlisted `content-type`
+header. Other upstream headers, including `set-cookie` and `x-request-id`, are
+not forwarded. The reader pump
 waits for its first read before staging headers, observes response backpressure,
 and cancels its reader on client disconnect, including a client that disconnected
 while fetch was pending. Errors before headers are sent return the fixed 502;
@@ -136,3 +138,17 @@ no merge or deployment was performed.
 - 2026-11-06T10:56:23Z (codex/13-proxy-error-hardening): Appended verified
   first-attempt source qualification, artifact provenance and remaining final-head
   and independent acceptance gates; preserved original preparation history.
+
+## Review follow-up, 2026-12-29
+
+Rebased onto current main and kept both PLAN changelog tails. Root `eslint .`
+now reports no errors in `server/tts-proxy.js`: cancel helpers handle synchronous
+and rejected cancellation, and the Express error handler delegates with `next`
+when headers are already sent. Successful audio forwards only `content-type`.
+New proxy tests assert that `set-cookie`, `x-request-id` and other non-allowlisted
+upstream headers are absent on successful metadata and audio responses. Error
+redaction is unchanged. Fresh hosted qualification and independent review remain
+pending.
+
+- 2026-12-29: Recorded the lint, header-allowlist and rebase follow-up; retained
+  independent acceptance and no-merge/no-deployment gates.

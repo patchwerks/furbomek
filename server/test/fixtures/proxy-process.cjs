@@ -49,8 +49,24 @@ global.fetch = async (url, options) => {
     headers: { 'content-type': 'audio/wav' },
   });
   if (mode === 'success206') return new Response(Buffer.from('RIFF-fixture-audio'), {
-    status: 206, headers: { 'content-type': 'audio/wav', 'content-length': '18', 'content-range': 'bytes 0-17/18' },
+    status: 206, headers: {
+      'content-type': 'audio/wav', 'content-length': '18', 'content-range': 'bytes 0-17/18',
+      'set-cookie': 'session=fixture-secret-token', 'x-request-id': 'provider-request-id',
+    },
   });
+  if (mode === 'success-headers') {
+    const extra = {
+      'set-cookie': 'session=fixture-secret-token',
+      'x-request-id': 'provider-request-id',
+      'x-provider-secret': hostile,
+    };
+    if (url.endsWith('/stream')) {
+      return new Response(Buffer.from('RIFF-fixture-audio'), {
+        status: 200, headers: { 'content-type': 'audio/wav', ...extra },
+      });
+    }
+    return Response.json({ fixture: true, url }, { headers: extra });
+  }
   if (url.endsWith('/stream')) {
     return new Response(Buffer.from('RIFF-fixture-audio'), { status: 200, headers: { 'content-type': 'audio/wav' } });
   }

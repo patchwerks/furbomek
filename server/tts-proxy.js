@@ -24,22 +24,43 @@ function upstreamStatus(response) {
   return status;
 }
 
+function cancelQuietly(cancelable) {
+  // Cancellation is best-effort: the client already gets a fixed local error
+  // or a terminated incomplete stream, and cancel() may throw or reject.
+  try {
+    Promise.resolve(cancelable?.cancel?.()).catch(() => undefined);
+  } catch (cancelError) {
+    void cancelError;
+  }
+}
+
 function rejectUpstream(response, res) {
   const status = upstreamStatus(response);
   if (status < 300) return false;
   // Cancel without reading rejected bodies or forwarding their headers.
-  try { Promise.resolve(response.body?.cancel()).catch(() => {}); } catch {}
+  cancelQuietly(response.body);
   sendError(res, status);
   return true;
+}
+
+const SUCCESS_AUDIO_HEADERS = ['content-type'];
+
+function forwardSuccessAudioHeaders(response, res) {
+  const headerNames = [];
+  response.headers.forEach((value, name) => {
+    if (SUCCESS_AUDIO_HEADERS.includes(String(name).toLowerCase())) {
+      res.setHeader(name, value);
+      headerNames.push(name);
+    }
+  });
+  return headerNames;
 }
 
 async function streamAudio(response, res) {
   let reader;
   const headerNames = [];
   const cancel = () => {
-    if (reader) {
-      try { Promise.resolve(reader.cancel()).catch(() => {}); } catch {}
-    }
+    if (reader) cancelQuietly(reader);
   };
   res.on('close', cancel);
   try {
@@ -48,10 +69,7 @@ async function streamAudio(response, res) {
     // Read first, before committing provider headers/status. Early failure is JSON.
     let chunk = await reader.read();
     if (res.destroyed) return;
-    response.headers.forEach((value, name) => {
-      res.setHeader(name, value);
-      headerNames.push(name);
-    });
+    headerNames.push(...forwardSuccessAudioHeaders(response, res));
     res.status(response.status);
     while (!chunk.done) {
       if (!res.write(chunk.value)) {
@@ -185,6 +203,10 @@ app.get('/proxy/playht/cloned-voices', async (req, res) => {
 
 // Express parser failures must not fall through to its stack/body error page.
 app.use((error, req, res, next) => {
+  if (res.headersSent) {
+    next(error);
+    return;
+  }
   const parserErrors = {
     'entity.parse.failed': [400, 'Invalid JSON request body.'],
     'entity.too.large': [413, 'Request body is too large.'],
