@@ -1,3 +1,9 @@
+---
+created: 2026-09-22T04:34:33Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Hermes clone-to-running deployment contract
 
 Reviewed: 2026-09-21
@@ -9,6 +15,11 @@ A host Hermes Agent should be able to clone this repository, read one root entry
 This document separates what works **now** from the target end-to-end deployment.
 
 ## Current repository reality
+
+**Robot hold, 2026-12-31.** Read the [matched controller record](../hardware/controller-baseline.md).
+The last documented handoff was supervised and closed. The sources in this
+clone differ from the tested branches. No automated device connection,
+transmission, reset, firmware rollout or tool enrollment is authorized.
 
 **Status correction, 2026-10-19:** the inventory immediately below is the original
 2026-09-21 browser-prototype baseline, not the latest implemented ceiling. Current
@@ -222,3 +233,7 @@ The UM773 offboard gateway and robot-mounted MCU safety plane remain distinct fr
 - redacted evidence ledger tied to exact commit/digests.
 
 Until those exist and pass, `HERMES.md` requires Hermes to stop at the current safe ceiling rather than fabricate a complete deployment.
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Required controller identity and radio clearance before device access.
