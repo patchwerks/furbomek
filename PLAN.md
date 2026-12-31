@@ -1393,3 +1393,11 @@ do not authorize merge or deployment.
   `content-type`. Added regressions proving `set-cookie` and `x-request-id` are
   not forwarded on successful upstream responses. Independent re-review remains
   pending; no merge or deployment.
+
+- 2026-12-31: Prepared the reviewed [glob 13.0.7 admission](docs/operations/glob-13.0.7-admission-2026-12-31.md)
+  for Dependabot PR 59. Restored CRLF `package-lock.json` with only the glob
+  13.0.6 to 13.0.7 version, resolved URL and registry-verified integrity change,
+  then pinned extension-viewer enforcement to that lockfile commit
+  `9271dec7f139748d0dd68572cfc74ab87a7243f3`. Justification: glob patch bump,
+  abort-signal fix, hash verified against the registry. Hosted qualification
+  and independent review remain pending; no merge or deployment.

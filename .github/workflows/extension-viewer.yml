@@ -35,7 +35,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 63184419ab5c5437ffc37028ba7829ae53c4f289
+          ref: 9271dec7f139748d0dd68572cfc74ab87a7243f3
           path: baseline
           persist-credentials: false
       - name: Validate source, provision dependencies, then qualify offline (advisory)
@@ -257,7 +257,7 @@ jobs:
           done
           export_evidence
           git -C "$GITHUB_WORKSPACE/candidate" rev-parse HEAD > evidence/candidate-sha.txt
-          printf '%s\n' 63184419ab5c5437ffc37028ba7829ae53c4f289 > evidence/enforcement-sha.txt
+          printf '%s\n' 9271dec7f139748d0dd68572cfc74ab87a7243f3 > evidence/enforcement-sha.txt
           test "$browser_result" = 0
       - name: Upload advisory evidence for source and screenshot review
         if: always()
