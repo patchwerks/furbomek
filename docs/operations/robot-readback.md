@@ -1,4 +1,17 @@
+---
+created: 2026-10-15T22:19:14Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Robot USB identity and installed-image preservation
+
+**Historical Mega procedure.** Before any new operation read the
+[controller record](../hardware/controller-baseline.md) and
+[wired maintenance requirements](robot-wired-maintenance.md). The handheld
+uses a different bootloader. Its reported EEPROM bytes reproduced application
+flash and are excluded from recovery. The October instructions below do not
+establish current mappings, authorization or RF clearance.
 
 Observed on Brodex, 2026-10-15. Read root `AGENTS.md` and
 [`hardware records`](../hardware/README.md) first. This is an agent runbook, not
@@ -192,3 +205,7 @@ rear-right-to-firmware-index mapping remains unverified. Do not automatically
 enter installation/calibration states, write offsets, or flash a vendor test
 sketch to make an individual-leg check appear to work. Hardware stop/clearance and
 fault isolation remain separate from protocol availability.
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Separated the Mega readback procedure from invalid handheld EEPROM results.

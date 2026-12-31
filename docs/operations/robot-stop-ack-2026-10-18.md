@@ -1,4 +1,15 @@
+---
+created: 2026-10-19T18:30:25Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: archived
+---
 # STOP acknowledgement regression and wired-maintenance handoff
+
+**Historical record.** The [November pair](../hardware/controller-baseline.md)
+supersedes the proposed installation below. Preserve the software regression.
+Do not flash this artifact. Qualify the actual pair on each changed ingress
+after radio clearance and separate authorization.
 
 Date: 2026-10-18. Operator: Hephaestus. Scope: **software only; no device access**.
 Base: `b87f7e98559ae322d68669cc4dd65c68c9e427e5`.
@@ -115,10 +126,13 @@ session was used. The last physical checkpoint remains the earlier user-confirme
 POWER OFF / USB-reset / RF-verified BOOT; it was not remeasured here.
 
 Source rollback is reverting this fix in Git, not a device restore. Original
-private baselines and demonstrated application-only restoration are unchanged.
-The installed image still has the ACK-routing defect. Before deployment, follow
-[wired maintenance](robot-wired-maintenance.md): fresh power/isolation/ownership
-confirmation, authorized Mega application update, preservation/verification and
-motor-off cross-ingress HIL. No full manual/Hermes handoff, charger-connected USB,
-powered candidate or unattended qualification is claimed. The 92-test host suite
-and prior powered acceptance are previous evidence, not rerun live-device tests.
+At the time of this test the installed image retained the routing defect.
+The proposed October update is historical. Apply the
+[wired maintenance gates](robot-wired-maintenance.md) to the latest
+identified pair. Physical motor-off STOP routing across all ingresses
+remains unverified. No manual handoff, charger-connected USB or unattended
+qualification follows from this record.
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Retired the October installation instruction while retaining the test evidence.

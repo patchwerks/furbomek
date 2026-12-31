@@ -1,4 +1,36 @@
+---
+created: 2026-10-15T21:23:22Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Current robot records
+
+Start with the [controller baseline and recovery limits](controller-baseline.md)
+and the [six review stages](head-integration-plan.md). The last physical
+evidence is from November 23. No capture, USB access or RF operation follows
+from this record. Quarantine handheld EEPROM captures from the serial
+bootloader. Never use them as a backup.
+
+## Hardware and firmware records, version 2
+
+The v1 October fields moved to dated historical entries. Read the new
+`current_control_state` and `hermes_adapter` as handoff data. Do not load the
+historical action list into a profile. The retired candidate and the original
+application remain accessible. No runtime parser consumes these JSON files in
+the reviewed checkout.
+
+- `active_deployment` is the last documented pair. `pending_deployment` can
+  be null. `installed` describes the historical original Mega image.
+- Prepend a dated `verified_write` event for each **verified** application
+  update, naming only boards actually written. Retain the previous history.
+  The two boards can have different last-write dates. Store the source
+  commit, application length, Intel HEX digest and full-flash digest separately.
+- Update the linked handoff and record any remaining uncertainty. Run
+  `node --test docs/hardware/tests/controller-records.test.mjs` from the root.
+  The test checks records only. Keep actual permission outside this archive.
+
+## References
 
 - [`hardware.json`](hardware.json): installed hardware observations, measurements,
   unknowns, and safety qualification.
@@ -9,10 +41,10 @@
   original FNHR ZIP and upstream license, pinned and hash-verified offline.
 - [`Project safety diagnostic`](../../firmware/robot-safety/README.md): implemented
   protocol/kernel and AVR build; actuator-disabled, not flashed or HIL-qualified.
-- [`Verified stock Wi-Fi connection`](../operations/robot-wireless.md): wireless
-  echo works; Ethernet preserves Internet/Tailscale while Wi-Fi serves the robot.
-- [`Native Hermes robot tools`](../operations/hermes-robot.md): registered and
-  exercised for eight bounded supported powered actions; not floor/autonomy acceptance.
+- [Stock Wi-Fi test](../operations/robot-wireless.md) records an October echo
+  result. The guarded motion route uses the separate RF pair.
+- [Hermes tools](../operations/hermes-robot.md) describe the original October
+  supported setup. See the November changes in the baseline above.
 - [`Wired downtime maintenance`](../operations/robot-wired-maintenance.md): agent
   ownership, charging/isolation gates, application update/rollback and mandatory
   test records. Candidate software is not an installed firmware update.
@@ -95,3 +127,7 @@ measured installed-board facts. This is why the new diagnostic has no output
 adapter. Its STOP/lease logic, CRC/framing, expiry boundaries and atomic UART
 fault handling are host-tested and cross-compiled; physical actuation and
 watchdog-reset behavior still need separate acceptance.
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Documented version 2, controller verification and EEPROM recovery limits.

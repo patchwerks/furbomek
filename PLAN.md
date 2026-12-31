@@ -1,18 +1,26 @@
+---
+created: 2026-09-08T02:09:02Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Furb-o-Mek implementation plan
 
-Status: evidence-backed architecture baseline; direct head-drive decision and reference archive updated 2026-10-28. Head hardware/firmware are not installed or qualified.
+Hardware evidence reconciled 2026-12-31. The [six-stage correction plan](docs/hardware/head-integration-plan.md)
+takes precedence over historical architecture sketches, purchasing estimates and
+deployment instructions. Review and merge each stage separately.
 
-## Head-control decision, 2026-10-28
+## Controller checkpoint
 
-The preferred build is now **existing Mega/RF -> onboard H-bridge -> existing two head-motor wires**, powered by the existing four-AA holder relocated onto the robot. Hermes stays on the PC. The yellow box, its buttons/speed potentiometer and long tether are removed from this path. No additional MCU/radio, head USB protocol, legacy-button emulation, original speech-chip control or exact Furby generation identification is required to implement basic coupled forward/reverse/stop/speed control.
+The [last recorded pair](docs/hardware/controller-baseline.md) is the November 22
+mixed-tabletop Mega and the November 21 three-cycle handheld. The November 23
+supervised tests ended with verified DISARM, physical power confirmed off, body
+USB disconnected and the Mac bridge read-only. Present state is unknown.
+The branch here differs from the tested sources. **Hold RF use**, including
+telemetry, until the [channel review](docs/hardware/controller-baseline.md#radio-hold)
+is resolved. No live motion, update or reset is authorized by the record.
 
-The existing Mega assumes the robot-local gateway role; the word "gateway" does not require buying another controller. Keep its local STOP, expiry and watchdog behavior, and extend those paths to the separately powered head. Current radio sequencing is not authentication; stronger link identity remains a separate autonomy gate. Current USB/RF chassis acceptance does not qualify head motion or unattended use.
-
-Adafruit DRV8833 #3297 remains the preferred current-limited prototype carrier. Its Amazon listing is unavailable as checked 2026-10-28. The genuine Adafruit TB6612 #2448 is an Amazon-stocked **conditional alternative**, not an equivalent current-limited board: use the manufacturer's 4.5 V minimum motor-supply guidance, verify current/duty, and add default-off standby bias because this carrier pulls STBY up. Final driver/fuse ratings remain dependent on actual motor and supply tests. Do not substitute an undocumented marketplace module from its chip name alone.
-
-See [direct-drive design and software contract](.schematics/08-head-direct-drive.md), [head-only procurement](FUNDING.md#head-only-remote-control-update-2026-10-28), [chassis reference dimensions](.schematics/07-chassis-reference-measurements.md), and [manufacturer and patent source index](.schematics/reference/README.md). The gothic cathedral is an optional removable facade over an internal battery/driver cradle, not a head-control dependency or part of the head-only budget.
-
-## Current implementation checkpoint, 2026-10-18
+## Historical implementation checkpoints
 
 **Media completion, 2026-10-20:** the relevant dirty draft is now implemented as
 locked public activity and managed private media modules, with real Hermes
@@ -39,11 +47,12 @@ native powered checks and actual Hermes session `20261017_115945_c654b1` passed
 `active`, `sleep`, `forward`, `backward`, `left`, `right`, `turn_left`, and
 `turn_right` on the supported chassis with an operator at POWER. Every normal
 action completed and DISARMED without reset. Final emergency STOP verified FAULT4.
-Original applications were preserved and restoration demonstrated; both EEPROMs
-remain unchanged. Rear-right extension restoration is reported only for the
-tested guarded ARM/Active method, not as general mechanical repair.
+Both applications were preserved and restoration demonstrated. Mega calibration
+was verified. Exclude the handheld EEPROM captures from recovery because they
+repeat flash data. Rear-right extension was reported only for the specific
+guarded ARM/Active method. Its mechanical cause remains unknown.
 
-**Last verified handoff:** after user-confirmed physical POWER OFF, an agent used
+**October 17 handoff:** after user-confirmed physical POWER OFF, an agent used
 the robot's existing USB DTR reset and RF STATUS verified BOOT/sequence0/fault0/
 notbusy. No movement is scheduled. This checkpoint is not live telemetry: future
 hardware operations require current ownership and fresh power confirmation.
@@ -52,22 +61,17 @@ unless that recovery is unavailable or unsafe. No automatic/model reset exists.
 
 | Milestone | Evidence/status | Still open |
 |---|---|---|
-| Stock identification and preservation | Board/MCU records, original flash/EEPROM backups and demonstrated restoration | Original application source release remains unknown; do not repeat established discovery |
+| Stock identification and preservation | Controller signatures, preserved flash and verified Mega calibration | Original source release unknown. Handheld EEPROM unverified |
 | Guarded robot firmware | Reproducible AVR artifacts, native safety checks, installed hashes and local expiry/STOP evidence | Electrical cutoff/current/torque, watchdog-reset behavior and broader failure qualification |
 | Host MCP adapter | 92 tests including PTY/stdio, Ruff and strict types; separate legacy read-only backend | No arbitrary/raw/per-leg commands or automatic reset |
-| Supported powered Hermes slice | All eight bounded actions, normal DISARM, final STOP and private visual evidence | Floor travel, continuous gait, manual handoff, authentication and unattended autonomy |
+| Supported powered Hermes slice | Eight actions in October. Later supervised bare-table tests used different builds and action names | Floor travel, unrestricted gait, manual handoff, authentication and unattended autonomy |
 | Character/stream slice | Separate existing Kinect/Godot/OBS work; not completed by robot acceptance | Broker/lifecycle, jabberWERK/shared audio clock, avatar failover and private soak gates in §9.1 |
 
-**STOP slice, 2026-10-18:** cross-ingress STOP ACK routing is fixed in source and
-regression-tested across all USB/computer-RF/manual-RF owner/requester pairs,
-including pending ARM reply ownership. Two AVR builds match; native driver QA
-passed. **Not flashed:** the installed image still has the stale-owner ACK route.
-Next is an authorized wired application update plus motor-off cross-ingress HIL
-under the [maintenance protocol](docs/operations/robot-wired-maintenance.md), not
-an automatic reset/flash or manual/Hermes handoff claim. Current powered acceptance
-stayed on RadioComputer. Exact commands, red/green proof, candidate hashes, local
-dirty-work inventory and exclusions are in the
-[dated test record](docs/operations/robot-stop-ack-2026-10-18.md).
+**October 18 STOP candidate.** [The source regression](docs/operations/robot-stop-ack-2026-10-18.md)
+covered all owner/requester pairs and pending ARM replies. The older artifact
+is superseded. Later source routes STOP acknowledgements to the requester.
+Motor-off testing on the matched hardware across all ingresses remains open
+under the [maintenance protocol](docs/operations/robot-wired-maintenance.md).
 
 **Safe parallel work:** use a separate worktree/branch from published
 `upstream/main`, claim a non-overlapping component and coordinate shared contract
@@ -93,8 +97,8 @@ Furb-o-Mek can be made to look and behave like a self-contained autonomous strea
 
 | Capability | Possible now? | What is missing |
 |---|---:|---|
-| Hermes controls walking/poses | Supported USB/RF bench slice accepted | Eight bounded actions implemented; floor/autonomous operation and guarded Wi-Fi actuation remain unqualified |
-| Hermes speaks through the stream and synchronizes the Furby face | Planned, not head-qualified | Add direct H-bridge control to the existing Mega/RF/MCP path; basic coupled motion needs no button emulation. Repeatable poses need feedback |
+| Hermes controls walking/poses | Supervised trials only | Reconcile the exact host and controller capabilities before any new run |
+| Speech with coupled facial movement | Proposed | Qualify onboard drive and timing. Repeatable expressions require position evidence |
 | Hermes controls OBS and appears to self-stream | Yes | OBS scene contract, authenticated WebSocket worker, capture/audio routing, reconnect policy |
 | Live object/part recognition and segmentation overlays | Yes on the Omen-class GPU host | Camera, detector/segmenter pipeline, overlay renderer, latency benchmark |
 | Twitch/Kick streaming | Yes when RTMP credentials are available | Platform credentials and per-platform soak tests |
@@ -103,14 +107,17 @@ Furb-o-Mek can be made to look and behave like a self-contained autonomous strea
 | Discord camera/video as a bot | Not a v1 guarantee | Official voice is supported; autonomous video publishing needs a separately validated client path |
 | Telegram group voice/video chat | Possible only through a user/MTProto or RTMP design | Bot API is insufficient; account-policy and WebRTC/RTMP work are required |
 | X Spaces hosting/speaking | No supported public-API path identified | X's documented Spaces API is discovery/analytics-oriented; UI automation would be brittle and risky |
-| Meaningful AI inference on the stock robot | No | Microcontroller-class hardware is appropriate for control, not LLM, speech, or vision inference; exact controller and WLAN chipsets remain unconfirmed |
+| Meaningful AI inference on the stock robot | No | The ATmega2560 handles motion. Hermes and perception run offboard |
 | VTuber/avatar takeover while charging | Yes | Avatar asset/rig, viseme and emotion mapping, OBS failover scene |
 
 The first autonomous milestone is therefore not "put Hermes on the robot." It is:
 
 > Hermes runs on a quarantined Linux compute host and calls a local, allowlisted robot-control tool. A deterministic robot-mounted microcontroller gateway owns final timeouts, limits, interlocks, and emergency stop behavior.
 
-Normal operation is explicitly untethered from **both** legacy controllers. The handheld movement remote is a characterization reference, not a runtime dependency. The yellow facial-control box may be reverse-engineered and then removed; if a useful control PCB remains, it must be mounted inside the robot, driven electrically through a protected interface, and have no external cable or control authority. No person operates a legacy button or speed knob during normal runtime. An independent actuator-power cutoff remains mandatory safety equipment, not an operating control.
+The body remained untethered during the November trials. The handheld
+electronics serve as the host's USB-to-radio bridge. They require no human
+input for that route. The proposed head driver replaces the external yellow
+box and cable. Independent physical cutoff and unattended acceptance remain open.
 
 ## 2. Evidence baseline
 
@@ -132,48 +139,65 @@ Consequently, every physical-control, perception, streaming, deployment, and soc
 The supplied photo sets (`IMG_5171`-`IMG_5187` and `IMG_5527`-`IMG_5544`) are consistent with a modified **Freenove Hexapod Robot Kit FNK0031**:
 
 - six legs with three hobby servos each (18 degrees of freedom);
-- a Freenove-style crawling robot controller;
-- two flat-top 18650 cells;
-- plug-in WLAN and separate optional remote-radio modules whose exact chipsets remain unconfirmed;
-- a separately fabricated Furby head assembly and wired control deck.
+- a Freenove V3.1 controller with a bootloader-identified ATmega2560,
+- a dual-cell chassis bay with two flat-top 18650 cells specified by the reference kit,
+- an ESP-01 marked ESP8266EX and a separate command radio of unconfirmed silicon,
+- a modified head with a separately powered legacy deck.
 
 Freenove's [FNK0031 product page](https://store.freenove.com/products/fnk0031) documents computer/app/Wi-Fi control, an optional wireless remote, and two flat-top 18650 cells. Its [default-functions documentation](https://docs.freenove.com/projects/fnk0031/en/latest/fnk0031/codes/tutorial/Default_Functions.html) documents the robot-created Wi-Fi network, movement/posture controls, and optional remote module. The [official source repository](https://github.com/Freenove/Freenove_Hexapod_Robot_Kit) applies to FNK0031 and contains Arduino/Processing resources. These sources distinguish WLAN from the optional remote-radio path but do not establish the chipset installed on this unit.
 
-This is a strong identification, not yet a bill of materials. Exact board revision, MCU, servo models, pin map, battery topology, and installed firmware must be photographed and measured before electrical changes.
+The [hardware records](docs/hardware/hardware.json) and
+[photo index](docs/hardware/evidence/README.md) supersede earlier identification
+guesses. Confirm actual wiring, electrical performance and fit before changes.
 
 ### 2.3 Existing robot-side compute
 
-The working assumption from the carrier-board form factor and Freenove reference platform is:
+Keep controller identities separate from the candidate firmware and the handheld.
 
 | Part | Role | Suitable work |
 |---|---|---|
-| ATmega2560-class controller | Gait, servo timing, command parsing | Reference-platform inference; exact MCU must be photographed or confirmed from firmware |
-| WLAN module | Wi-Fi-to-controller transport | Exact chipset/protocol unknown; suitable role only after marking and firmware review |
-| Separate remote-radio module | Existing handheld remote link | Exact chipset unknown; legacy characterization path, not final runtime authority |
-| 18 hobby servos | Hexapod joints | Walking, turning, height and body poses within calibrated envelopes |
-| Furby mechanism + reversible DC controller | Coupled facial mechanism | Timed forward/reverse motion; initially not independent eye/ear/beak actuation |
+| ATmega2560 on V3.1 | Local gait, timers and command handling | Last verified firmware differs from this checkout |
+| ESP-01 / ESP8266EX | Guard diagnostic compatibility | Stock TCP echo was observed. No head control |
+| RF module and ATmega328P handheld | USB/RF command bridge | V4.1 is the handheld's lower board. Exact radio silicon is unknown |
+| 18 hobby servos | Hexapod joints | Physical limits, torque and loaded margins remain unmeasured |
+| Coupled facial mechanism | Separate four-AA deck | Two active conductors. Termination, direction, speed waveform and load need measurements |
 
 These parts do not provide a Linux-like OS. They run firmware, generally as a single program with interrupts and libraries. They cannot realistically run Hermes, an LLM, speech recognition, SAM-class vision, or OBS. Their correct long-term role is the robot's hardware abstraction and safety layer.
 
-### 2.4 Direct drive of the two-wire head motor
+### 2.4 Head drive
 
-The owner explicitly confirms that only two active conductors connect the yellow controller to the head, that eyes/ears/beak move together, and that the separate black holder supplies four AA cells. The supplied path photographs and reversing controller support a two-wire DC-motor drive of the coupled mechanism. This is sufficient to choose the direct-drive architecture without identifying the original Furby electronics. It does not establish motor current, loaded voltage, safe duty or cam position.
+The owner traced one active pair between the head and the yellow controller.
+The existing four-AA holder feeds that controller. The eyes, ears and beak
+move together as the speed setting changes. Two relays and a potentiometer are
+visible. Reversible motor drive is a working inference. The physical gate must
+confirm the termination and characterize the output across the pair.
 
-Relocate the existing AA holder aboard the chassis; replace the yellow controller with a suitable H-bridge. The existing robot-mounted Mega drives logic inputs and a dedicated disable; motor current flows through the AA/H-bridge/motor circuit. Verify the shared logic reference; never tie the head and chassis battery positives together by assumption. No external yellow-box cable or human runtime control remains.
-
-The old button/relay/potentiometer characterization and isolated contact-emulation path is a fallback **only if the legacy PCB is retained**. Those measurements are not prerequisites for the replacement-driver path. Required replacement-path checks are supply/motor voltage and current, current-limited startup or equivalent controlled characterization, stopping/reversal, temperature, boot/reset and link-loss behavior. The source-level timer/STOP work is described in [sheet 08](.schematics/08-head-direct-drive.md).
-
-Timed pulses provide coupled motion and approximate speech gestures. The H-bridge does not independently control eyes, ears and beak or add position feedback; repeatable named expressions need a separately qualified position/homing method.
+The preferred build reuses the Mega, radio link and AA holder with a protected
+onboard H-bridge. The separate AA branch supplies motor current. Keep it off
+GPIO and separate from chassis battery positive. Controller digitization,
+USB discovery and contact emulation are fallback work if direct drive proves
+unsuitable. No additional MCU or radio is assumed. A timed pulse alone cannot
+verify a facial position. See the [integration plan](docs/hardware/head-integration-plan.md).
 
 ### 2.5 Factory audio and speaker evidence
 
 The original-era [US6544098B1 patent](https://patents.google.com/patent/US6544098B1/en) describes an information processor communicating over D0-D3 and CTS with a TI TSP50C04 LPC speech coprocessor, whose internal 10-bit DAC drives a 32-ohm speaker. That is a **patent-described 1998 embodiment**, not proof of the processor, speaker, connector, or board installed here; the patent also does not establish a separate external amplifier IC. A generation-specific [Adopt-a-Furby repair guide](https://www.adoptafurby.com/furbyinfo/speaker.php) reports an approximately 40 mm, 32-ohm, 0.25 W transducer in some original units, but community values cannot replace measurement.
 
-Factory-speaker reuse is **TBD** pending a label photograph, conductor/connector map, unpowered DC-resistance measurement, nominal impedance/power confirmation, and differential drive-waveform measurement. Do not drive an unknown speaker from GPIO or ground an unknown bridged output with an earth-referenced oscilloscope clip. The proposed project path is TTS-decoded PCM feeding OBS program audio and measured local playback from one timestamp authority, with the same events driving the physical face and avatar. Bluetooth is only a provisional playback path, not the authoritative lip-sync clock. See [sheet 05](.schematics/05-furby-audio-mechanism.md).
+The owner reports an external Bluetooth speaker under the head. The built-in
+speaker, its wiring, impedance and drive circuit remain unverified. Keep any
+local playback separate from the authoritative speech timing for OBS and
+the face. See [sheet 05](.schematics/05-furby-audio-mechanism.md).
 
 ### 2.6 Camera baseline and staged range goal
 
-The owned Logitech C922x is the first external RGB/OBS vision source. Its actual Ubuntu capture modes and timing still require measurement. The user reports that the reference video used TouchDesigner and Kinect v2, with Kinect depth driving the point cloud and virtual-camera movement. Reproduce the visible RGB effects with the C922x first; use a qualified Kinect v2 plus `libfreenect2` for measured depth, IR, and calibrated 3D parallax. Neither external camera establishes an eye or forehead fit. A later fixed monocular camera behind a reversible forehead or eye insert is preferred over dual/stereo or moving-eye designs until aperture, depth, linkage sweep, focus, ribbon routing, heat, balance, and occlusion are measured. Raspberry Pi lists Camera Module 3 at 25 × 24 × 11.5 mm, which does not itself demonstrate fit ([official product page](https://www.raspberrypi.com/products/camera-module-3/)). See [sheet 06](.schematics/06-eye-camera-integration.md) and the [live-visuals research](docs/research/linux-live-visuals-touchdesigner-alternatives-2026-10-01.md).
+The [bench record](docs/hardware/hardware.json) identifies a Logitech C930e
+and Kinect v2. The C922x mentioned in later design experiments is a separate
+target. Confirm current camera identity and ownership before capture. The
+operator reports the Logitech on the Mac and Kinect on Brodex for this phase.
+The external view is the near-term vision path. An eye or forehead camera
+requires fit, linkage, optics, heat, balance and bandwidth checks. See
+[sheet 06](.schematics/06-eye-camera-integration.md) and the
+[visual research](docs/research/linux-live-visuals-touchdesigner-alternatives-2026-10-01.md).
 
 The desired 1–3 mile link remains a future site-tested goal, not a present capability. It requires line-of-sight/Fresnel and link-budget work, antenna-height and terrain analysis, jurisdiction-specific spectrum/DFS review, weather/interference tests, and measured video/control latency and loss. Video and control remain logically independent; video loss is never the local motion-stop mechanism. Relevant technical references include [RFC 6184](https://www.rfc-editor.org/rfc/rfc6184), [RFC 8834](https://www.rfc-editor.org/rfc/rfc8834), and US [47 CFR Part 15 Subpart E](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-E).
 
@@ -288,6 +312,9 @@ qualify live integration or close issue 32.
 
 ### 4.1 Control and media planes
 
+Target design only. The [bench topology](docs/hardware/controller-baseline.md)
+uses a host USB bridge. Authenticated radio and head actions remain proposals.
+
 ```mermaid
 flowchart LR
   Audience[Audience and communities] --> Ingest[Moderated event ingestion]
@@ -304,11 +331,12 @@ flowchart LR
   Hermes --> Director[Stream and community director]
   Hermes --> Broker[Embodiment MCP server]
   Broker --> Policy[Offboard deterministic policy service]
-  Policy --> Transport[Authenticated wireless bounded protocol]
-  Transport --> MCU[Robot-mounted MCU/radio gateway + watchdog]
+  Policy --> Transport[Host USB bridge and qualified radio link]
+  Transport --> MCU[Robot Mega with local deadlines]
   MCU --> Legs[18 leg servos]
-  MCU --> HeadIF[Onboard H-bridge with default-off disable]
-  HeadIF --> Head[Existing two-wire coupled head motor]
+  MCU -->|Control only| HeadIF[Proposed protected H-bridge]
+  Battery[Four AA holder and independent cutoff] -->|Motor power| HeadIF
+  HeadIF --> Head[Coupled two-wire head]
   Hermes -->|speech request| Voice
   Voice --> PCM[Timestamped PCM + speech/viseme events]
   PCM --> Character
@@ -324,6 +352,8 @@ flowchart LR
   Avatar --> OBS
 ```
 
+These proposed verbs illustrate a future API. Keep actual Hermes motion
+requests limited to named presets with bounded parameters.
 Hermes supports local stdio and remote HTTP MCP servers and discovers their tools as first-class actions ([Hermes native MCP documentation](https://github.com/NousResearch/hermes-agent/blob/main/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md)). That makes a narrow MCP server the preferred agent integration:
 
 ```text
@@ -338,7 +368,10 @@ stream.show_overlay(payload, ttl_ms)
 
 Do not expose raw serial, arbitrary GPIO, shell, OBS credentials, or unrestricted URL fetches to the model.
 
-The physical robot-mounted gateway role is now assigned to the **existing Mega and robot radio**, extended with protected motor drive and default-off head outputs. It is distinct from the offboard Linux embodiment-gateway service. A new MCU, radio or galvanic-isolation board is not automatically required. The proposed direct-drive interface is non-isolated and requires verified compatible logic/reference wiring. The robot-mounted firmware owns final TTL expiry, sequence rejection, reversal interlock and STOP even if every offboard process fails.
+The existing Mega and robot radio provide the physical gateway role. The
+offboard service applies policy. The local controller must own expiry, fault
+handling, direction interlocks and final shutdown. Any required electrical
+isolation, level shifting and power conditioning depend on measurements.
 
 ### 4.2 Four-plane authority boundary
 
@@ -422,13 +455,16 @@ Current compatibility consequence: tonight's low-risk path is **batch** Hermes �
 
 ### 4.5 Command lifecycle and fail-safe behavior
 
+Target behavior only. Require compatible host, bridge, Mega, action family
+and power domain before arming. The command example is illustrative.
+
 ```mermaid
 sequenceDiagram
   participant H as Hermes
   participant G as Offboard gateway service
   participant P as Safety policy
   participant M as Robot-mounted MCU/radio gateway
-  H->>G: walk(forward, 0.2, ttl=300 ms)
+  H->>G: request a named bounded action
   G->>P: validate schema, mode, lease and rate
   alt approved
     P->>M: signed/versioned bounded command
@@ -447,7 +483,7 @@ Required invariants:
 
 - `STOP` is local, unconditional, idempotent, and higher priority than every other command.
 - Every motion command has a short TTL; movement never depends on a later stop command arriving.
-- Loss of agent, gateway, Wi-Fi, serial or heartbeat stops locally into the qualified safe output state. A head return-to-pose movement is not assumed without position feedback.
+- On loss of the control process, link or heartbeat, disable local output and stop. A neutral pose must never require initiating more motion after the loss.
 - The MCU rejects unknown protocol versions, illegal ranges, conflicting head directions, and stale sequence numbers.
 - Physical e-stop removes actuator power without depending on Linux, network, or the model.
 - Public messages and on-chain events can request actions but never bypass policy.
@@ -872,26 +908,21 @@ Acceptance:
 
 ### Phase 2A — Completed supported-bench robot/MCP vertical slice
 
-The checkpoint above closes the bounded operator-present supported-chassis slice,
-not every Phase1/2 gate. Installed guarded firmware, unchanged calibration,
-normal repeatable DISARM and actual powered Hermes invocation are accepted in
-that scope. The handheld is currently a USB/RF bridge; the target untethered
-architecture has not yet been delivered. Stock joystick modes, per-leg calibration,
-independent electrical cutoff measurement, full failure matrix, authenticated
-radio and an OS-enforced Hermes serial sandbox are not established by this run.
-Keep those gates open; do not redo preservation or demand new tools as a
-substitute for already recorded evidence.
+October proved a supervised supported-chassis slice with normal DISARM.
+November added supervised tabletop trials on separate builds. Robot USB was
+disconnected during those trials. The handheld remained wired to the host.
+Independent rail cutoff, authenticated radio, the full failure matrix and
+an OS-enforced Hermes serial sandbox remain open.
 
-### Phase 3 — Add direct onboard head drive
+### Phase 3 — Qualify direct onboard head drive
 
-Deliverables:
-
-- record the two-wire motor and four-AA observations, then qualify supply/current/duty for a suitable H-bridge;
-- mount the retained AA holder and driver inside the robot; retire the yellow deck and external tether;
-- reserve PWM resources explicitly and add non-blocking bounded forward/reverse/stop/speed actions to Mega firmware, RF framing and Hermes MCP;
-- keep head-only actions independent of leg-bank arming; extend STOP/DISARM/reset/expiry to hardware PWM and head-driver disable;
-- qualify default-off behavior and separate head-power isolation, with no human runtime buttons or dial;
-- separate basic open-loop gestures from later repeatable-expression position feedback. Legacy button emulation is fallback work, not a mandatory first phase.
+- Measure the active pair, AA supply, current, duty, geometry and payload.
+- Select a protected driver and independent power cut from the measurements.
+- Qualify a versioned head-only protocol before arming. Both preflight and
+  action execution must leave both leg banks off.
+- Verify local hardware disable, PWM shutdown and no automatic restart after
+  power interruption. Remove the yellow tether for runtime.
+- Separate bounded coupled motion from later feedback and synchronization.
 
 Acceptance:
 
@@ -1077,20 +1108,18 @@ Once the common OBS capture/recording fixture exists, begin the §6.3.1 C922x vi
 
 ### 9.2 Hardware and full-autonomy sequence
 
-Progress note: identification/preservation, USB/RF guard and supported powered
-Hermes actions in steps3–5/7 now have the scoped evidence above. Those steps are
-not instructions to repeat discovery or movement. Next leg-control work is the
-STOP-routing candidate deployment/HIL and remaining explicit qualification gaps; the following
-list retains the broader full-autonomy dependencies, not an unchecked restart.
+The [hardware plan](docs/hardware/head-integration-plan.md) orders the six
+review checkpoints. Preserve existing evidence and respect the RF hold.
+Historical procedure examples do not authorize another test.
 
 1. Rotate every credential that ever appeared in the original working tree, even though the GitHub snapshot contains blanks.
 2. Capture host inventory and determine whether the Omen can dedicate its GPU to a KVM guest.
-3. Photograph controller silkscreen/MCU and connectors with plug-in radios removed; identify WLAN/remote-radio chipsets rather than assuming ESP8266/nRF24; archive selected photos under `docs/hardware/evidence/` at web-sized resolution.
-4. Locate the actual robot firmware or establish a clean, licensed baseline from hardware behavior and public documentation.
-5. Bench-test stock USB/Wi-Fi movement with the robot supported and an independent power cut.
-6. Qualify the two-wire motor/AA supply for direct H-bridge drive. Button/potentiometer measurements are needed only if retaining the old controller.
-7. Implement the protocol simulator, then the offboard gateway service, robot-mounted MCU/radio gateway, and Hermes MCP wrapper.
-8. Extend the existing Mega/RF/MCP path with head-only actions and head STOP/disable behavior, qualify it on the supported bench, and remove the external yellow deck/tether. No additional MCU/radio or original Furby generation identification is inherently required.
+3. Retain the verified board identities and resolve module-specific RF limits.
+4. Verify the actual controller pair and licensed build inputs before maintenance.
+5. Qualify the remaining motor-off STOP and cutoff cases on matched builds.
+6. Measure the head's two-wire interface, load and fit.
+7. Implement and test compatible head commands through both controllers and Hermes.
+8. Verify default-off physical behavior and supervised operation before any release.
 9. Pin and qualify jabberWERK as the sole STT/TTS/STS/voice/DSP plane; establish one jabberWERK/OBS/avatar/local-playback timing path and use the existing external camera before embedded-camera work.
 10. Bring up the broker, OBS/A2UI HUD, avatar failover, and recovery tests before adding public community automation.
 11. Qualify one C922x/Kinect v2 capture path, then run **all three** §6.3.1 visual-effects trials in order and compare their recorded OBS outputs; run the tandem trial and document the renderer ADR before committing to a production effects stack.
@@ -1257,6 +1286,8 @@ do not authorize merge or deployment.
 
 ## Changelog
 
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Added the six hardware review stages and corrected controller and recovery assumptions.
+
 - 2026-11-06: Recorded exact-source authoring follow-up qualification, verified artifacts and retained diagnostic limits; final documentation-head checks and review remain pending.
 
 - 2026-11-06: Prepared issue 32 keyboard/native-control and CLI diagnostic follow-up; preserved existing evidence and unresolved picker history, with new execution and acceptance pending.
@@ -1303,3 +1334,60 @@ do not authorize merge or deployment.
 - 2026-11-06T09:47:10Z: PR 50 merged at `2026-11-06T09:44:01Z` into accepted main `63184419ab5c5437ffc37028ba7829ae53c4f289` after exact-head approval. Prepared a separate issue 13 [CI cleanup candidate](docs/operations/ci-qualification-cleanup-2026-11-06.md): preserve the historical Nuxt/Nitro comparison as manual-only and restore regular viewer admission to exact accepted root/server manifests and locks. Runtime qualification and independent acceptance of the cleanup remain pending; future dependency changes still need separate reviewed admission. PR 51 remains separate and unmerged. Glob/minimatch residuals, the narrow deepmerge disposition and unresolved prior picker-timeout cause remain unchanged. No deployment, issue closure, advisory dismissal or new risk acceptance.
 
 - 2026-11-06T09:55:56Z: CI cleanup source `ffb2e6c8042172657d9fc7c7816494049a817f87` passed ten automatic PR checks and the separate two-job manual historical comparator. Viewer run 42197933777 passed 66 units per Node, 16-file clean lint, negative type control/restoration and all four 43-case browser configurations against accepted enforcement `63184419ab5c5437ffc37028ba7829ae53c4f289`. Manual run 42197971669 passed against historical `6d829351c305a56fb8104469446ae574a07dec7b` with the exact persisted lock and unchanged rule/direct-version gates. The [source evidence and four verified artifact digests](docs/operations/ci-qualification-cleanup-2026-11-06.md#artifact-provenance-and-final-head-boundary) retain npm audit residuals, the Node 26 esbuild warning and unresolved picker cause. No CSP/console absence or new visual review is claimed. Final documentation-head automatic checks and independent PR 52 acceptance remain pending; no merge, deployment, issue closure or new risk acceptance.
+
+- 2026-11-06: Prepared issue 32 browser-only companion validation on accepted
+  `63184419ab5c5437ffc37028ba7829ae53c4f289`: bounded synchronous input snapshots,
+  unchanged strict parsers, native Web Crypto exact-byte SHA-256 and frozen branded
+  results. Added wrapper tests and a separate ten-case Chromium/Firefox harness;
+  existing viewer checks and enforcement baseline are preserved. See the
+  [preparation record](docs/operations/browser-metadata-2026-11-06.md). Only static
+  syntax is checked locally; hosted qualification and independent review remain
+  pending. No UI wiring, merge, deployment, rights approval or live authority.
+
+- 2026-11-06T10:57:06Z: Issue 32 / PR 53 source
+  `7350419b5585a6379d90c84d3a7f658352536e61` passed all 14 source checks:
+  [metadata run 42205915021](https://github.com/patchwerks/furbomek/actions/runs/42205915021)
+  passed 94/94 tests per Node runtime with zero failures/skips, while
+  [viewer run 42205915244](https://github.com/patchwerks/furbomek/actions/runs/42205915244)
+  attempt 1 passed 66 viewer units per runtime and all four Chromium/Firefox
+  configurations, each retaining 43 existing viewer cases plus ten separately
+  recorded native metadata cases. The coordinator verified exact source,
+  enforcement revision, official artifact hashes and empty recorded
+  outbound/blocked/error arrays. See the
+  [source qualification record](docs/operations/browser-metadata-2026-11-06.md#observed-source-qualification--2026-11-06t105706z).
+  The unconsumed declaration remains outside viewer typecheck qualification;
+  no UI screenshot re-review was needed. Final documentation-head checks and
+  independent review remain pending. No merge, deployment, rights approval or
+  live authority is claimed.
+
+- 2026-11-06T10:50:48Z (codex/13-proxy-error-hardening): Prepared issue 13's
+  separate bounded proxy error hardening: fixed non-sensitive provider/parser
+  errors, preserved successful metadata/audio contracts, and cancelled/terminated
+  failed streams without raw error disclosure. Added real-process regressions
+  and a server-only isolated Node 22/26 advisory workflow. Static syntax checks
+  passed; hosted execution and independent acceptance remain pending. See the
+  [candidate record](docs/operations/proxy-error-hardening-2026-11-06.md).
+  No dependency, live-operation, deployment or complete-production-security claim.
+
+- 2026-11-06T10:56:23Z (codex/13-proxy-error-hardening): Issue 13 proxy source
+  `0f9dc6b4dd77a45558265ea5212c846550a23fe5` passed
+  [run 42206046796, attempt 1](https://github.com/patchwerks/furbomek/actions/runs/42206046796/attempts/1):
+  Node 22.22.3 and 26.7.0 each passed 85/85 tests (13 retained plus 72 new),
+  zero failures/cancellations/skips/TODOs, and syntax checks. Early/late audio
+  errors, pending-fetch/client disconnect cancellation, 2 MiB backpressure,
+  staged-header cleanup and recovery passed. Official bounded artifact ZIP
+  digests and source/enforcement identities were independently verified. All ten
+  source checks succeeded, including
+  [non-live 42206046667](https://github.com/patchwerks/furbomek/actions/runs/42206046667)
+  and [CodeQL 42206042705](https://github.com/patchwerks/furbomek/actions/runs/42206042705).
+  See the [source evidence](docs/operations/proxy-error-hardening-2026-11-06.md#source-qualification-2026-11-06t105623z).
+  This documentation-only follow-up preserves qualified application/test/workflow
+  and dependency bytes. Final-head checks and independent PR 54 acceptance remain
+  pending; no live provider, production-security, merge or deployment claim.
+
+- 2026-12-29: Rebased PR 54 onto current main, keeping both changelog tails in
+  order. Fixed the three root ESLint errors in `server/tts-proxy.js` without
+  disabling rules, and limited successful audio header forwarding to
+  `content-type`. Added regressions proving `set-cookie` and `x-request-id` are
+  not forwarded on successful upstream responses. Independent re-review remains
+  pending; no merge or deployment.
