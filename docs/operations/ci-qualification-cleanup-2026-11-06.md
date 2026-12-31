@@ -81,6 +81,10 @@ runtime. Preserve prior evidence when reviewing any rollback.
 
 ## Changelog
 
+- 2026-12-31T18:10:00Z: Recorded the separately reviewed npm_and_yarn group
+  [baseline/admission update](npm-group-admission-2026-12-31.md) for PR 68.
+  Historical cleanup evidence above is unchanged.
+
 - 2026-12-31T17:50:00Z: Recorded the separately reviewed glob 13.0.7
   [baseline/admission update](glob-13.0.7-admission-2026-12-31.md) for PR 59.
   Historical cleanup evidence above is unchanged.
