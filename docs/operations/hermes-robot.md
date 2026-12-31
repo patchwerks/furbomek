@@ -80,10 +80,12 @@ an unrelated session or race another agent for the UART.
 
 The verified procedure used the identified **robot controller USB** port, not
 the handheld: exclusive pySerial access at115200 baud, DTR false for100ms then
+true, wait2s. After releasing that port, the handheld USB/RF bridge (allow2s for
 its startup) returned CRC-validated STATUS with BOOT/sequence0/fault0/busyfalse.
-Identify both physical boards afresh before recovery. Reconfirm the RF hold
-is resolved and record the reset and observed result in the hardware records.
-cabling changed. Record the reset and observed result in the hardware records.
+Exact local by-path ports are in `docs/hardware/firmware.json`. Identify both
+physical boards afresh before recovery and recheck identity if cabling changed.
+Reconfirm the RF hold is resolved, then record the reset and observed result in
+the hardware records.
 Do not send BEGIN/ARM/EXEC, change EEPROM/firmware, or resume movement as part
 of recovery. If verification fails, remain stopped and report the failure.
 
