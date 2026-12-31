@@ -30,10 +30,13 @@ Parse XML, render through rsvg-convert and inspect PNGs for clipping, collisions
 ## Limits
 Keep the SVG as the editable source for sheets 01–08. For sheets 01–04,
 retain the existing PNG paths as direct exports of the SVGs. Render at
-1600 × 1000 with the first available listed font. For example, from this directory.
+1600 × 1000 with the first available listed font. The approved exports used
+librsvg 2.63.5, the fontconfig backend and Ioskeley Mono. The macOS CoreText
+backend can resolve the same stack to Menlo. Check the rendered type and
+layout before registering replacement bytes. Run from this directory.
 
 ```sh
-rsvg-convert -w 1600 -h 1000 -o 02-onboard-control-electronics.png 02-onboard-control-electronics.svg
+PANGOCAIRO_BACKEND=fc rsvg-convert -w 1600 -h 1000 -o 02-onboard-control-electronics.png 02-onboard-control-electronics.svg
 ```
 
 Inspect the final pixels. Keep the [illustration history](movements/prompts.md)
