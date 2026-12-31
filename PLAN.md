@@ -930,7 +930,7 @@ Acceptance:
 
 - direction outputs cannot overlap electrically or in firmware;
 - timeout returns both outputs to released state;
-- 1,000 repeated cycles do not accumulate unsafe travel or heat;
+- repeated operation at the intended duty stays within qualified travel/current/temperature limits; repeatable absolute facial poses are a separate feedback milestone;
 - independent actuator cutoff works when Linux/Hermes are off;
 - boot, reset, radio loss, and watchdog expiry leave both head directions released.
 

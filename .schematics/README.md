@@ -1,12 +1,20 @@
 # Furb-o-Mek visual schematics
 
+The [movement schematics](movements/README.md) document the November bench configurations’
+guarded gestures and gait phases as numbered, image-generated plates
+with exact command tables and camera observations.
+
+**Updated 2026-10-28:** [sheet 07](07-chassis-reference-measurements.md) adds the approximately 115 x 115 mm body-envelope derivation and applicable Freenove PDFs. [Sheet 08](08-head-direct-drive.md) supersedes button emulation as the preferred head path: existing Mega/RF -> onboard H-bridge -> two motor wires, with the existing four-AA box aboard the chassis. The [source index](reference/README.md) locates the vendor and patent documents and records their provenance hashes. No head hardware or firmware was installed or tested by this update.
+
 These sheets are architecture, evidence-navigation, and planning aids. They are **not fabrication drawings, verified wiring diagrams, or proof that a proposed part fits**. Before hardware changes, measure dimensions, voltages, current, polarity, continuity, board revision, firmware, connector pinout, and failure behavior on the actual unit.
 
 ## Runtime boundary shown across the set
 
 Normal autonomous operation is untethered from both the handheld movement remote and the yellow facial-control box. Neither is externally connected or authoritative at runtime. The final path is:
 
-`offboard Linux services -> authenticated wireless link -> robot-mounted MCU/radio + isolation/driver board -> short internal motion/head links`
+`offboard Hermes/MCP -> existing USB/RF bridge -> existing robot Mega -> onboard H-bridge -> two head-motor wires`
+
+This is the proposed head extension of the current bench transport. The PC-side handheld is electronically used as a radio bridge, not cabled to the head or human-operated. Strong link authentication and unattended qualification remain open; finite sequence ordering is not authentication. No second MCU/radio is implied.
 
 If a legacy head PCB is useful after characterization, it may be mounted inside the robot and driven electrically. The external buttons, knob, cable, and human control authority are removed. An independent actuator-power cutoff remains mandatory safety equipment.
 
@@ -31,6 +39,8 @@ If a legacy head PCB is useful after characterization, it may be mounted inside 
 | 04 | [PNG](./04-control-path-blueprint.png) | [Control path](./04-control-path-blueprint.md) | Untethered runtime and safety ownership |
 | 05 | [SVG](./05-furby-audio-mechanism.svg) | [Furby audio and mechanism](./05-furby-audio-mechanism.md) | Patent-described 1998 architecture vs project audio proposal |
 | 06 | [SVG](./06-eye-camera-integration.svg) | [Eye/camera integration](./06-eye-camera-integration.md) | Current external camera, reversible insert, long-range research |
+| 07 | [SVG](./07-chassis-reference-measurements.svg) | [Chassis dimensions](./07-chassis-reference-measurements.md) | Official scaled outline, approximate body envelope and V3.1 reference |
+| 08 | [SVG](./08-head-direct-drive.svg) | [Direct head drive](./08-head-direct-drive.md) | Existing Mega/RF plus onboard AA/H-bridge; proposed replacement path |
 
 The four existing PNGs were produced from the listed user-supplied photographs with image-generation assistance. Their labels remain planning aids; their paired notes now define the claims and stop conditions. The two SVGs are repository-native, selectable-text line art authored from cited evidence.
 
@@ -44,7 +54,7 @@ Status: chassis, head, servos, battery bay, and legacy deck are observed; exact 
 
 [Image](./02-onboard-control-electronics.png) · [Technical note](./02-onboard-control-electronics.md)
 
-Status: controller, servo banks, and plug-in communication modules are observed, while MCU, WLAN/radio chipsets, protocol, and proposed robot-mounted gateway remain unconfirmed or proposed.
+Status: V3.1 and ESP8266EX markings are observed; Mega identity/readback and eight bounded chassis actions have evidence. The older image's unconfirmed identities/new-gateway labels are superseded. Head drive, electrical cutoff and unattended use remain unqualified.
 
 ### 3. Head actuation control deck
 
@@ -73,7 +83,7 @@ Status: the external OBS camera is the current baseline; reversible head inserti
 ## Cross-sheet safety rules
 
 - No raw servo, GPIO, PWM, motor, shell, or OBS access is exposed to Hermes.
-- The offboard gateway service is not the robot-mounted isolated microcontroller gateway.
+- The offboard service is distinct from the existing robot Mega's local control/stop role.
 - Robot-side TTL, watchdog, sequence checks, mutually exclusive head directions, and unconditional `STOP` survive offboard failure.
 - Video loss never authorizes continued motion and is never the stop mechanism by itself.
 - Speaker reuse, camera fit, long-range RF, and exact controller identities remain TBD until measured.

@@ -1,5 +1,7 @@
 # Sheet 03 — Head actuation control deck
 
+**2026-10-28 correction:** [Sheet 08](08-head-direct-drive.md) supersedes button emulation as the preferred build. The owner confirms only two active head conductors, four-AA controller power and coupled facial motion. Replace the yellow PCB with onboard H-bridge drive from the existing Mega/RF. The characterization procedure below applies ONLY to the legacy-PCB fallback: USB discovery, button truth tables, potentiometer emulation and another MCU/radio are not mandatory steps for the replacement path.
+
 Companion image: [03-head-actuation-control-deck.png](./03-head-actuation-control-deck.png)
 
 ## Purpose

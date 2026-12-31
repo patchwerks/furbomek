@@ -1,5 +1,7 @@
 # Sheet 01 — Physical system blueprint
 
+**2026-10-28 correction:** [Sheet 07](07-chassis-reference-measurements.md) derives an approximately 115 mm square body envelope from the official scaled alignment outline. It is not an installed top-deck/holes measurement. [Sheet 08](08-head-direct-drive.md) is the current proposed onboard head-drive path.
+
 Companion image: [01-physical-system-blueprint.png](./01-physical-system-blueprint.png)
 
 ## Purpose

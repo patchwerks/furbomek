@@ -1,5 +1,7 @@
 # Sheet 02 — Onboard control electronics
 
+**2026-10-28 correction:** The installed board is observed V3.1; its MCU is bootloader-identified ATmega2560. Existing Mega/radio hardware will own head PWM/STOP. No additional MCU/radio is inherently required. Older unknown-identity/new-gateway labels below are superseded by hardware.json, [exact-revision references](reference/README.md) and [sheet 08](08-head-direct-drive.md).
+
 Companion image: [02-onboard-control-electronics.png](./02-onboard-control-electronics.png)
 
 ## Purpose
@@ -10,11 +12,11 @@ Separate photographed electronics from platform-derived identifications and from
 
 | Element | Status | Limitation |
 |---|---|---|
-| Crawling-robot controller and servo headers | Observed; ATmega2560 signature measured via bootloader | Exact board revision, power distribution, and pin map remain unqualified; installed flash/EEPROM backed up and verified |
+| Crawling-robot controller and servo headers | Observed V3.1; ATmega2560 signature measured via bootloader | V3.1 reference schematic archived; installed rails/continuity still unqualified; flash/EEPROM backed up and verified |
 | WLAN module/socket | Observed ESP-01 / ESP8266EX markings | Radio firmware and WLAN behavior remain unqualified; original photo evidence is preserved |
 | Optional wireless-remote module/socket | Observed/reference | Separate from WLAN; not required in the autonomous end state |
 | 18 servo channels | Observed/reference | Ranges, calibration, current, and fault behavior require tests |
-| Robot-mounted isolated gateway | Proposed | New physical MCU/radio plus watchdog, power conditioning, and protected isolation/driver stage |
+| Robot-local gateway role | Existing guarded Mega/RF, with proposed head extension | No second MCU/radio inherently needed; add protected motor driver and head shutdown |
 
 Current unit evidence is in [`hardware.json`](../docs/hardware/hardware.json),
 [`firmware.json`](../docs/hardware/firmware.json), and the
@@ -25,7 +27,7 @@ Freenove documents a robot-created WLAN and an optional two-module handheld remo
 
 ## Autonomous control design
 
-The handheld remote is retired from normal runtime. The proposed gateway rides on the robot and communicates wirelessly with the offboard service. It emits only local high-level motion commands to the crawling-robot controller, never public/raw servo writes. The robot-side firmware enforces:
+The handheld's human controls have no authority in autonomous runtime; its existing electronics can remain the PC-side USB/RF bridge. The robot's guarded Mega owns local safety. The proposed head extension drives its onboard H-bridge through fixed firmware actions, never public/raw GPIO writes. Full-autonomy requirements remain:
 
 - version and sequence validation;
 - bounded speed, pose, gait, and update rate;
