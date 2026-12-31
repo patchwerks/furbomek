@@ -1,13 +1,17 @@
+---
+created: 2026-10-16T20:56:06Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Furbomek stock and guarded robot MCP adapters
 
-The legacy `serve` backend remains read-only stock Wi-Fi with motion denied before
-I/O. The deployed `serve-guard` backend connects Hermes's dedicated `furbomek`
-profile to the USB handheld bridge and robot-local RF guard. It exposes state,
-radio supply telemetry, actual STOP and repeatable powered semantic actions in
-`supervised_powered_bench` mode. The eight enrolled commands passed native and
-actual Hermes powered acceptance on the supported robot. This is not floor
-locomotion, per-leg/raw control or unattended-operation qualification. The old
-motor-off check remains a separate mode for operator diagnostics.
+The legacy `serve` backend remains read-only stock Wi-Fi. The `serve-guard`
+backend here is the October USB handheld/RF route. Its supported trial
+passed eight bounded actions. The [November record](../../docs/hardware/controller-baseline.md)
+uses later host and device sources. Its supervised window closed. Hold all
+RF use until cleared and confirm compatibility before any admission.
+The examples describe this checkout only.
 
 ## Legacy stock tools (`serve`, not the current robot profile)
 
@@ -100,10 +104,10 @@ sudo -n -u "$(id -un)" -g dialout "$HOME/.local/bin/uv" run --frozen \
   --settings "$HOME/.config/furbomek/robot-guard.json"
 ```
 
-## Deployed Hermes integration
+## October Hermes integration
 
-The existing `furbomek` profile has the enabled guarded server, powered operator
-mode and all eight actions explicitly enrolled after qualification. Session
+The October `furbomek` profile had the guarded server, powered operator
+mode and eight explicitly enrolled actions. Session
 `20261017_115945_c654b1` executed each once and received completed/disarmed with
 `physical_reset_required=false`; final explicit STOP verified Fault4. Recorded
 camera evidence confirms visible supported gait/posture changes separately from
@@ -182,3 +186,7 @@ retried. Conservative remaining-lease checks include elapsed time,10ms clock
 quantum, planned sleep and the30ms disarm margin. One unchanged legacy TCP
 serialization fixture flaked once under load and passed isolated/full reruns;
 it was neither weakened nor disabled.
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Identified the checkout as the October route and linked later evidence.

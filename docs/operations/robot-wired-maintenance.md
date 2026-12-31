@@ -1,7 +1,17 @@
+---
+created: 2026-10-19T18:30:25Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Wired device maintenance during downtime
 
-Status: agent operating protocol, 2026-10-18. This is not permission to flash,
-reset, energize or move hardware merely because a robot is idle or charging.
+Status updated 2026-12-31. The [controller baseline](../hardware/controller-baseline.md)
+supersedes prior write suggestions. Hold RF transmissions, including any boot,
+reset, serial open or query that can cause them, until the radio finding is
+resolved or the RF hardware is demonstrably isolated for the authorized work.
+Do not reinstall an October candidate over the later pair. No device action
+is authorized by downtime or charging.
 Agents perform the technical work; ask the user only for physical conditions,
 authorization or actions that cannot safely be performed from the host.
 
@@ -30,7 +40,8 @@ merely to repeat established software tests.
 1. Read root `AGENTS.md`, applicable component guides,
    [hardware records](../hardware/README.md), `hardware.json` and `firmware.json`,
    [Hermes operations](hermes-robot.md), and this protocol. `active_deployment`
-   identifies the last installed image; a new build is only a candidate.
+   identifies the last verified pair. Compare like-for-like full flash hashes
+   from fresh, separately authorized readback. Stop if identities differ.
 2. Use a separate worktree/branch; report its path, base commit and changed files.
    Never stash, stage, delete, switch branches over or publish another session's
    unknown dirty work. Claim the affected files/contracts with other sessions.
@@ -102,21 +113,24 @@ This section is a gated checklist, **not** an unconditional flash command.
    device port from current records. Do not add chip erase, forced signature,
    EEPROM, bootloader, fuse or lock writes. No calibration rewrite or blind
    mutation retries. Maintain unchanged boards if their artifact is unchanged.
-4. Retain programming/verification exit codes. Compare each affected board's full
-   EEPROM with its pre-write baseline. Confirm untouched boot-region bytes using
-   the established verification method. An application upload pass is not proof
-   of all memory contents or electrical safety.
-5. After reset/startup wait, obtain a real CRC-validated robot STATUS through the
+4. Retain exit codes and compare each affected board's complete flash,
+   application range, untouched bytes and boot region. Compare all 4,096
+   Mega calibration EEPROM bytes before and after. The handheld serial
+   bootloader returned a flash prefix on EEPROM reads. Never treat these as
+   backups or restore from them. Record handheld EEPROM as unverified.
+   If recovery requires that memory, stop until independent verification is
+   available. An upload success cannot establish electrical safety.
+5. Only after RF clearance, obtain a real CRC-validated robot STATUS through the
    intended bridge. Require boot-disarmed/notbusy/no fault before any separate
    action tier; verify read-only supply/capabilities without treating ADC as power
    proof. Never send BEGIN/ARM/EXEC automatically to celebrate a successful flash.
 6. On mismatch, disconnect, ambiguous write or failed verification, stop the
    maintenance transaction, keep physical POWER OFF and report actual evidence.
    Deliberately restore only the known-good application using the previously
-   demonstrated method when recovery prerequisites still hold; verify full flash
-   and EEPROM against that baseline. Do not brute-force retries or erase more
-   memory. Serial-bootloader restoration is demonstrated; ISP/fuse/lock recovery
-   is not. If the bootloader is unavailable, report the blocker rather than improvise.
+   demonstrated method when recovery prerequisites still hold. Verify full
+   flash and, for the Mega, calibration against the approved baseline.
+   No EEPROM, bootloader, lock or fuse writes. Do not retry blindly.
+   If the serial bootloader is unavailable, stop. ISP recovery is unqualified.
 
 ## 5. Reset and qualification after an update
 
@@ -147,7 +161,7 @@ Every maintenance slice records this checklist in the same commit series:
 - exact commands/tool versions, test inputs, expected vs observed results,
   exit status and relevant raw protocol events;
 - red/green regression evidence; build reproducibility; EEPROM/boot preservation;
-- private log/media paths and hashes, not raw secrets, images or full transcripts;
+- public-safe evidence references and hashes, keeping paths, media and transcripts private
 - checks **not performed**, failure/rollback evidence and recovery limitations;
 - final controller/power/port ownership, queued work and next safe step.
 
@@ -163,3 +177,7 @@ unrelated dirty work or leave agent-authored production changes only on disk.
 
 Example completed software-only record:
 [STOP routing, 2026-10-18](robot-stop-ack-2026-10-18.md).
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Updated verification, RF clearance and board-specific recovery requirements.
