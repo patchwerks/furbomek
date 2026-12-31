@@ -1,9 +1,174 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc"><title id="title">SHEET 08 / DIRECT ONBOARD HEAD DRIVE</title><desc id="desc">Proposed Hermes to existing RF and robot Mega, H-bridge and two-wire coupled head. Separate four-AA motor supply and local shutdown.</desc>  <defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Sheet 08 / Direct onboard head drive</title>
+  <desc id="desc">The November chassis requests went from Hermes on Brodex to the Mac service,
+    then over USB to the handheld and over RF to the robot Mega. Replies came back the same way.
+    The separate yellow deck still drives two active head leads. The dashed proposal adds head-only
+    logic, a protected four-AA motor circuit, its own return and an independent disconnect.
+    Direct motor termination, driver choice, timing and cutoff remain unverified. No wiring or RF use is authorized.</desc>
+  <defs>
     <style>
-      .bg{fill:#071116}.panel{fill:#0b171d;stroke:#87a7b2;stroke-width:2}.cyan{stroke:#2de2e6}.white{stroke:#d9edf2}.muted{stroke:#71909b}.dash{stroke-dasharray:10 8}.line{fill:none;stroke-width:2.5}.thin{fill:none;stroke-width:1.5}.node{fill:#0d1c22;stroke:#d9edf2;stroke-width:2}.nodeC{fill:#0b2024;stroke:#2de2e6;stroke-width:2.5}.unknown{fill:#111b20;stroke:#71909b;stroke-width:2;stroke-dasharray:8 6}.txt{fill:#d9edf2;font-family:"Berkeley Mono","Ioskeley Mono",Hermit,"Caskaydia Cove",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px}.small{font-size:15px}.tiny{font-size:13px}.head{font-size:30px;font-weight:700;letter-spacing:2px}.sub{font-size:20px;font-weight:700;letter-spacing:1px}.ref{fill:#2de2e6;font-size:15px;font-weight:700}.note{fill:#9bb3bb;font-size:14px}.cyanFill{fill:#2de2e6}.arrow{marker-end:url(#arrow)}.arrowW{marker-end:url(#arrowW)}
+      text { font-family:"Berkeley Mono","Ioskeley Mono",Hermit,"Caskaydia Cove",ui-monospace,Menlo,monospace; font-size:18px; fill:#d9edf2 }
+      .heading { font-size:30px; font-weight:700; letter-spacing:1px }
+      .label { font-size:20px; font-weight:700 }
+      .note { font-size:14px }
+      .key { fill:#2de2e6; font-weight:700 }
+      .right { text-anchor:end }
+      .center { text-anchor:middle }
+      .bg { fill:#071116 }
+      .block { fill:#0b171d; stroke:#71909b; stroke-width:2 }
+      .rule { fill:none; stroke:#2de2e6; stroke-width:1.5 }
+      .divider { fill:none; stroke:#71909b; stroke-width:1.5 }
+      .signal { stroke:#2de2e6; stroke-width:2.5; fill:none; marker-end:url(#logic) }
+      .power { stroke:#d9edf2; stroke-width:2.5; fill:none; marker-end:url(#current) }
+      .reference { stroke:#2de2e6; stroke-width:2.5; fill:none }
+      .proposed { stroke-dasharray:10 7 }
     </style>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2de2e6"/></marker>
-    <marker id="arrowW" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#d9edf2"/></marker>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#16313a" stroke-width="1"/></pattern>
-  </defs><rect class="bg" width="1600" height="1000"/><text class="txt head" x="55" y="65">SHEET 08 / DIRECT ONBOARD HEAD DRIVE</text><text class="txt note" x="55" y="105">SOURCE-LED DESIGN / 2026-10-28 / NOT INSTALLED ACCEPTANCE</text><rect class="node" x="60" y="200" width="300" height="125"/><text class="txt" x="80" y="232" style="font-size:18px">HERMES ON PC</text><text class="txt" x="80" y="259" style="font-size:18px">Named bounded action</text><text class="txt" x="80" y="286" style="font-size:18px">Proposed MCP extension</text><rect class="node" x="430" y="200" width="300" height="125"/><text class="txt" x="450" y="232" style="font-size:18px">EXISTING USB / RF</text><text class="txt" x="450" y="259" style="font-size:18px">PC-side bridge</text><text class="txt" x="450" y="286" style="font-size:18px">No head tether</text><rect class="node" x="800" y="200" width="300" height="125"/><text class="txt" x="820" y="232" style="font-size:18px">EXISTING ROBOT MEGA</text><text class="txt" x="820" y="259" style="font-size:18px">Validates action / TTL</text><text class="txt" x="820" y="286" style="font-size:18px">Owns PWM and STOP</text><path class="line cyan arrow" d="M360 262H430"/><path class="line cyan arrow" d="M730 262H800"/><rect class="nodeC" x="800" y="470" width="300" height="155"/><text class="txt" x="820" y="502" style="font-size:18px">ONBOARD H-BRIDGE</text><text class="txt" x="820" y="529" style="font-size:18px">Direction / speed</text><text class="txt" x="820" y="556" style="font-size:18px">Dedicated disable</text><text class="txt" x="820" y="583" style="font-size:18px">Carrier-specific bias</text><rect class="node" x="1180" y="470" width="350" height="155"/><text class="txt" x="1200" y="502" style="font-size:18px">EXISTING TWO WIRES</text><text class="txt" x="1200" y="529" style="font-size:18px">Coupled head motor</text><text class="txt" x="1200" y="556" style="font-size:18px">Eyes / ears / beak</text><text class="txt" x="1200" y="583" style="font-size:18px">No new pose feedback</text><path class="line cyan arrow" d="M950 325V470"/><text class="txt ref" x="970" y="395">LOGIC ONLY</text><path class="line white arrowW" d="M1100 550H1180"/><rect class="node" x="60" y="490" width="300" height="110"/><text class="txt" x="80" y="522" style="font-size:18px">EXISTING FOUR AAs</text><text class="txt" x="80" y="549" style="font-size:18px">Relocate holder onboard</text><text class="txt" x="80" y="576" style="font-size:18px">Motor power source</text><rect class="node" x="430" y="490" width="285" height="110"/><text class="txt" x="450" y="522" style="font-size:18px">FUSE / DISCONNECT</text><text class="txt" x="450" y="549" style="font-size:18px">Verify fuse rating</text><text class="txt" x="450" y="576" style="font-size:18px">Separate head power</text><path class="line white arrowW" d="M360 545H430"/><path class="line white arrowW" d="M715 545H800"/><text class="txt" x="75" y="690">Power: AA -&gt; fuse -&gt; H-bridge -&gt; motor. Motor current never passes through MCU GPIO.</text><text class="txt" x="75" y="730">Verify a shared logic ground. Keep AA positive separate from chassis battery positive.</text><text class="txt small" x="75" y="790">DRV8833: factory current limit, SLP default low; selected carrier unavailable on Amazon.</text><text class="txt small" x="75" y="825">TB6612: Amazon alternative; no adjustable current limit; add default-off STBY pulldown.</text><text class="txt ref" x="75" y="880">SOFTWARE REQUIRED: head MCP/RF actions, timer reservation, head-only arming and shutdown.</text><text class="txt note" x="75" y="925">STOP / DISARM / reset / expiry must disable head PWM even while the AA pack stays connected.</text><text class="txt note" x="75" y="960">Proposed reference design only / no head hardware connected, firmware flashed or movement tested.</text></svg>
+    <marker id="logic" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="12"
+            refX="15" refY="6" orient="auto">
+      <path d="M0 0L15 6L0 12Z" fill="#2de2e6"/>
+    </marker>
+    <marker id="current" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="12"
+            refX="15" refY="6" orient="auto">
+      <path d="M0 0L15 6L0 12Z" fill="#d9edf2"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="1000"/>
+  <text class="heading" x="48" y="54">SHEET 08 / DIRECT ONBOARD HEAD DRIVE</text>
+  <text class="key right" x="1552" y="52">CONCEPT ONLY  /  NO WIRING OR RF AUTHORIZATION</text>
+  <path class="rule" d="M48 76H1552"/>
+
+  <g id="recorded-route">
+    <text class="label" x="48" y="114">01 / RECORDED CHASSIS ROUTE</text>
+    <text class="note right" x="1552" y="112">23 NOV 2026  /  SUPERVISED TABLETOP  /  RADIO HOLD INCLUDES TELEMETRY</text>
+
+    <rect class="block" x="48" y="136" width="232" height="114"/>
+    <text class="label" x="65" y="168">Hermes on Brodex</text>
+    <text x="65" y="200">MCP client</text>
+    <text x="65" y="227">Named actions</text>
+
+    <rect class="block" x="390" y="136" width="215" height="114"/>
+    <text class="label" x="407" y="168">Mac service</text>
+    <text x="407" y="200">Bench admission</text>
+    <text x="407" y="227">Host USB owner</text>
+
+    <rect class="block" x="715" y="136" width="245" height="114"/>
+    <text class="label" x="732" y="168">Handheld + radio</text>
+    <text x="732" y="200">ATmega328P bridge</text>
+    <text x="732" y="227">Checks each frame</text>
+
+    <rect class="block" x="1070" y="136" width="482" height="114"/>
+    <path class="divider" d="M1312 136V250"/>
+    <text class="label" x="1087" y="168">Robot Mega</text>
+    <text x="1087" y="200">V3.1 / ATmega2560</text>
+    <text x="1087" y="227">P1 command radio</text>
+    <text class="label" x="1330" y="168">P2 / ESP-01</text>
+    <text x="1330" y="200">Diagnostics only</text>
+    <text x="1330" y="227">Chassis supply</text>
+
+    <g class="center">
+      <text class="note key" x="335" y="164">SSH socket</text>
+      <path class="signal" d="M281 178H389"/>
+      <path class="signal" d="M389 208H281"/>
+      <text class="note" x="335" y="234">reply</text>
+      <text class="note key" x="660" y="164">USB</text>
+      <path class="signal" d="M606 178H714"/>
+      <path class="signal" d="M714 208H606"/>
+      <text class="note" x="660" y="234">reply</text>
+      <text class="note key" x="1015" y="164">RF</text>
+      <path class="signal" d="M961 178H1069"/>
+      <path class="signal" d="M1069 208H961"/>
+      <text class="note" x="1015" y="234">reply</text>
+    </g>
+  </g>
+
+  <g id="legacy-head">
+    <text class="note key" x="48" y="284">SEPARATE LEGACY HEAD</text>
+    <text x="48" y="313">Four AAs feed the yellow deck. Two active leads reach the head.</text>
+    <text x="48" y="340">Eyes, ears and beak move together. The internal load is unknown.</text>
+  </g>
+
+  <g id="proposed-signals">
+    <path class="rule" d="M48 364H817"/>
+    <text class="label" x="48" y="398">02 / PROPOSED HEAD-ONLY CONTROL</text>
+    <text x="48" y="429">New presets and replies over the same route. No tether or manual input.</text>
+    <text x="48" y="456">Keep A15/A14 leg banks off from preflight to shutdown. No chassis ARM.</text>
+
+    <path class="signal proposed" d="M1095 251V483"/>
+    <text class="note key right" x="1077" y="305">LOGIC ONLY</text>
+    <text class="right" x="1077" y="332">PWM + direction</text>
+    <text class="right" x="1077" y="359">Dedicated disable</text>
+    <path class="reference proposed" d="M1164 251V483"/>
+    <rect class="bg" x="1100" y="374" width="128" height="50"/>
+    <text class="note key center" x="1164" y="392">LOGIC GND</text>
+    <text class="note center" x="1164" y="414">Verify first</text>
+    <path class="signal proposed" d="M1233 483V251"/>
+    <text class="note key" x="1250" y="305">FAULT RETURN</text>
+    <text x="1250" y="332">If the driver supports it</text>
+    <text x="1250" y="359">Bias and latch locally</text>
+    <text class="note" x="1250" y="394">D2/D3 and Timer3 are provisional.</text>
+    <text class="note" x="1250" y="417">Preserve RF SPI and Timers 2 / 4.</text>
+    <text class="note" x="1250" y="440">No head telemetry is installed.</text>
+  </g>
+
+  <g id="proposed-motor-circuit">
+    <rect class="block proposed" x="48" y="484" width="258" height="139"/>
+    <text class="note key" x="65" y="512">PROPOSED RELOCATION</text>
+    <text class="label" x="65" y="546">Four-AA holder</text>
+    <text x="65" y="577">Loaded voltage TBD</text>
+    <text x="65" y="604">AA+ for head only</text>
+
+    <rect class="block proposed" x="397" y="484" width="333" height="139"/>
+    <text class="note key" x="414" y="512">PROPOSED PROTECTION</text>
+    <text class="label" x="414" y="546">Fuse + DC disconnect</text>
+    <text x="414" y="577">Independent power cut</text>
+    <text x="414" y="604">Load and wire ratings TBD</text>
+
+    <rect class="block proposed" x="821" y="484" width="431" height="139"/>
+    <text class="note key" x="838" y="512">PROPOSED ONBOARD DRIVER</text>
+    <text class="label" x="838" y="546">Current-limited H-bridge</text>
+    <text x="838" y="577">Protected input + local bypass</text>
+    <text x="838" y="604">Default off through boot and reset</text>
+
+    <rect class="block proposed" x="1343" y="484" width="209" height="139"/>
+    <text class="note key" x="1360" y="512">INFERRED LOAD</text>
+    <text class="label" x="1360" y="546">DC motor?</text>
+    <text x="1360" y="577">Trace pair first</text>
+    <text x="1360" y="604">Position unknown</text>
+
+    <path class="power proposed" d="M307 554H396"/>
+    <text class="note center" x="351" y="539">AA +</text>
+    <path class="power proposed" d="M731 554H820"/>
+    <text class="note center" x="775" y="539">VMotor</text>
+    <path class="power proposed" d="M1253 538H1342"/>
+    <path class="power proposed" d="M1342 574H1253"/>
+    <text class="note center" x="1297" y="518">OUT 1</text>
+    <text class="note center" x="1297" y="602">OUT 2</text>
+    <path class="power proposed" d="M1036 624V672H177V624"/>
+    <text class="center" x="606" y="657">Motor return to AA negative, away from logic wiring</text>
+    <text class="note right" x="1552" y="654">One proposed drive polarity shown.</text>
+    <text class="note right" x="1552" y="676">Neither output is a fixed ground.</text>
+  </g>
+
+  <path class="rule" d="M48 705H1552"/>
+  <g id="carrier-limits">
+    <text class="label" x="48" y="742">03 / CARRIER REFERENCES ONLY</text>
+    <text class="note right" x="1552" y="740">DASHED = PROPOSED OR INFERRED  /  CYAN = SIGNALS  /  WHITE = MOTOR CURRENT</text>
+    <path class="divider" d="M800 766V866"/>
+    <text class="key" x="48" y="784">Adafruit #3297 / DRV8833</text>
+    <text x="48" y="812">2.7–10.8 V at protected VMotor. SLP defaults low (off).</text>
+    <text x="48" y="838">0.8–1.2 A calculated chopping threshold before shunt tolerance.</text>
+    <text x="48" y="864">Use open-drain FLT to latch drive off before chip retry.</text>
+    <text class="key" x="833" y="784">Adafruit #2448 / TB6612FNG</text>
+    <text x="833" y="812">4.5–13.5 V motor input. Separate logic VCC.</text>
+    <text x="833" y="838">STBY low disables drive. The board pulls it high via 10 kΩ.</text>
+    <text x="833" y="864">PWM low can brake. No adjustable current limit.</text>
+  </g>
+
+  <path class="divider" d="M48 888H1552"/>
+  <text x="48" y="920">DISARM, STOP, fault, link loss or expiry must disable drive and disconnect PWM. No auto-restart or always-live AA divider.</text>
+  <text class="note" x="48" y="953">Sources and limits  /  08-head-direct-drive.md  ·  V3.1 schematic  ·  Adafruit pinouts  ·  TI, Toshiba and Microchip datasheets</text>
+  <text class="note key right" x="1552" y="953">NO PARTS SELECTED</text>
+</svg>

@@ -1,3 +1,9 @@
+---
+created: 2026-10-15T22:18:57Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
 # Hardware photo evidence
 
 The [2026-10-15 manifest](2026-10-15/manifest.json) records file names, source
@@ -42,6 +48,17 @@ earlier unreadable-revision and hidden-control notes. Do not infer ON/OFF from
 the plunger position alone. The leg image records an asymmetric position and an
 operator-reported symptom; it does not establish the mechanical/electrical cause.
 
+## Published schematic derivatives
+
+On 2026-12-31, the revised [hardware sheets](../../../.schematics/README.md)
+replaced four earlier generated hardware illustrations with
+renderings of their corresponding editable SVGs. The [turn illustration](../../../.schematics/movements/turns.md)
+was revised from the previous illustration. Its [prompt history](../../../.schematics/movements/prompts.md#turn-caption-revision-2026-12-31)
+records the change. No camera pixels or people appear in those five new
+images. No additional original hardware photography or recordings were
+published. The reviewed-media registry tracks the approved raster bytes.
+The dated photo manifests continue to cover the hardware evidence only.
+
 ## Publishing camera evidence
 
 1. Save and retain the original outside the repository in the private archive.
@@ -74,3 +91,7 @@ SVGs and archives before publishing those containers.
 Git history can retain an earlier file after a replacement. The redacted
 chassis copy addresses the current tree. The earlier original may still
 be available through historical revisions or copies.
+
+## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Documented derived diagrams and retained the original evidence masks.

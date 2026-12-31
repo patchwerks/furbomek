@@ -1,4 +1,13 @@
+---
+created: 2026-12-31T13:17:48Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
 # Tuck preview and curl-up
+
+This trajectory belongs to the November 21 expressive build. The later
+[mixed Mega](README.md#evidence) rejects this command.
 
 ![Tuck Preview, Figs. 1–8, lowering and stepping inward](figures/tuck-entry.png)
 
@@ -36,3 +45,7 @@ request completed in **2,416 ms** with normal DISARM. The 11 mm drop is
 the commanded body target for planted feet. The supported run measured
 leg motion and the loaded check for this larger path is pending.
 [Evidence](README.md#evidence)
+
+## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Scoped the trajectory to the historical expressive build.

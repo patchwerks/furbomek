@@ -1,74 +1,127 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
-  <title id="title">Furby audio and mechanism evidence blueprint</title>
-  <desc id="desc">Patent-style line drawing separating a patent-described 1998 speech and motor architecture, actual-unit unknowns, and the proposed Furb-o-Mek TTS, OBS, local playback, and facial timing architecture.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Sheet 05 / Furby audio and coupled motion</title>
+  <desc id="desc">The owner reports a small Bluetooth speaker attached under the modified head. The original-era patent shows a different speaker and a motor with optical feedback. A proposed jabberWERK timeline would serve OBS, local playback and the character broker. Physical gestures require separate approval and local safeguards.</desc>
   <defs>
     <style>
-      .bg{fill:#071116}.panel{fill:#0b171d;stroke:#87a7b2;stroke-width:2}.cyan{stroke:#2de2e6}.white{stroke:#d9edf2}.muted{stroke:#71909b}.dash{stroke-dasharray:10 8}.line{fill:none;stroke-width:2.5}.thin{fill:none;stroke-width:1.5}.node{fill:#0d1c22;stroke:#d9edf2;stroke-width:2}.nodeC{fill:#0b2024;stroke:#2de2e6;stroke-width:2.5}.unknown{fill:#111b20;stroke:#71909b;stroke-width:2;stroke-dasharray:8 6}.txt{fill:#d9edf2;font-family:"Berkeley Mono","Ioskeley Mono",Hermit,"Caskaydia Cove",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px}.small{font-size:15px}.tiny{font-size:13px}.head{font-size:30px;font-weight:700;letter-spacing:2px}.sub{font-size:20px;font-weight:700;letter-spacing:1px}.ref{fill:#2de2e6;font-size:15px;font-weight:700}.note{fill:#9bb3bb;font-size:14px}.cyanFill{fill:#2de2e6}.arrow{marker-end:url(#arrow)}.arrowW{marker-end:url(#arrowW)}
+      text { font: 18px "Berkeley Mono", "Ioskeley Mono", Hermit, "Caskaydia Cove", ui-monospace, Menlo, monospace; fill: #d9edf2 }
+      .title { font-size: 30px; font-weight: bold; letter-spacing: 1px }
+      .section { font-size: 20px; font-weight: bold; letter-spacing: 1px }
+      .tag { font-size: 14px; font-weight: bold; fill: #2de2e6; letter-spacing: 1px }
+      .note { font-size: 14px; fill: #a7c3cc }
+      .end { text-anchor: end }
+      .middle { text-anchor: middle }
+      .panel { fill: #0b171d; stroke: #71909b; stroke-width: 2 }
+      .box { fill: #071116; stroke: #d9edf2; stroke-width: 2 }
+      .proposal { fill: #071116; stroke: #2de2e6; stroke-width: 2; stroke-dasharray: 9 6 }
+      .rule { fill: none; stroke: #71909b; stroke-width: 1.5 }
+      .accent { fill: none; stroke: #2de2e6; stroke-width: 1.5 }
+      .flow { fill: none; stroke: #d9edf2; stroke-width: 2.5; marker-end: url(#white) }
+      .planned { fill: none; stroke: #2de2e6; stroke-width: 2.5; stroke-dasharray: 9 6; marker-end: url(#cyan) }
     </style>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2de2e6"/></marker>
-    <marker id="arrowW" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#d9edf2"/></marker>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#16313a" stroke-width="1"/></pattern>
+    <marker id="white" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#d9edf2"/>
+    </marker>
+    <marker id="cyan" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#2de2e6"/>
+    </marker>
   </defs>
-  <rect class="bg" width="1600" height="1000"/>
-  <rect width="1600" height="1000" fill="url(#grid)" opacity="0.55"/>
-  <text class="txt head" x="60" y="62">SHEET 05 — FURBY AUDIO + COUPLED MECHANISM</text>
-  <text class="txt note" x="60" y="91">EVIDENCE BLUEPRINT • NOT A VERIFIED WIRING DRAWING • 2026-09-21</text>
+  <rect width="1600" height="1000" fill="#071116"/>
+  <text class="title" x="48" y="60">SHEET 05 / FURBY AUDIO AND COUPLED MOTION</text>
+  <text class="tag end" x="1552" y="57">FURB-O-MEK   /   2026-12-31</text>
+  <text class="note" x="48" y="91">Evidence and proposed signal flow. No verified wiring or head actuation.</text>
+  <text class="note end" x="1552" y="91">Bracketed numbers refer to the companion note.</text>
+  <path class="accent" d="M48 109H1552"/>
 
-  <rect class="panel" x="45" y="120" width="1510" height="330" rx="6"/>
-  <text class="txt sub" x="70" y="156">A — PATENT-DESCRIBED 1998-ERA EMBODIMENT</text>
-  <text class="txt note" x="70" y="180">US6544098B1 / US6149490A / US6497607B1 • illustrative architecture, not proof of installed unit</text>
+  <g id="modified-head">
+    <rect class="panel" x="48" y="130" width="1504" height="183"/>
+    <text class="section" x="74" y="165">A / MODIFIED HEAD</text>
+    <path class="rule" d="M74 180H1526M545 196V292M1070 196V292"/>
+    <text class="tag" x="74" y="211">OWNER REPORT   /   LOCAL AUDIO</text>
+    <text x="74" y="243">Small external Bluetooth speaker</text>
+    <text x="74" y="269">attached under the head</text>
+    <text class="note" x="74" y="294">Pairing, power and playback delay unverified</text>
+    <text class="tag" x="570" y="211">OWNER REPORT   /   LEGACY DECK</text>
+    <text x="570" y="243">Four AAs supply the yellow deck.</text>
+    <text x="570" y="269">One active pair reaches the head.</text>
+    <text class="note" x="570" y="294">Eyes, ears and beak move together.</text>
+    <text class="tag" x="1095" y="211">TBD   /   INSIDE THE HEAD [120]</text>
+    <text x="1095" y="243">Factory speaker, wiring and load</text>
+    <text x="1095" y="269">Motor termination and feedback</text>
+    <text class="note" x="1095" y="294">Direct motor drive remains an inference.</text>
+  </g>
 
-  <rect class="node" x="75" y="215" width="245" height="90" rx="4"/>
-  <text class="txt" x="98" y="250">INFORMATION</text><text class="txt" x="98" y="276">PROCESSOR</text><text class="txt ref" x="285" y="298">[101]</text>
-  <rect class="node" x="410" y="215" width="285" height="90" rx="4"/>
-  <text class="txt" x="435" y="246">TI TSP50C04</text><text class="txt small" x="435" y="274">LPC + 10-bit DAC</text><text class="txt ref" x="655" y="298">[103]</text>
-  <rect class="node" x="790" y="215" width="235" height="90" rx="4"/>
-  <path class="line white" d="M835 261h22l16-22v44l-16-22h-22zM880 244q28 17 0 34M893 234q45 27 0 54"/>
-  <text class="txt small" x="925" y="251">32 Ω</text><text class="txt small" x="925" y="276">SPEAKER</text><text class="txt ref" x="990" y="298">[104]</text>
-  <path class="line white arrowW" d="M320 260H410"/><text class="txt tiny" x="325" y="204">D0–D3 + CTS [102]</text>
-  <path class="line white arrowW" d="M695 260H790"/>
+  <g id="patent-comparison">
+    <rect class="panel" x="48" y="333" width="1504" height="319"/>
+    <text class="section" x="74" y="370">B / PATENT-DESCRIBED MECHANISM</text>
+    <text class="note end" x="1526" y="369">1998-era family   /   US6149490A · US6497607B1 · US6544098B1</text>
 
-  <rect class="node" x="75" y="340" width="205" height="70" rx="4"/><text class="txt small" x="98" y="370">MOTOR DRIVE</text><text class="txt ref" x="242" y="401">[111]</text>
-  <rect class="node" x="345" y="340" width="205" height="70" rx="4"/><text class="txt small" x="369" y="370">REV. MOTOR</text><text class="txt ref" x="512" y="401">[112]</text>
-  <rect class="node" x="615" y="340" width="230" height="70" rx="4"/><text class="txt small" x="640" y="370">GEAR / CAM SHAFT</text><text class="txt ref" x="807" y="401">[113]</text>
-  <rect class="node" x="910" y="340" width="240" height="70" rx="4"/><text class="txt small" x="936" y="370">COUPLED FACE</text><text class="txt ref" x="1112" y="401">[114]</text>
-  <rect class="node" x="1220" y="325" width="280" height="85" rx="4"/><text class="txt small" x="1245" y="354">POSITION WHEEL /</text><text class="txt small" x="1245" y="379">OPTICAL SENSOR</text><text class="txt ref" x="1460" y="401">[115]</text>
-  <path class="line white arrowW" d="M280 375H345"/><path class="line white arrowW" d="M550 375H615"/><path class="line white arrowW" d="M845 375H910"/>
-  <path class="thin white arrowW" d="M1220 325V315H360V225H320"/>
+    <rect class="box" x="75" y="394" width="250" height="72"/>
+    <text class="tag" x="93" y="419">[101] CONTROL</text>
+    <text x="93" y="448">Main processor</text>
+    <path class="rule" d="M325 438H510"/>
+    <text class="note middle" x="417" y="422">D0–D3 + CTS [102]</text>
+    <rect class="box" x="510" y="394" width="300" height="72"/>
+    <text class="tag" x="528" y="419">[103] TI TSP50C04</text>
+    <text x="528" y="448">LPC speech · 10-bit DAC</text>
+    <path class="flow" d="M810 430H880"/>
+    <rect class="box" x="880" y="394" width="300" height="72"/>
+    <text class="tag" x="898" y="419">[104] PATENT SPEAKER</text>
+    <text x="898" y="448">32 Ω · DAC output</text>
+    <rect class="box" x="1240" y="394" width="285" height="72"/>
+    <text class="tag" x="1258" y="419">[115] SLOTTED WHEEL</text>
+    <text x="1258" y="448">Optical counter</text>
 
-  <rect class="panel" x="45" y="475" width="530" height="235" rx="6"/>
-  <text class="txt sub" x="70" y="511">B — ACTUAL UNIT: TBD</text>
-  <rect class="unknown" x="75" y="545" width="465" height="125" rx="5"/>
-  <text class="txt small" x="100" y="577">MEASURE / PHOTOGRAPH:</text>
-  <text class="txt small" x="100" y="607">speaker label • Ω • connector • drive</text>
-  <text class="txt small" x="100" y="635">PCB/chips • motor • position feedback</text>
-  <text class="txt ref" x="500" y="662">[120]</text>
-  <text class="txt note" x="75" y="695">No standalone amplifier or 32 Ω reuse claim until measured.</text>
+    <path class="flow" d="M1310 466V489H260V466"/>
+    <text class="note" x="342" y="510">Position counts return to the controller</text>
+    <path class="flow" d="M140 466V532"/>
+    <rect class="box" x="75" y="532" width="250" height="72"/>
+    <text class="tag" x="93" y="557">[111] MOTOR DRIVE</text>
+    <text x="93" y="586">Direction control</text>
+    <path class="flow" d="M325 568H395"/>
+    <rect class="box" x="395" y="532" width="250" height="72"/>
+    <text class="tag" x="413" y="557">[112] MOTOR</text>
+    <text x="413" y="586">Reversible drive</text>
+    <path class="flow" d="M645 568H715"/>
+    <rect class="box" x="715" y="532" width="315" height="72"/>
+    <text class="tag" x="733" y="557">[113] GEARS AND CAMS</text>
+    <text x="733" y="586">Common control shaft</text>
+    <path class="flow" d="M930 532V509H1455V466"/>
+    <path class="flow" d="M1030 568H1100"/>
+    <rect class="box" x="1100" y="532" width="425" height="72"/>
+    <text class="tag" x="1118" y="557">[114] COUPLED LINKAGES</text>
+    <text x="1118" y="586">Eyes, lids, beak, ears and body</text>
+    <text class="note" x="75" y="634">Comparison only. The patent does not establish this head’s generation, speaker rating, sensor or cam position.</text>
+  </g>
 
-  <rect class="panel" x="600" y="475" width="955" height="385" rx="6"/>
-  <text class="txt sub" x="625" y="511">C — PROJECT PROPOSAL: ONE AUDIO / TIMING CLOCK</text>
-  <rect class="nodeC" x="635" y="545" width="240" height="90" rx="4"/>
-  <text class="txt" x="664" y="578">CONVERSATION</text><text class="txt small" x="664" y="604">Hermes + TTS</text><text class="txt ref" x="837" y="628">[131]</text>
-  <rect class="nodeC" x="970" y="545" width="260" height="90" rx="4"/>
-  <text class="txt" x="998" y="578">PCM + EVENTS</text><text class="txt small" x="998" y="604">timestamp authority</text><text class="txt ref" x="1192" y="628">[132]</text>
-  <path class="line cyan arrow" d="M875 590H970"/>
+  <g id="proposed-timing">
+    <rect class="panel" x="48" y="672" width="1504" height="259"/>
+    <text class="section" x="74" y="709">C / PROPOSED SPEECH TIMING</text>
+    <text class="note end" x="1526" y="708">Dashed paths show planned audio and events. No motor commands.</text>
+    <rect class="proposal" x="75" y="767" width="250" height="103"/>
+    <text class="tag" x="93" y="792">[131] jabberWERK</text>
+    <text x="93" y="821">Speech synthesis</text>
+    <text class="note" x="93" y="849">Hermes supplies the text.</text>
+    <path class="planned" d="M325 818H395"/>
+    <rect class="proposal" x="395" y="767" width="275" height="103"/>
+    <text class="tag" x="413" y="792">[132] ONE CLOCK</text>
+    <text x="413" y="821">PCM and timestamps</text>
+    <text class="note" x="413" y="849">Energy, visemes, cancel</text>
+    <path class="planned" d="M670 794H719V756H778"/>
+    <path class="planned" d="M670 818H778"/>
+    <path class="planned" d="M670 842H719V880H778"/>
+    <rect class="proposal" x="778" y="733" width="307" height="46"/>
+    <text x="796" y="762">[133] OBS program</text>
+    <rect class="proposal" x="778" y="795" width="307" height="46"/>
+    <text x="796" y="824">[134] Local playback</text>
+    <rect class="proposal" x="778" y="857" width="307" height="46"/>
+    <text x="796" y="886">[135] Character broker</text>
+    <text x="1110" y="762">Timed audio for recording</text>
+    <text x="1110" y="824">Measure delay at the speaker.</text>
+    <text x="1110" y="876">Avatar and face cues only.</text>
+    <text class="note" x="1110" y="900">Physical gestures need separate admission.</text>
+  </g>
 
-  <rect class="nodeC" x="635" y="705" width="240" height="95" rx="4"/>
-  <text class="txt small" x="663" y="738">OBS PROGRAM AUDIO</text><text class="txt small" x="663" y="765">stream + record</text><text class="txt ref" x="837" y="792">[133]</text>
-  <rect class="unknown" x="970" y="705" width="260" height="95" rx="4"/>
-  <text class="txt small" x="998" y="738">LOCAL PLAYBACK</text><text class="txt small" x="998" y="765">amp + speaker TBD</text><text class="txt ref" x="1192" y="792">[134]</text>
-  <rect class="nodeC" x="1320" y="705" width="200" height="95" rx="4"/>
-  <text class="txt small" x="1347" y="738">FACE / AVATAR</text><text class="txt small" x="1347" y="765">bounded timing</text><text class="txt ref" x="1482" y="792">[135]</text>
-  <path class="line cyan arrow" d="M1060 635V675H755V705"/>
-  <path class="line cyan arrow" d="M1100 635V705"/>
-  <path class="line cyan arrow" d="M1140 635V675H1420V705"/>
-  <text class="txt note" x="625" y="837">Bluetooth may monitor early demos; it is not the authoritative face-sync clock.</text>
-
-  <rect class="panel" x="45" y="885" width="1510" height="80" rx="4"/>
-  <text class="txt small" x="70" y="918">EVIDENCE LEGEND:</text>
-  <line class="line white" x1="250" y1="912" x2="310" y2="912"/><text class="txt small" x="325" y="918">PATENT-DESCRIBED</text>
-  <line class="line muted dash" x1="540" y1="912" x2="600" y2="912"/><text class="txt small" x="615" y="918">ACTUAL-UNIT UNKNOWN</text>
-  <line class="line cyan" x1="905" y1="912" x2="965" y2="912"/><text class="txt small" x="980" y="918">PROJECT PROPOSAL</text>
-  <text class="txt tiny" x="70" y="948">CAUTION: SPEAKER REUSE IS TBD PENDING LABEL, DC RESISTANCE, CONNECTOR AND DIFFERENTIAL DRIVE MEASUREMENTS.</text>
+  <text class="note" x="48" y="969">Sources   /   hardware.json · PLAN §§2.4–2.5, 4.4 · patent index · 05-furby-audio-mechanism.md</text>
+  <text class="tag end" x="1552" y="969">BLUETOOTH DOES NOT SET THE CLOCK</text>
 </svg>

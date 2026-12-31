@@ -1,3 +1,9 @@
+---
+created: 2026-12-31T13:17:48Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
 # Forward and scuttle baseline
 
 ![Five body-frame figures showing a two-tripod forward cycle](figures/forward.png)
@@ -5,11 +11,12 @@
 [Exact nominal targets](target-maps/forward.svg)
 
 The sketch shows the chassis outline and foot targets from above. The
-Mac gateway runs **two** Forward phases within one request. The reference
+November 20 Mac route ran **two** Forward phases within one request. The reference
 starts at nominal Active after boot, with tripod B swinging first. An
-already-advanced gait index can swap the order. Scuttle currently uses
-this Forward cycle as its baseline. A separate speed preset or repeated
-scuttle cadence remains a proposal.
+already-advanced gait index can swap the order. Scuttle refers to this
+historical baseline. The [mixed build](../../docs/hardware/controller-baseline.md#supervised-motion)
+rejects this plain command. Its tabletop forward presets have their own
+operating conditions and do not inherit the displacement shown here.
 
 The default vendor forward parameter is 42 mm, divided into two 21 mm
 phase parameters. The following fore-aft foot coordinates are offsets
@@ -29,3 +36,7 @@ checks the proposed gait geometry and may reject a swing or lower the
 swinging group at a fallback position. The historical two-phase pass
 advanced the tracked chassis about **30 px**. Tabletop traction, initial
 pose and end settling affect observed travel. [Evidence](README.md#evidence)
+
+## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Separated the historical forward example from the tabletop presets.

@@ -534,7 +534,8 @@
     "recorded_on": "2026-10-28",
     "status": "documentation only; no source implementation, flash, EEPROM change, reset or hardware test",
     "design": ".schematics/08-head-direct-drive.md",
-    "remaining": "Head MCP/frame actions, explicit timer reservation, head-only arming, dedicated disable and PWM shutdown on STOP/DISARM/reset/expiry",
+    "reviewed_on": "2026-12-31",
+    "remaining": "Verify both controller versions before any ARM. Require independent head preflight, local expiry, dedicated hardware disable, pin and timer qualification, power isolation and approved physical tests.",
     "installed_image_unchanged": true
   }
 }

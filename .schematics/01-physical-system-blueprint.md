@@ -1,43 +1,47 @@
-# Sheet 01 — Physical system blueprint
+---
+created: 2026-09-22T00:00:17Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
+# Sheet 01 — Physical system
 
-**2026-10-28 correction:** [Sheet 07](07-chassis-reference-measurements.md) derives an approximately 115 mm square body envelope from the official scaled alignment outline. It is not an installed top-deck/holes measurement. [Sheet 08](08-head-direct-drive.md) is the current proposed onboard head-drive path.
+[Open the vector drawing](01-physical-system-blueprint.svg) · [PNG export](01-physical-system-blueprint.png) · [Index](README.md)
 
-Companion image: [01-physical-system-blueprint.png](./01-physical-system-blueprint.png)
+The face points up in the locator and left in the side view. The joint symbols
+show how many actuators there are. They do not locate pivots for drilling or
+assign limb numbers to camera left and right. See the [logical map](02-onboard-control-electronics.md)
+for controller assignments.
 
-## Purpose
+## Body and power sources
 
-Locate the observed subsystems and define where present evidence ends. This sheet is not a dimensional drawing, center-of-gravity analysis, load calculation, or wiring diagram.
-
-## Label status
-
-| Feature | Status | What is supportable |
+| Assembly | Evidence | Limit |
 |---|---|---|
-| Six-leg chassis and 18 hobby servos | Observed; platform identity inferred | Geometry is visible and consistent with FNK0031; exact servo and board revisions are TBD |
-| Furby-like head and coupled mechanism | Observed; generation inferred | A salvaged animated head is installed; original 1998-era architecture is the closest cited analogue, not confirmed identity |
-| Dual-cell bay and harness | Observed | Cell chemistry, series/parallel topology, protection, capacity, polarity, and health are TBD |
-| Yellow head-control deck | Observed legacy assembly | Useful for reverse-engineering only; not part of the final external runtime |
-| Robot-mounted gateway location | Proposed | Must be enclosed, strain-relieved, thermally acceptable, radio-tested, and serviceable |
+| Six legs and 18 servo channels | The [chassis](../docs/hardware/evidence/2026-10-15/robot-usb-and-chassis.jpg) and [controller overview](../docs/hardware/evidence/2026-10-15/robot-controller-overview.jpg) match the Freenove platform. | Model, torque, range and payload for the installed servos remain open. The [reported rear-right extension](../docs/hardware/hardware.json) applies only to the tested ARM/Active sequence. |
+| 01 · Body | The dual-cell holder is **under** the chassis. The [V3 guide](reference/freenove/AboutBattery-for-V3.pdf) specifies two 18650 cells. | Exact fitted cells, capacity, protection, rail voltages and load margins need physical evidence. The cells charge separately. Body USB is a separate power path during service. |
+| 02 · Host-side handheld | The [shield and battery](../docs/hardware/evidence/2026-10-15/remote-shield-overview.jpg) and [USB connection](../docs/hardware/evidence/2026-10-15/remote-usb-overview.jpg) belong to the handheld. Its lower board is V4.1. | The November chain used USB data. The photograph cannot establish the active supply or power sharing during that test. No handheld power wire reaches the robot. |
+| 03 · Head | The owner reports four AAs in the black holder feeding the yellow PCB. A two-conductor lead leaves the PCB for the head. | This is the [legacy arrangement](03-head-actuation-control-deck.md). Moving the holder aboard is [proposed](08-head-direct-drive.md). |
+| Face and audio | One mechanism moves the eyes, ears and beak together. The owner reports a Bluetooth speaker under the head. | Factory generation, feedback, internal motor termination and speaker hardware remain unknown. The [patent comparison](05-furby-audio-mechanism.md) cannot establish those details. |
 
-## Final physical boundary
+## Placement and clearance
 
-The robot carries the command receiver and last-line controller. Offboard Linux hosts provide planning, speech, perception, and OBS, but only authenticated bounded messages cross the radio. The robot-mounted MCU/radio and isolation/driver board own TTL expiry, watchdog, head-direction interlock, and immediate stop. Short internal links connect them to the motion controller and internal head driver.
+The [head-up view](01-physical-system-blueprint.svg) follows the relative radio
+positions in the photographs. The [side section](01-physical-system-blueprint.svg)
+shows vertical order only. Neither is a CAD template. P1 and P2 share the
+chassis controller but serve different paths. The [radio hold](../docs/hardware/controller-baseline.md#radio-hold)
+includes telemetry.
 
-The handheld movement remote and yellow facial-control box may be used only during controlled characterization. They are absent in normal operation. Any retained yellow-deck PCB must be internal; external buttons, knob, cable, and human control authority are removed.
+The [calibration outline](07-chassis-reference-measurements.md) is approximately
+113 × 115 mm. A reference bottom alignment outline provides no fastener
+coordinates for the modified upper plate. Before fitting anything, establish
+pack mass, height, usable surface, connector access, antenna clearance,
+head/leg/cable sweep, cooling, balance and independent power isolation.
+Keep an optional removable facade independent of the battery cradle.
+Test representative mass before committing to a print. No enclosure is
+qualified by the drawings.
 
-## Measurements required before mounting hardware
+[Manufacturer kit](https://store.freenove.com/products/fnk0031) · [Component list](https://docs.freenove.com/projects/fnk0031/en/latest/fnk0031/codes/tutorial/List.html) · [Stage 3 measurements](../docs/hardware/head-integration-plan.md#3-measure-the-head-and-mounting-envelope)
 
-1. Record total mass, head mass, center of gravity, chassis clearances, gait envelope, cable sweep, and tipping margin.
-2. Identify cells, protection, charger, rail voltages, idle current, servo peak/stall current, head-motor stall current, and brownout behavior.
-3. Measure enclosure space, airflow, heat, RF shadowing, and antenna separation.
-4. Verify every harness route at all joint extremes and add strain relief and abrasion protection.
-5. Demonstrate a physical actuator-power cutoff with the logic/telemetry rail state documented.
+## Changelog
 
-## Sources
-
-- [Freenove FNK0031 product page](https://store.freenove.com/products/fnk0031)
-- [Freenove component list](https://docs.freenove.com/projects/fnk0031/en/latest/fnk0031/codes/tutorial/List.html)
-- [US6149490A Furby mechanism patent](https://patents.google.com/patent/US6149490A/en)
-
-## Stop conditions
-
-Do not buy replacement batteries, change power topology, add a final enclosure, or operate unsupported until markings, polarity, protection, current, balance, and clearance are measured.
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Moved the cell bay below the deck and separated the three supply contexts.

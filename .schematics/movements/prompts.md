@@ -1,6 +1,15 @@
+---
+created: 2026-12-31T13:17:48Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
 # ImageGen prompt set
 
-The built-in ImageGen tool edited the exact target-map reference for each plate. The PNGs are the selected outputs. The linked SVGs retain the input geometry.
+The built-in ImageGen tool produced illustrations from the original target
+maps. The SVGs retain the nominal geometry. The turn caption was corrected
+in both formats for the two-phase follow-up. The revision below used the
+earlier PNG as input. No source photograph or camera recording was used.
 
 ## poke
 
@@ -66,6 +75,20 @@ Use case: scientific-educational. Asset type: project motion schematic. Image 1 
 Use case: scientific-educational. Asset type: project motion schematic. Image 1 is the exact engineering layout and edit target. Produce a finished, restrained technical instruction plate from Image 1, with white background, crisp dark navy strokes, fine cool-gray panel borders, readable clean typography and restrained teal and amber. Preserve its landscape layout, panel numbers and order, body orientation, exact joint/foot coordinates, printed captions and measurements. Limit the edit to line clarity and display polish. Do not invent mechanisms or add visual decoration. Six figures, left turn in top row and right turn in bottom. Nose always up. The top curved arrow has arrowhead at screen right of the lower arc, counterclockwise; the bottom curved arrow has arrowhead at screen left of the lower arc, clockwise. Amber lifted rings only in Fig. 2 and Fig. 5. Exactly six feet and original coordinate tips in each panel. Keep any empty grid cell empty. Every foot marker or joint must remain distinguishable. No additional components, head, logos, watermarks, perspective distortion or freehand measurement text.
 ```
 
+### Turn caption revision, 2026-12-31
+
+Input at `ced6770` was `figures/turns.png`, SHA-256
+`78c4499a2baef8185a664ef4a59c0acecc116a4cda52c93aae1d7a6dfaf8b3ed`.
+The revised illustration keeps the same [output path](figures/turns.png).
+The [target map](target-maps/turns.svg) and [phase table](turns.md) control
+geometry. Compare both rows for six foot targets in each figure, open amber
+rings in 2 and 5 and opposite turn arrows. The approved digest is in the
+[reviewed media registry](../../docs/hardware/evidence/reviewed-media.sha256).
+
+```text
+Edit only the small subtitle of this technical movement diagram. Replace the old line below LEFT AND RIGHT TURNS with exactly this line: Body-fixed top view · nose up · first of two tripod phases per Mac request · Nov 23, 2026. No other changes. Retain the flat white background, all six numbered panels, legends, arrows and ALL six contact circles per panel in their exact positions with their exact original colors, sizes and fills. Preserve the original 3 by 2 panel geometry and margins. This drawing is used as an engineering reference. The amber markers in figures 2 and 5 are open rings, the teal markers are filled. All six markers in every other figure are filled. Never add or remove markers. Do not change the foot paths or body direction arrows.
+```
+
 ## turns-second-phase
 
 [Edit target](target-maps/turns-second-phase.svg) · [Output](figures/turns-second-phase.png)
@@ -81,3 +104,7 @@ Scientific-educational technical schematic, precise near-identity edit of the su
 ```text
 Use case: scientific-educational. Asset type: project motion schematic. Image 1 is the exact engineering layout and edit target. Produce a finished, restrained technical instruction plate from Image 1, with white background, crisp dark navy strokes, fine cool-gray panel borders, readable clean typography and restrained teal and amber. Preserve its landscape layout, panel numbers and order, body orientation, exact joint/foot coordinates, printed captions and measurements. Limit the edit to line clarity and display polish. Do not invent mechanisms or add visual decoration. Exactly six side views using the same representative leg. Top row chassis goes low to high through figures 1–3. Bottom row chassis goes high to low through figures 4–6. Keep ground lines and the labeled ground-contact toe fixed relative to each panel. Default programmed height change is 15 mm, and the captions must not suggest curling the feet inward. Keep any empty grid cell empty. Every foot marker or joint must remain distinguishable. No additional components, head, logos, watermarks, perspective distortion or freehand measurement text.
 ```
+
+## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Archived the exact caption edit and input digest.

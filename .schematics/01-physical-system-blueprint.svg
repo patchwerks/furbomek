@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">Furb-o-Mek / Sheet 01 / PHYSICAL SYSTEM</title>
+  <desc id="desc">Illustrative head-up plan of six three-joint legs and the two radio boards. A separate side section places the chassis cell bay below the deck. Chassis, handheld and head have distinct supplies.</desc>
+  <defs>
+    <style>
+      text { font-family:"Berkeley Mono","Ioskeley Mono",Hermit,"Caskaydia Cove","CaskaydiaCove Nerd Font",Menlo,monospace; font-size:18px; fill:#d9edf2 }
+      .title { font-size:30px; font-weight:700; letter-spacing:1.8px }
+      .label { font-size:20px; font-weight:700; letter-spacing:.65px }
+      .id { fill:#2de2e6; font-size:16px; font-weight:700; letter-spacing:1.7px }
+      .note { fill:#a8c2cb; font-size:16px }
+      .fine { fill:#a8c2cb; font-size:15px }
+      .strong { font-weight:700 }
+      .signal { fill:#2de2e6 }
+      .end { text-anchor:end }
+      .mid { text-anchor:middle }
+      .panel { fill:#0b171d; stroke:#49636d; stroke-width:1.6 }
+      .unit { fill:#0c2028; stroke:#71909b; stroke-width:2 }
+      .path,.wire,.line,.rule,.ghost,.ref { fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
+      .rule { stroke:#405c66; stroke-width:1.4 }
+      .ghost { stroke:#56727e; stroke-width:1.5; stroke-dasharray:5 7 }
+      .line { stroke:#a8c2cb }
+      .wire,.ref { stroke:#2de2e6; stroke-width:2.5 }
+      .path { stroke:#d9edf2; stroke-width:2.5; marker-end:url(#power) }
+      .wire { marker-end:url(#signal) }
+      .proposed { stroke-dasharray:9 7 }
+      .chip { fill:#0a171d; stroke:#2de2e6; stroke-width:2 }
+    </style>
+    <marker id="signal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#2de2e6" d="M0 0 7 3.5 0 7Z"/></marker>
+    <marker id="power" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#d9edf2" d="M0 0 7 3.5 0 7Z"/></marker>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#17303a" stroke-width="1"/></pattern>
+    <g id="axis">
+      <circle r="15" fill="#071116" stroke="#a8c2cb" stroke-width="2"/>
+      <circle r="8" fill="#0b171d" stroke="#2de2e6" stroke-width="2"/>
+      <path class="line" d="M-3 0H3M0 -3V3"/>
+    </g>
+    <g id="limb">
+      <path d="M-15 0H70L156 -23L239 -2" stroke="#71909b" stroke-width="27" fill="none" stroke-linejoin="round"/>
+      <path d="M-15 0H70L156 -23L239 -2" stroke="#0b171d" stroke-width="23" fill="none" stroke-linejoin="round"/>
+      <path class="ghost" d="M0 0H70L156 -23L239 -2"/>
+      <use href="#axis"/><use href="#axis" x="70"/><use href="#axis" x="156" y="-23"/>
+      <path d="M232 -15L248 -11L242 10L227 6Z" class="unit"/>
+    </g>
+    <g id="pair">
+      <rect x="-31" y="-46" width="62" height="90" class="unit"/>
+      <path d="M-21 -35H21V-28H-21V-21H21V-14H-21V-7H21" class="ref"/>
+      <path d="M-21 31H21M-21 25H21" class="line"/>
+    </g>
+  </defs>
+  <rect width="1600" height="1000" fill="#071116"/>
+  <text x="48" y="40" class="id">FURB-O-MEK  /  HARDWARE  +  CONTROL</text>
+  <text x="48" y="84" class="title">SHEET 01 / PHYSICAL SYSTEM</text>
+  <text x="1552" y="40" class="id end">OBSERVED  +  REFERENCE</text>
+  <text x="1552" y="82" class="note end">FNK0031 REFERENCE  /  NO FABRICATION SCALE</text>
+  <path class="rule" d="M48 106H1552"/>
+  <path class="ref" d="M48 106H228"/>
+  <g id="locator">
+    <rect class="panel" x="48" y="132" width="872" height="760"/>
+    <rect x="49" y="198" width="870" height="616" fill="url(#grid)"/>
+    <text x="74" y="171" class="id">A  /  BODY LOCATOR</text>
+    <text x="892" y="171" class="note end">TOP VIEW  ·  HEAD END UP  ·  SCHEMATIC</text>
+    <path class="rule" d="M48 197H920M48 814H920"/>
+    <path class="ghost" d="M484 211V793M87 505H877"/>
+    <path class="unit" d="M345 304H623L672 505L624 708H344L296 505Z"/>
+    <path class="rule" d="M356 321H612L655 505L612 691H356L313 505Z"/>
+    <g id="six-limbs">
+      <use href="#limb" transform="translate(349 343) scale(-1 1) rotate(-32)"/>
+      <use href="#limb" transform="translate(619 343) rotate(-32)"/>
+      <use href="#limb" transform="translate(317 505) scale(-1 1) scale(.87 1)"/>
+      <use href="#limb" transform="translate(651 505) scale(.87 1)"/>
+      <use href="#limb" transform="translate(349 664) scale(-1 -1) rotate(-32)"/>
+      <use href="#limb" transform="translate(619 664) scale(1 -1) rotate(-32)"/>
+    </g>
+    <rect x="382" y="478" width="204" height="202" class="unit"/>
+    <use href="#pair" transform="translate(442 614) rotate(180)"/>
+    <use href="#pair" transform="translate(526 614) rotate(180)"/>
+    <text x="442" y="615" class="fine mid">RF</text>
+    <text x="526" y="615" class="fine mid">ESP</text>
+    <text x="484" y="537" class="id mid">V3.1</text>
+    <path class="line" d="M364 553V636M604 553V636"/>
+    <path class="unit" d="M375 361Q379 273 484 273Q589 273 593 361L610 450Q610 474 576 483Q484 508 392 483Q358 474 358 450Z"/>
+    <path class="line" d="M412 313L331 236M556 313L637 236"/>
+    <path class="ref" d="M335 244L327 235M633 243L641 235"/>
+    <path class="line" d="M391 356Q405 324 452 331L484 340L516 331Q563 324 577 356"/>
+    <circle cx="433" cy="374" r="39" class="unit"/>
+    <circle cx="535" cy="374" r="39" class="unit"/>
+    <circle cx="433" cy="374" r="22" class="line"/>
+    <circle cx="535" cy="374" r="22" class="line"/>
+    <path d="M409 362Q435 338 456 362M511 362Q537 338 558 362" class="ref"/>
+    <ellipse cx="484" cy="437" rx="34" ry="30" class="chip"/>
+    <path class="ref" d="M452 439Q484 449 516 439"/>
+    <g id="callouts">
+      <path class="ref" d="M329 376H205L177 404H87"/>
+      <circle cx="329" cy="376" r="4" fill="#2de2e6"/>
+      <text x="87" y="432" class="label">CHASSIS</text>
+      <path class="ref" d="M572 376H731L759 404H878"/>
+      <circle cx="572" cy="376" r="4" fill="#2de2e6"/>
+      <text x="878" y="432" class="label end">COUPLED FACE</text>
+      <path class="ref" d="M382 527H263L230 560H87"/>
+      <circle cx="382" cy="527" r="4" fill="#2de2e6"/>
+      <text x="87" y="590" class="label">CONTROLLER</text>
+      <path class="ref" d="M558 612H708L740 580H878"/>
+      <circle cx="558" cy="612" r="4" fill="#2de2e6"/>
+      <text x="878" y="564" class="label end">RADIO PAIR</text>
+      <text x="484" y="759" class="note mid">REAR  /  ANTENNA CLEARANCE TBD</text>
+    </g>
+    <text x="74" y="852" class="label">6 LEGS × 3 SERVOS</text>
+    <text x="892" y="851" class="note end">18 channels  /  joint locations illustrative</text>
+    <text x="74" y="877" class="fine">Body frame only. Use sheet 02 for bank order, radio sockets and connector numbers.</text>
+  </g>
+  <g id="side-section">
+    <rect x="948" y="132" width="604" height="335" class="panel"/>
+    <text x="974" y="171" class="id">B  /  SIDE SECTION</text>
+    <text x="1526" y="171" class="note end">HEAD AT LEFT</text>
+    <path class="rule" d="M948 197H1552"/>
+    <path class="unit" d="M1009 319V266Q1012 224 1062 224Q1123 225 1168 319Z"/>
+    <circle cx="1016" cy="264" r="22" class="unit"/>
+    <path class="ref" d="M1003 286Q972 292 993 308H1010"/>
+    <rect x="999" y="321" width="368" height="12" class="line"/>
+    <rect x="1202" y="296" width="129" height="20" class="chip"/>
+    <path class="rule" d="M1130 334V346M1288 334V346"/>
+    <rect x="1099" y="345" width="215" height="57" class="unit"/>
+    <path class="line" d="M1099 375H1314"/>
+    <path class="ref" d="M1059 249H1367M1332 306H1367M1314 373H1367"/>
+    <text x="1380" y="255" class="note">Head shell</text>
+    <text x="1380" y="312" class="note">Radio boards</text>
+    <text x="1380" y="379" class="note">Cell bay</text>
+    <text x="975" y="441" class="note">Dual-cell bay beneath the deck. Heights unmeasured.</text>
+  </g>
+  <g id="supplies">
+    <rect x="948" y="491" width="604" height="401" class="panel"/>
+    <text x="974" y="530" class="id">C  /  SEPARATE SUPPLIES</text>
+    <path class="rule" d="M948 554H1552M974 653H1526M974 750H1526"/>
+    <text x="976" y="588" class="label">01   CHASSIS</text>
+    <text x="976" y="619" class="note">Two-cell bay · 18650 per V3 reference</text>
+    <text x="976" y="641" class="fine">Installed cell ratings and rail margins open</text>
+    <text x="976" y="686" class="label">02   HANDHELD</text>
+    <text x="976" y="717" class="note">Battery shown · USB to host during bench use</text>
+    <text x="976" y="739" class="fine">Active source and power sharing unmeasured</text>
+    <text x="976" y="783" class="label">03   HEAD</text>
+    <text x="976" y="814" class="note">Four AAs supply the separate yellow deck.</text>
+    <text x="976" y="840" class="note">Moving this holder aboard is proposed.</text>
+    <text x="976" y="871" class="fine">No fitted cradle, shell or payload approval</text>
+  </g>
+  <path class="rule" d="M48 921H1552"/>
+  <text x="48" y="953" class="note">Sources   Chassis, remote and controller photographs   /   V3.1 drawing   /   01 technical note</text>
+  <text x="1552" y="953" class="id end">REV 02  /  2026-12-31</text>
+</svg>

@@ -1,3 +1,9 @@
+---
+created: 2026-12-31T13:17:48Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
 # Turn left and turn right
 
 ![Figures 1–6 showing the first tripod of each turn](figures/turns.png)
@@ -10,8 +16,10 @@
 
 The chassis is drawn fixed and the foot targets move on arcs around its
 origin. The black curved arrow indicates requested body yaw. The vendor
-uses an 18° default turn parameter, divided across two phases. The November 23 Mac
-gateway candidate runs both phases under one Guard session before verifying DISARM.
+uses an 18° default turn parameter, divided across two phases. The [November 23 Mac follow-up](../../docs/hardware/controller-baseline.md#supervised-motion)
+used **two firmware executions for one turn request** under one ARM and
+one final DISARM. Figures 1–6 show the first execution for each direction.
+Figures 7–10 show the second.
 The example starts with tripod B swinging from nominal Active after boot.
 The left turn follows figures 1–3 then 7–8. The right turn follows
 figures 4–6 then 9–10. The starting tripod can differ after other gaits.
@@ -56,3 +64,7 @@ The Mac gateway candidate was local commit
 private recordings were outside the upstream release of these plates.
 See the [earlier single-phase tabletop observations](README.md#evidence)
 for the separate November 20 comparison.
+
+## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Corrected the first-page caption in both the SVG and the reviewed PNG.

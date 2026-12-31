@@ -1,59 +1,107 @@
-# Sheet 02 — Onboard control electronics
+---
+created: 2026-09-22T00:00:17Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
+# Sheet 02 — Controller net map
 
-**2026-10-28 correction:** The installed board is observed V3.1; its MCU is bootloader-identified ATmega2560. Existing Mega/radio hardware will own head PWM/STOP. No additional MCU/radio is inherently required. Older unknown-identity/new-gateway labels below are superseded by hardware.json, [exact-revision references](reference/README.md) and [sheet 08](08-head-direct-drive.md).
+[Open the vector drawing](02-onboard-control-electronics.svg) · [PNG export](02-onboard-control-electronics.png) · [Original FNM0019B V3.1 schematic](reference/freenove/FNM0019B-V3.1-controller.pdf)
 
-Companion image: [02-onboard-control-electronics.png](./02-onboard-control-electronics.png)
+## How to read the drawing
 
-## Purpose
+The [POWER-area marking](../docs/hardware/evidence/2026-10-16/power-button-v3.1-closeup.jpg)
+identifies V3.1. [Bootloader records](../docs/hardware/hardware.json) identify
+the robot ATmega2560 and the host bridge ATmega328P. The [V4.1 marking](../docs/hardware/evidence/2026-10-15/remote-board-v4.1-marking.jpg)
+belongs to the handheld. The guarded command radio uses P1. P2 hosts the
+[marked ESP-01 / ESP8266EX](../docs/hardware/evidence/2026-10-15/robot-radio-closeup.jpg).
+Radio module silicon at P1 is unconfirmed.
 
-Separate photographed electronics from platform-derived identifications and from the proposed robot-mounted gateway.
+The two 2 × 4 sketches show **contact count only**. Tables use the manufacturer's
+schematic pin identifiers. Looking at the solder side, antenna end or mating
+face can reverse an apparent ordering. Confirm pin 1, ground and orientation
+with all supplies isolated before using a contact. “Open” means the V3.1
+drawing shows no continuing board net. Module-side circuitry still matters.
 
-## Evidence table
+## P1 and P2
 
-| Element | Status | Limitation |
-|---|---|---|
-| Crawling-robot controller and servo headers | Observed V3.1; ATmega2560 signature measured via bootloader | V3.1 reference schematic archived; installed rails/continuity still unqualified; flash/EEPROM backed up and verified |
-| WLAN module/socket | Observed ESP-01 / ESP8266EX markings | Radio firmware and WLAN behavior remain unqualified; original photo evidence is preserved |
-| Optional wireless-remote module/socket | Observed/reference | Separate from WLAN; not required in the autonomous end state |
-| 18 servo channels | Observed/reference | Ranges, calibration, current, and fault behavior require tests |
-| Robot-local gateway role | Existing guarded Mega/RF, with proposed head extension | No second MCU/radio inherently needed; add protected motor driver and head shutdown |
+| Pin | P1 · NRF24L01 reference | Mega net | P2 · ESP-01 reference | Mega net or rail |
+|---:|---|---|---|---|
+| 1 | GND | GND | UTXD | PH0 / D17 / RXD2 |
+| 2 | 3V3 | 3.3 V | GND | GND |
+| 3 | CE | PH6 / D9 | CH_PD | 3.3 V |
+| 4 | CSN | PB0 / D53 / SS | GPIO2 | Open |
+| 5 | SCK | PB1 / D52 | GPIO16 per PDF | Open |
+| 6 | MOSI | PB2 / D51 | GPIO0 | Open |
+| 7 | MISO | PB3 / D50 | VCC | 3.3 V |
+| 8 | IRQ | PD2 / D19 / RXD1 | URXD | PH1 / D16 / TXD2 |
 
-Current unit evidence is in [`hardware.json`](../docs/hardware/hardware.json),
-[`firmware.json`](../docs/hardware/firmware.json), and the
-[original-photo index](../docs/hardware/evidence/README.md). These supersede the
-earlier unknown MCU/WLAN labels in the planning image; do not restart discovery.
+On P2 the module transmit line reaches the Mega receive input and vice versa.
+The symbol's pin 5 name is transcribed literally. It does not identify an
+accessible module GPIO or prove level tolerance. Verify the actual revision
+and levels. Do not assume a 3.3 V input tolerates a 5 V output. The robot
+radio's CE/CSN declarations are [9 and 53](../firmware/freenove-guard/avr/guard_runtime.cpp).
+The [handheld reference](../firmware/freenove-guard/patches/FNHRRemote.h.patch)
+uses 9 and 10 on a different MCU. See the [RF hold](../docs/hardware/controller-baseline.md#radio-hold).
 
-Freenove documents a robot-created WLAN and an optional two-module handheld remote. The programming guide also warns that custom code changes compatibility with Processing, Android, and remote modes. Stock USB echo and image preservation are now verified, but no motion/safety qualification follows from them.
+## P3 · schematic symbol view
 
-## Autonomous control design
+The left column runs 1 → 8 down the PDF. The right runs 16 → 9 down.
+The orientation on the installed board remains unverified.
 
-The handheld's human controls have no authority in autonomous runtime; its existing electronics can remain the PC-side USB/RF bridge. The robot's guarded Mega owns local safety. The proposed head extension drives its onboard H-bridge through fixed firmware actions, never public/raw GPIO writes. Full-autonomy requirements remain:
+| Left | Net | Right | Net |
+|---:|---|---:|---|
+| 1 | GND | 16 | 3.3 V |
+| 2 | GND | 15 | 3.3 V |
+| 3 | GND | 14 | 5 V |
+| 4 | GND | 13 | 5 V |
+| 5 | PF1 / A1 | 12 | PE5 / D3 / OC3C |
+| 6 | PF0 / A0 | 11 | PE4 / D2 / OC3B |
+| 7 | PD0 / D21 / SCL | 10 | PJ1 / D14 / TXD3 |
+| 8 | PD1 / D20 / SDA | 9 | PJ0 / D15 / RXD3 |
 
-- version and sequence validation;
-- bounded speed, pose, gait, and update rate;
-- short action TTL and link heartbeat;
-- local neutral/stop on stale or invalid input;
-- a priority `STOP` path independent of Hermes;
-- telemetry for power, state, fault, and command acknowledgement.
+R20 and R21 pull the I²C nets to 5 V in the drawing. P3 rail labels do not
+establish current capacity. D2 and D3 are PWM candidates only. Confirm timer
+ownership against the actual build and protect a separate disable and fault
+path before assigning head pins. See [timer analysis](../docs/hardware/controller-baseline.md#head-admission-and-timer-limits).
 
-Electrical isolation or appropriate level translation is selected after rail and interface measurements. “Isolation” must not be used as a vague software synonym.
+## Servo banks
 
-## Bench sequence
+| Logical leg | Joint A / B / C | Connector numbers | Supply enable |
+|---:|---|---|---|
+| 1 | D22 / D23 / D24 | Servo 1 / 2 / 3 | U3 · PK7 / A15 |
+| 2 | D25 / D26 / D27 | Servo 4 / 5 / 6 | U3 · PK7 / A15 |
+| 3 | D28 / D29 / D30 | Servo 7 / 8 / 9 | U3 · PK7 / A15 |
+| 4 | D39 / D38 / D37 | Servo 18 / 17 / 16 | U4 · PK6 / A14 |
+| 5 | D36 / D35 / D34 | Servo 15 / 14 / 13 | U4 · PK6 / A14 |
+| 6 | D33 / D32 / D31 | Servo 12 / 11 / 10 | U4 · PK6 / A14 |
 
-1. Photograph both plug-in modules, controller silkscreen, MCU, regulator, connectors, and board revision.
-2. Back up or identify installed firmware; document licenses before copying upstream code.
-3. Support the chassis, limit actuator power, and establish an independent cutoff.
-4. Characterize stock USB and WLAN behavior; capture messages and timeout behavior.
-5. Build a simulator and contract tests before flashing gateway/controller changes.
-6. Inject dropped packets, duplicate/stale sequences, corrupted frames, process death, and radio loss.
+The PDF symbols mark signal, positive and return. Read the local silk for
+each bank. Both TD1583 enable inputs use pin 7, active high, with R4 and R7
+10 kΩ pull-downs. The two outputs feed nine connectors each through L1 or L2.
+U1 and U2 are AO4407 devices in the input path with S1. They do not perform
+the MCU's two-bank disable. The generic library still names A13. The
+[Guard patch](../firmware/freenove-guard/patches/FNHRBasic.patch) removes
+automatic switching and the Guard runtime controls PK7 and PK6. Leave A13
+out of the V3.1 bank map.
 
-## Sources
+The [pinned FNHR archive](../docs/hardware/vendor/freenove/firmware/FNHR.zip)
+provides logical assignments in `FNHR/src/FNHRBasic.cpp:466–490`. It gives
+no physical leg registration or servo limit for this build. In particular,
+use [leg 4](movements/poke.md) until orientation is verified.
 
-- [Freenove default functions](https://docs.freenove.com/projects/fnk0031/en/latest/fnk0031/codes/tutorial/Default_Functions.html)
-- [Freenove programming guide](https://docs.freenove.com/projects/fnk0031/en/latest/fnk0031/codes/tutorial/Programming.html)
-- [Freenove Arduino IDE guide](https://docs.freenove.com/projects/fnk0031/en/latest/fnk0031/codes/tutorial/Arduino_IDE.html)
-- [Official Freenove repository and license notice](https://github.com/Freenove/Freenove_Hexapod_Robot_Kit)
+## Power telemetry
 
-## Stop conditions
+The drawing routes VDC through R14/R15 to PF7/A7 with C11. The stock source
+uses A6 and A8 in its reference calculation. Its two arrays of 25 samples
+produce an average of rolling peaks. Short dips may be missed. This is chassis
+telemetry only. It cannot measure AA voltage, motor current or cutoff time.
+See `FNHRBasic.h:73–87` and `FNHRBasic.cpp:85–107,423–426` in the archive.
+P4 is the body USB path through U7. Do not confuse body maintenance USB with
+the [host's handheld cable](04-control-path-blueprint.md).
 
-Do not flash unknown hardware, power a module from an assumed rail, route servo current through the new MCU, or claim fail-safe autonomy until loss-of-link tests pass on the actual controller.
+[Programming reference](https://docs.freenove.com/projects/fnk0031/en/latest/fnk0031/codes/tutorial/Programming.html) · [Revision and license index](../docs/hardware/vendor/freenove/INDEX.md)
+
+## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Mapped the two eight-contact modules, P3 and all eighteen logical servo signals to V3.1.

@@ -1,6 +1,21 @@
 {
-  "schema_version": 1,
-  "installed_mega_hex_sha256": "07f2e7149bf6945c4b9b9015a70e536a6639e28ea768d6eb2a44dd7f13a06ca3",
+  "schema_version": 2,
+  "scope": "Historical nominal targets. Consult docs/hardware/firmware.json for later deployments. This file is not a live allowlist.",
+  "expressive_fixture": {
+    "date": "2026-11-21",
+    "mega_hex_sha256": "07f2e7149bf6945c4b9b9015a70e536a6639e28ea768d6eb2a44dd7f13a06ca3",
+    "motions": ["poke", "defensive_brace", "tuck_preview"]
+  },
+  "turn_follow_up": {
+    "date": "2026-11-23",
+    "mega_hex_sha256": "627d1337509ce77299ca738a37aaa33a3844caace808d45fb537bc1b6786affc",
+    "handheld_hex_sha256": "a4e44332ff9fa27f28f864a164b9c607c9dd148b2bd57350902b2cb5dccdb723",
+    "mac_source_commit": "bfecba1ec480b4c9e07f656ad029de2f2aefa37d",
+    "phases_per_request": 2,
+    "turn_left_figures": [1, 2, 3, 7, 8],
+    "turn_right_figures": [4, 5, 6, 9, 10],
+    "disarm_after_final_phase": true
+  },
   "units": {
     "foot_targets_mm": "body-fixed Cartesian [X,Y,Z]; positive X points left in top views, positive Y forward, positive Z upward",
     "step_mm_per_update": "waypoint increment per nominal 20 ms controller update",
@@ -58,7 +73,7 @@
       -15
     ]
   ],
-  "expressive_provenance": "Exact targets emitted by the installed expressive source for the nominal fixture. The measured test has separate projected values.",
+  "expressive_provenance": "Nominal November 21 expressive source targets. The mixed build rejects these three commands. Camera observations are separate.",
   "gait_provenance": "Nominal accepted vendor gait path at boot phase index 1. Rotated targets rounded to 0.001 mm. The actual starting pose and tripod index can change. No absolute stride is inferred.",
   "motions": {
     "poke": [

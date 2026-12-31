@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">Furb-o-Mek / Sheet 04 / COMMAND AND REPLY PATH</title>
+  <desc id="desc">Hermes on Brodex to the Mac service, USB to the handheld and RF to the Mega. Replies return over the same links. Separate drawings show chassis outputs, ESP diagnostics and the unimplemented head-only path.</desc>
+  <defs>
+    <style>
+      text { font-family:"Berkeley Mono","Ioskeley Mono",Hermit,"Caskaydia Cove","CaskaydiaCove Nerd Font",Menlo,monospace; font-size:18px; fill:#d9edf2 }
+      .title { font-size:30px; font-weight:700; letter-spacing:1.8px }
+      .label { font-size:20px; font-weight:700; letter-spacing:.65px }
+      .id { fill:#2de2e6; font-size:16px; font-weight:700; letter-spacing:1.7px }
+      .note { fill:#a8c2cb; font-size:16px }
+      .fine { fill:#a8c2cb; font-size:15px }
+      .strong { font-weight:700 }
+      .signal { fill:#2de2e6 }
+      .end { text-anchor:end }
+      .mid { text-anchor:middle }
+      .panel { fill:#0b171d; stroke:#49636d; stroke-width:1.6 }
+      .unit { fill:#0c2028; stroke:#71909b; stroke-width:2 }
+      .path,.wire,.line,.rule,.ghost,.ref { fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
+      .rule { stroke:#405c66; stroke-width:1.4 }
+      .ghost { stroke:#56727e; stroke-width:1.5; stroke-dasharray:5 7 }
+      .line { stroke:#a8c2cb }
+      .wire,.ref { stroke:#2de2e6; stroke-width:2.5 }
+      .path { stroke:#d9edf2; stroke-width:2.5; marker-end:url(#power) }
+      .wire { marker-end:url(#signal) }
+      .proposed { stroke-dasharray:9 7 }
+      .chip { fill:#0a171d; stroke:#2de2e6; stroke-width:2 }
+    </style>
+    <marker id="signal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#2de2e6" d="M0 0 7 3.5 0 7Z"/></marker>
+    <marker id="power" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#d9edf2" d="M0 0 7 3.5 0 7Z"/></marker>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#17303a" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="#071116"/>
+  <text x="48" y="40" class="id">FURB-O-MEK  /  HARDWARE  +  CONTROL</text>
+  <text x="48" y="84" class="title">SHEET 04 / COMMAND AND REPLY PATH</text>
+  <text x="1552" y="40" class="id end">RF HOLD  /  NO LIVE PERMIT</text>
+  <text x="1552" y="82" class="note end">SOLID = RECORDED ROUTE  /  DASHED = PROPOSED</text>
+  <path class="rule" d="M48 106H1552"/>
+  <path class="ref" d="M48 106H228"/>
+  <g id="transport">
+    <rect x="48" y="132" width="1504" height="372" class="panel"/>
+    <text x="74" y="170" class="id">A  /  OBSERVED CHASSIS ROUTE</text>
+    <text x="1526" y="170" class="note end">23 NOV 2026   /   SUPERVISED TABLETOP</text>
+    <path class="rule" d="M48 196H1552"/>
+    <g transform="translate(76 233)">
+      <rect width="244" height="141" class="unit"/>
+      <text x="19" y="37" class="label">HERMES</text>
+      <text x="19" y="80">Brodex profile</text>
+      <text x="19" y="110" class="note">Named request</text>
+    </g>
+    <g transform="translate(440 233)">
+      <rect width="241" height="141" class="unit"/>
+      <text x="19" y="37" class="label">MAC EDGE</text>
+      <text x="19" y="80">Owns USB</text>
+      <text x="19" y="110" class="note">Checks admission</text>
+    </g>
+    <g transform="translate(797 233)">
+      <rect width="248" height="141" class="unit"/>
+      <text x="19" y="37" class="label">HANDHELD</text>
+      <text x="19" y="80">ATmega328P</text>
+      <text x="19" y="110" class="note">Validates frames</text>
+    </g>
+    <g transform="translate(1161 233)">
+      <rect width="363" height="141" class="unit"/>
+      <text x="19" y="37" class="label">ROBOT MEGA</text>
+      <text x="19" y="80">V3.1  /  ATmega2560</text>
+      <text x="19" y="110" class="note">Local state and deadlines</text>
+    </g>
+    <g id="link-1">
+      <text x="380" y="255" class="id mid">SSH</text>
+      <path class="wire" d="M321 278H436"/>
+      <path class="wire" d="M439 331H324"/>
+      <text x="380" y="358" class="fine mid">reply</text>
+    </g>
+    <g id="link-2">
+      <text x="739" y="255" class="id mid">USB</text>
+      <path class="wire" d="M682 278H793"/>
+      <path class="wire" d="M796 331H685"/>
+      <text x="739" y="358" class="fine mid">reply</text>
+    </g>
+    <g id="link-3">
+      <text x="1103" y="255" class="id mid">RF</text>
+      <path class="wire" d="M1046 278H1157"/>
+      <path class="wire" d="M1160 331H1049"/>
+      <text x="1103" y="358" class="fine mid">reply</text>
+    </g>
+    <text x="76" y="413" class="note">Hermes calls MCP on Brodex   /   Edge JSON over SSH   /   USB ends at the handheld   /   P1 carries RF</text>
+    <path class="rule" d="M76 438H1524"/>
+    <text x="76" y="477" class="label">HANDOFF</text>
+    <text x="221" y="477">DISARM verified   ·   Body USB absent   ·   Power off reported   ·   Read-only bridge</text>
+  </g>
+  <g id="channels">
+    <rect x="48" y="528" width="486" height="363" class="panel"/>
+    <text x="74" y="569" class="id">B  /  RADIO AND DIAGNOSTICS</text>
+    <path class="rule" d="M48 591H534"/>
+    <text x="74" y="633" class="label">P1   /   Command radio</text>
+    <text x="74" y="671">RF24 channel 125 · nominal 2525 MHz</text>
+    <text x="74" y="702" class="note">Module identity and emissions open.</text>
+    <path class="rule" d="M74 730H508"/>
+    <text x="74" y="772" class="label">P2   /   ESP-01</text>
+    <text x="74" y="807">Guard echo and supply only.</text>
+    <text x="74" y="839" class="note">Serial2 diagnostics are separate</text>
+    <text x="74" y="864" class="note">from the USB-to-radio motion link.</text>
+    <rect x="559" y="528" width="482" height="363" class="panel"/>
+    <text x="585" y="569" class="id">C  /  LEGS · RECORDED</text>
+    <path class="rule" d="M559 591H1041"/>
+    <text x="585" y="632" class="label">Mega   /   chassis ARM</text>
+    <path class="wire" d="M605 665V691"/>
+    <text x="630" y="680" class="note">Staged power enables</text>
+    <path class="ref" d="M605 665V653H989V665"/><path class="wire" d="M989 665V691"/>
+    <rect x="585" y="699" width="200" height="70" class="unit"/>
+    <rect x="806" y="699" width="209" height="70" class="unit"/>
+    <text x="685" y="728" class="mid">U3  ·  A15</text><text x="685" y="753" class="fine mid">Servo 1–9</text>
+    <text x="911" y="728" class="mid">U4  ·  A14</text><text x="911" y="753" class="fine mid">Servo 10–18</text>
+    <text x="585" y="806" class="note">Normal completion uses DISARM.</text>
+    <text x="585" y="836" class="note">Emergency STOP latches a fault.</text>
+    <text x="585" y="865" class="note">Rail cutoff timing unmeasured.</text>
+    <rect x="1065" y="528" width="487" height="363" class="panel"/>
+    <text x="1091" y="569" class="id">D  /  HEAD · PROPOSED</text>
+    <path class="rule" d="M1065 591H1552"/>
+    <text x="1091" y="632" class="label">Mega   /   head only</text>
+    <path class="wire proposed" d="M1112 652V704"/>
+    <text x="1137" y="682" class="note">PWM, direction, disable</text>
+    <rect x="1091" y="711" width="235" height="58" class="unit proposed"/>
+    <text x="1209" y="746" class="mid">Protected driver</text>
+    <path class="path proposed" d="M1416 740H1331"/>
+    <text x="1432" y="747">AA × 4</text>
+    <text x="1091" y="806" class="note">Two leads to the coupled head.</text>
+    <text x="1091" y="836" class="note">Keep U3 and U4 off, even at entry.</text>
+    <text x="1091" y="865" class="note">No deployed head action. See 08.</text>
+  </g>
+  <path class="rule" d="M48 921H1552"/>
+  <text x="48" y="953" class="note">Sources   Controller baseline  /  Mac turn record  /  04 technical note     ·     Check the pair before ARM.</text>
+  <text x="1552" y="953" class="id end">REV 02  /  2026-12-31</text>
+</svg>
