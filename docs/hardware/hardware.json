@@ -1,15 +1,25 @@
 {
-  "schema_version": 1,
-  "updated_on": "2026-10-19",
+  "schema_version": 2,
+  "updated_on": "2026-12-31",
   "maintenance": {
     "protocol": "docs/operations/robot-wired-maintenance.md",
-    "latest_software_record": "docs/operations/robot-stop-ack-2026-10-18.md",
+    "latest_software_record": "docs/hardware/controller-baseline.md",
     "device_access_this_slice": false,
     "charging_limit": "Vendor V3 battery guide says USB does not charge the cells. Simultaneous active charger connected to robot plus USB is not qualified; no charging/isolation measurement performed",
-    "pending_firmware": "STOP ACK routing candidate software-tested, not installed; see firmware.json pending_deployment. Do not substitute candidate results for live state or hardware handoff acceptance"
+    "pending_firmware": null,
+    "radio_hold": "Resolve RF channel 125, module authorization and applicable band before transmissions. The October STOP artifact is historical. Require motor-off cross-ingress acceptance on the matched builds."
   },
   "scope": "Current robot hardware evidence; not a verified wiring diagram or runtime authorization",
   "current_control_state": {
+    "date": "2026-11-23",
+    "deployment": "mixed-tabletop-2026-11-22",
+    "operator_power": "Confirmed off at handoff with body USB unplugged",
+    "guard": "Normal DISARM verified on the final turn. The Mac retained read-only admission.",
+    "method": "Supervised Hermes tabletop trial and host-only two-phase turn follow-up",
+    "limits": "Historical checkpoint only. Live state unknown. No motion, RF or maintenance authorization.",
+    "evidence": "docs/hardware/controller-baseline.md"
+  },
+  "historical_reset_2026_10_17": {
     "date": "2026-10-17",
     "operator_power": "OFF explicitly confirmed by user",
     "guard": "BOOT, sequence0, fault0, busyfalse, not armed",
@@ -120,8 +130,8 @@
       "status": "Live bidirectional USB/RF protocol verified temporarily; original handheld application restored",
       "observed": "Robot-originated boot status, BEGIN, staged ARM, software Active acceptance/busy, STOP to FAULT, rejected rearm, heartbeat expiry and malformed-heartbeat non-renewal",
       "conditions": "Fresh operator-confirmed robot POWER OFF, both USB ports connected; no servo power-on",
-      "restoration": "Application restored; full 32768-byte flash and 1024-byte EEPROM verification against original baseline passed, exit zero",
-      "limits": "No manual gesture, calibrated movement, physical rail cutoff, watchdog reset or ESP acceptance. Bridge not currently installed"
+      "restoration": "Application restored and full 32768-byte flash verified. The handheld EEPROM result was later disqualified",
+      "limits": "No manual gesture, calibrated movement, physical rail cutoff, watchdog reset or ESP acceptance. Original application restored at this checkpoint. See firmware.json for subsequent installations"
     },
     "mcu_readback": {
       "date": "2026-10-17",
@@ -131,8 +141,10 @@
       "flash_bytes": 32768,
       "eeprom_bytes": 1024,
       "flash_sha256": "2d53908deacc48079f7981f7a8d269a3e4c4f8932cd181170375b624abd81abb",
-      "eeprom_sha256": "b47991a509ae276bae3b34fa950e6ed37285e23c0d6a1db8bbcb7cd823db4960",
-      "method": "AVRDUDE 7.1 -n -D -p m328p -c arduino -b 115200; full flash/EEPROM read then separate device reread/verification; both exits zero",
+      "eeprom_sha256": null,
+      "eeprom_restore_allowed": false,
+      "rejected_eeprom_capture_sha256": "b47991a509ae276bae3b34fa950e6ed37285e23c0d6a1db8bbcb7cd823db4960",
+      "method": "AVRDUDE 7.1 serial bootloader at 115200 verified flash. Data returned as EEPROM by this method cannot be used for recovery. See firmware.json recovery.",
       "private_backup_directory": "~/.local/state/furbomek/firmware-backups/remote-2026-10-17.73OVsW",
       "safety": "No device-memory writes or agent movement commands; handheld reset occurred; robot USB port untouched",
       "limits": "Installed source release, fuse/lock state, bootloader boundary and physical restoration unqualified"
@@ -183,6 +195,16 @@
     }
   },
   "hermes_adapter": {
+    "verified_on": "2026-11-23",
+    "transport": "Brodex Hermes MCP client -> private SSH-forwarded socket -> Mac service -> USB handheld -> RF -> guarded Mega",
+    "scope": "Supervised tabletop observations only. Live configuration and present USB ownership unknown.",
+    "motion_enabled": false,
+    "live_allowlist": null,
+    "head_control_installed": false,
+    "supply_scope": "Filtered chassis ADC only, no AA voltage, motor current or physical cutoff measurement",
+    "evidence": "docs/hardware/controller-baseline.md"
+  },
+  "historical_hermes_adapter_2026_10_17": {
     "verified_on": "2026-10-17",
     "source_directory": "services/embodiment-gateway",
     "native_mcp_server": "furbomek",
@@ -199,22 +221,27 @@
     "qualified_powered_actions": ["active","sleep","forward","backward","left","right","turn_left","turn_right"],
     "motion_request_policy": "Supervised supported powered profile, explicit8action allowlist, fresh6.5–8.6V reported-supply gate, one bounded quantum per call. Healthy completion disarms and can repeat without reset. Emergency STOP/faults latch. No raw/per-leg/speed/duration/repeat/reset tool arguments or unattended/floor qualification",
     "original_images_and_calibration_preserved": true,
-    "current_firmware": "Project guarded applications installed; originals retained in private backups, not currently installed",
+    "firmware_at_test": "Project guarded applications installed; originals retained in private backups, not currently installed",
     "actual_check_result": "Powered Hermes session20261017_115945_c654b1 completed all8commands exactlyonce, each completed_and_disarmed/reset_required=false. Final explicitSTOPverifiedFault4/notbusy/resetrequired=true. Actual camera evidence reviewed separately confirms visible supported leg motions and still post-STOP frames",
     "full_user_config_preserved": "All bytes outside owned MCP blocks in default and robot profiles byte-identical to backups. Other MCPs/providers/drafts unchanged",
     "evidence": "docs/operations/hermes-robot.md"
   },
   "head": {
-    "mechanism": "Furby-like coupled mechanism; generation unconfirmed",
+    "mechanism": "Owner-confirmed coupled eyes, ears and beak. Original generation unconfirmed.",
+    "active_head_conductors": 2,
+    "power_source": "Owner reports four AAs supplying the separate yellow deck. Cell chemistry and arrangement unknown.",
+    "interface_evidence": "Owner account and six traced-path photographs. Motor-drive pair inferred. Internal termination, PWM and polarity reversal require electrical checks.",
+    "audio": "Owner reports a separate Bluetooth speaker beneath the head. Factory speaker and audio electronics unverified.",
+    "preferred_design": "Proposed guarded Mega and onboard H-bridge with separate AA motor power. No head hardware or software acceptance.",
     "separate_control_device": {
       "status": "Observed legacy yellow head-control deck; distinct from the Freenove chassis movement handheld",
-      "documented_elements": "Red/green momentary controls, speed potentiometer, reversible PWM motor board, two SRD-05VDC-SL-C relays and cable to head mechanism",
+      "documented_elements": "Red and green controls, speed potentiometer, two SRD-05VDC-SL-C relays, heat sink and paired output cable",
       "usb_data_interface": null,
       "host_protocol": null,
       "operator_update": "2026-10-19: user plans to inspect the separate head-control device when home for a possible Brodex USB connection while preparing eventual internal head wiring/soldering",
       "identity_limit": "If the device being inspected differs from the documented yellow deck, identify it separately. Do not assign the chassis handheld's ATmega328P/USB bridge identity or firmware to it",
-      "next_gate": "With head motor power isolated, identify any actual USB data connector and controller before host enumeration/probing; a USB-shaped connector may be power-only. Preserve any supported firmware before writes, characterize protocol and independently bounded STOP/interlocks before actuation",
-      "scope": "A verified temporary host-to-head bridge may support controlled bench integration. Final normal operation remains untethered with the retained measured PCB internalized or replaced; no requirement for human button operation",
+      "next_gate": "Trace the active pair with power isolated, then qualify the motor load and supply under controlled conditions. USB investigation applies only to a separate legacy fallback.",
+      "scope": "External yellow deck excluded from the preferred runtime. No human button or dial operation required.",
       "no_changes": "No head USB connection, electrical measurement, firmware write, wire attachment or movement was performed in this software slice"
     },
     "electrical_interface_measured": false,
@@ -236,17 +263,18 @@
       "power_switch": "Blue square actuator on white latching pushbutton housing, labelled POWER on the controller; distinct from the small RESET button",
       "installed_visibility": "Observed directly in evidence/2026-10-16/power-button-v3.1-closeup.jpg after operator slid clear plate aside; electrical OFF state is not inferred from button appearance",
       "separate_battery_disconnect": "No separate battery-disconnect connector has been identified on the modified robot; do not imply one exists or identify the unknown white connector as battery power",
-      "handling_isolation": "USB unplugged and both removable cells removed isolates the stock controller from those sources before handling; this is not a tested emergency-cutoff procedure"
+      "handling_isolation": "Account separately for USB, chassis cells and any head AA branch. Verify all energy sources isolated before handling. No independent cutoff test inferred."
     }
   },
   "safety_qualification": {
     "robot_mounted_watchdog_gateway": "Integrated Mega guard implements local TTL/STOP and configured AVR watchdog; local deadline behavior verified motor-off. No separate isolated gateway or actual watchdog-reset qualification claimed",
     "independent_actuator_cutoff_test": "not performed",
     "supported_bench_setup": "2026-10-16 follow-up: operator confirms all legs suspended; fresh C930e frame shows chassis elevated on a rigid central block with visible front leg clearance. Earlier oval-case view is historical, not the current support.",
-    "operator_authorized_supervised_check": true,
-    "powered_movement_test": "2026-10-17: Native and actual Hermes supported powered acceptance passed all8bounded actions with visible motions, normal DISARM and no reset between successful commands. Final explicit emergencySTOP Fault4 verified. No floor-locomotion or individual-joint health qualification",
-    "live_motion_authorized": true,
-    "live_motion_scope": "Operator-present supported bench only, enrolled bounded8commands. No further movement scheduled. After final emergencySTOP test, user confirmed POWER OFF and deliberate USB reset verified BOOT; see current_control_state for latest checkpoint. No floor travel/unattended/jointhealth or watchdog-reset qualification"
+    "operator_authorized_supervised_check": false,
+    "historical_supported_test": "2026-10-17: Native and actual Hermes supported powered acceptance passed all8bounded actions with visible motions, normal DISARM and no reset between successful commands. Final explicit emergencySTOP Fault4 verified. No floor-locomotion or individual-joint health qualification",
+    "live_motion_authorized": false,
+    "live_motion_scope": "No live permit. The last supervised tabletop window closed. See current_control_state for the dated handoff.",
+    "last_recorded_trial": "2026-11-23 mixed tabletop and two-phase turn retest. No combined head acceptance, calibrated yaw, loaded facade, watchdog-reset or unattended qualification."
   },
   "powered_hermes_acceptance": {
     "date": "2026-10-17",
@@ -289,14 +317,14 @@
     },
     "limits": "No walking, torque/current, measured rail cutoff latency, manual gesture, watchdog-reset or ESP diagnostic acceptance. Rear-right symptom not diagnosed. Hermes MCP motion denied. No further movement this test."
   },
-  "last_test_conditions": {
+  "historical_usb_conditions_2026_10_15": {
     "date": "2026-10-15",
     "actuator_power": "disconnected, reported by operator before USB tests",
     "controller_connection": "operator reports USB moved from handheld remote to robot controller",
     "commands": "echo plus no-write bootloader signature, flash/EEPROM readback and verification; no motion or firmware writes",
     "warning": "These are historical test conditions, not proof of current physical isolation; reconfirm before opening serial"
   },
-  "latest_bench_inspection": {
+  "historical_bench_inspection_2026_10_16": {
     "date": "2026-10-16",
     "operator_report": "USB unplugged, batteries installed, robot raised off desk",
     "usb_observation": "lsusb finds Kinect v2 but no CH340 robot bridge; no serial access attempted",

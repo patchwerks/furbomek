@@ -1,15 +1,21 @@
+---
+created: 2026-10-18T10:37:42Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Freenove guarded overlay guide
 
 This directory is a separate, source-auditable overlay for the pinned Freenove
 FNHR gait library. It is not the existing `firmware/robot-safety` diagnostic,
 not an installed-image identification, and not device qualification.
 
-Current deployment and physical acceptance are recorded in `docs/hardware/`
-at repository root:40 motor-off cycles and all8bounded native/Hermes powered
-commands passed on the supported robot. This is not floor/unattended release,
-watchdog-reset or general mechanical-repair qualification. Keep original private
-images and calibration unchanged; interpret offsets using the emitted16-bit AVR
-arithmetic, not host integer width.
+Start with the [matched controller record](../../docs/hardware/controller-baseline.md).
+October's 40 motor-off cycles and eight supported actions are historical.
+The November sources and admission differ. Do not transmit before radio
+clearance. Preserve flash and Mega calibration, reject handheld EEPROM aliases
+and retain the method-specific limits of the rear-right report. Interpret
+offsets using emitted 16-bit AVR arithmetic.
 
 Keep every change for this component under this directory. Do not modify the
 existing safety package, hardware records, operation records, stock firmware,
@@ -54,5 +60,9 @@ without sequence/lease/callback changes. Never retry or deduplicate actuation.
 STOP ACKs route to their requesting ingress even while a different session owns
 the dispatcher. Do not clear ownership early to achieve this: a pending ARM ACK
 must still reach its owner, and safe-stop must precede the STOP ACK. The native
-route/state matrix is software evidence only. The STOP routing candidate is not
-installed; follow the root wired-maintenance protocol before device qualification.
+route/state matrix is software evidence only. The October artifact is retired.
+Verify requester routing on the matched pair before claiming physical acceptance.
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Separated the October controller build from the subsequent field records.
