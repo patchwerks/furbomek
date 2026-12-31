@@ -1,3 +1,9 @@
+---
+created: 2026-10-16T20:56:06Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Stock and guarded robot MCP adapters
 
 The legacy stock backend exposes TCP echo/supply without actuation. The separate
@@ -19,6 +25,11 @@ serial, GPIO, reset or arbitrary actuator operations as model tools.
 - Keep private endpoint settings, full Hermes configuration, credentials, live
   camera frames, logs and `.venv` outside project Git. The Chezmoi overlay owns
   only its marked `mcp_servers.furbomek` entry and preserves unrelated text.
+- When action mappings, timing or movement tests change depicted behavior,
+  update the relevant [movement schematic](../../.schematics/movements/README.md)
+  and use the imagegen skill to generate or revise its numbered phase plate.
+  Verify against the actual firmware and recorded motion before updating the
+  plate's evidence scope.
 
 ## Guard serial adapter
 
@@ -47,8 +58,9 @@ Armed, no fault and busy=false, never merely non-busy Fault. The 92-test suite
 includes actual PTY wire and MCP stdio lifecycle regressions. Do not replace it
 with parser-only mocks or silently widen the motor-off profile.
 
-Current deployment enrolled all8actions only after40 motor-off cycles, recorded
-native powered checks and actual powered Hermes acceptance. Normal completion
+The [November baseline](../../docs/hardware/controller-baseline.md) supersedes
+the October eight-action enrollment. Check compatibility before admission.
+The radio hold applies to telemetry and motion. Normal completion
 must return a sequence-bearing DISARM ACK and reset_required=false; emergencies
 remain Fault/reset-only. Only KEEP/STATUS may retry identical packets once on
 timeout; result10 marks fresh duplicate-query ACKs without lease renewal. Never
@@ -70,3 +82,7 @@ OFF from supply telemetry or a previous session's confirmation.
 Keep this outside the MCP runtime: no reset tool, automatic fault clearing,
 retry-by-reset, or automatic post-reset motion. Coordinate exclusive access with
 the current controller owner; see `docs/operations/hermes-robot.md` for procedure.
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Scoped enrollment and required a matching host and controller pair.

@@ -1,5 +1,7 @@
 # Sheet 05 — Furby audio and mechanism
 
+**2026-10-28 correction:** The [original patent PDFs and archived hashes are indexed here](reference/README.md#furby-patent-family-comparison-not-exact-unit-identification). They support mechanism comparison, not exact installed-head identification. [Direct head drive](08-head-direct-drive.md) does not depend on their factory speech or processor circuits.
+
 Companion drawing: [05-furby-audio-mechanism.svg](./05-furby-audio-mechanism.svg)
 
 ## Scope boundary

@@ -1,3 +1,9 @@
+---
+created: 2026-10-18T10:37:42Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Freenove guarded overlay
 
 This package is a reproducible, narrowly scoped ATmega2560 overlay for the
@@ -6,14 +12,11 @@ and calibration-offset reads in a temporary patched tree while replacing the
 stock command/transport shell with a guarded Mega dispatcher, a USB/RF UNO
 relay, and the preserved manual joystick packet vocabulary.
 
-It passed a temporary motor-off hardware test on 2026-10-17; both originals were
-restored and full flash/EEPROM verification passed. A compatible guarded bench
-repeatable guard has since passed40 motor-off cycles and recorded native and
-actual Hermes powered acceptance for all eight bounded actions on the support.
-Each normal action disarmed without reset; final explicit STOP verified Fault4.
-Both EEPROMs remain unchanged. This is not floor-locomotion, unattended-operation
-or authentication qualification. See the authoritative
-`active_deployment` in `../../docs/hardware/firmware.json` for current artifacts.
+See the [controller baseline](../../docs/hardware/controller-baseline.md)
+before device work. The documentation on this branch describes a different
+source tree from the last recorded November pair. The October trials below
+are historical. Do not assume current action compatibility or RF clearance.
+Handheld EEPROM captures from the serial bootloader are invalid for recovery.
 
 ## Actual motor-off hardware result, 2026-10-17
 
@@ -26,8 +29,8 @@ a rejected ARM to echo its proposed sequence rather than the last accepted one;
 the corrected driver passed without a firmware change.
 
 Only application flash was written. No EEPROM, bootloader, fuse or lock writes
-were requested. Original applications were then restored and complete flash and
-EEPROM verification passed against both private baselines. Artifact hashes,
+were requested. Both original applications and full flash were verified.
+Only the Mega calibration EEPROM comparison is valid. Artifact hashes,
 commands and rollback limits are recorded in `../../docs/hardware/firmware.json`.
 
 This does not establish electrical cutoff, watchdog-reset behavior, manual
@@ -137,8 +140,8 @@ all other legacy stock frames are rejected by omission from the build.
 
 ## Qualification boundary
 
-**SUPPORTED OPERATOR-PRESENT CONTROL ONLY.** The installed guard/RF bridge and
-current Hermes profile actually passed all eight bounded powered commands. This
+The October supported bench trial passed eight bounded commands on the
+then-installed pair. The November handoff closed powered admission. This
 does not authorize unattended use or certify physical cutoff latency/current,
 floor travel, radio range or manual gesture hardware. Preserve original private
 images and EEPROM; do not treat arbitrary builds as qualified replacements.
@@ -149,9 +152,9 @@ UART replies remain contingent on TX space; neither behavior is a production
 transport guarantee. Serial2 intentionally omits all ESP actuator commands.
 The UNO image is additionally limited to a conservative `< 30720`-byte
 `.text`/`.data` binary, reserving the top 2 KiB of its 32 KiB address space.
-This is a build bound, not a claim about the installed board's fuse or
-bootloader boundary; no remote image is written until that boundary is read and
-qualified.
+Check boot-region preservation and actual device identity independently
+before any future update. The build bound alone cannot establish the
+installed board's fuse state or bootloader boundary.
 
 ## Reproducible build
 
@@ -186,3 +189,7 @@ the original CC BY-NC-SA 3.0 URI are retained in `vendor/NOTICE.txt`; the
 overlay and any distribution of its derivative vendor portion must remain under
 CC BY-NC-SA 3.0. This license grants no commercial permission. ArduinoCore,
 Servo, and FlexiTimer2 remain separately licensed dependencies.
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Corrected recovery evidence and scoped the original hardware results.

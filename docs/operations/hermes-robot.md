@@ -1,14 +1,28 @@
+---
+created: 2026-10-16T20:56:06Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Hermes robot MCP integration
 
-## Current deployment: supervised supported powered actions
+## Latest documented handoff
 
-The operator has authorized supported powered checks and remains at the physical
-POWER cutoff. All eight bounded actions passed recorded native powered checks
-after40 sequential motor-off cycles. The `furbomek` profile now selects
-`supervised_powered_bench` with the explicit qualified allowlist: `active`,
-`sleep`, `forward`, `backward`, `left`, `right`, `turn_left`, `turn_right`.
-Each direction/turn is one vendor gait quantum, not continuous walking or a
-measured travel distance. Actual powered Hermes verification passed below.
+Read the [November controller record and radio hold](../hardware/controller-baseline.md)
+before any access. The Mac owned the USB handheld during the November 23
+tabletop run. Brodex reached it through the private forwarded control socket.
+The robot had no USB tether. The operator confirmed power off at handoff
+and the Mac held the handheld read-only. No live profile or power state
+has been checked since in this record. The older commands and checks below
+are historical evidence. Do not run them against a later build by assumption.
+
+## October 17 supervised supported actions
+
+The October profile admitted eight actions following 40 motor-off cycles.
+It enrolled `active`, `sleep`, `forward`, `backward`, `left`, `right`,
+`turn_left` and `turn_right`. The later mixed build rejects plain forward
+and sleep. Its forward preset is separate. The later Mac sends two turn
+phases per request. No head action is qualified.
 
 ### Actual powered Hermes result
 
@@ -29,16 +43,13 @@ Files are `hermes-powered-eight-actions.jsonl` in the private enrollment directo
 and `hermes-powered-eight-actions.mp4` in the private camera directory recorded
 in hardware.json. Do not commit the media, config backups or full transcripts.
 
-**After this acceptance run: turn POWER OFF, leave both USB cables connected.**
-The final test intentionally used emergency STOP. After the user confirmed POWER
-OFF and could not find the button, the operator cleared that test latch through
-the existing robot USB DTR reset and verified BOOT/sequence0/fault0 over RF.
-**No additional reset is needed now.** For a future latch, deliberate operator
-USB reset with POWER OFF is available while tethered; do not make the user poke
-pins or dismantle the robot. The robot controller's button is another option,
-not the handheld's reset. Do not expose automatic reset/clear-fault tools.
-Normal completed actions no longer need this step; only emergency STOP/faults do.
-Keep the robot supported for the currently qualified mode; floor travel and
+The final October test intentionally used emergency STOP. After physical power
+off was confirmed, the operator cleared that test latch through the existing
+robot USB DTR reset and verified BOOT/sequence0/fault0 over RF.
+Future recovery requires separate authorization and fresh power isolation.
+The robot controller and handheld have different reset paths. Never expose an
+automatic reset or clear-fault tool. Healthy completion uses DISARM.
+Only an authorized supported run may proceed. Floor travel and
 unattended operation remain unqualified.
 
 `robot_perform_action(action)` replaces the motor-off-only check in this mode.
@@ -70,9 +81,11 @@ an unrelated session or race another agent for the UART.
 The verified procedure used the identified **robot controller USB** port, not
 the handheld: exclusive pySerial access at115200 baud, DTR false for100ms then
 true, wait2s. After releasing that port, the handheld USB/RF bridge (allow2s for
-its startup) returned CRC-validated STATUS: BOOT/sequence0/fault0/busyfalse. Exact
-local by-path ports are in `docs/hardware/firmware.json`; recheck identity if
-cabling changed. Record the reset and observed result in the hardware records.
+its startup) returned CRC-validated STATUS with BOOT/sequence0/fault0/busyfalse.
+Exact local by-path ports are in `docs/hardware/firmware.json`. Identify both
+physical boards afresh before recovery and recheck identity if cabling changed.
+Reconfirm the RF hold is resolved, then record the reset and observed result in
+the hardware records.
 Do not send BEGIN/ARM/EXEC, change EEPROM/firmware, or resume movement as part
 of recovery. If verification fails, remain stopped and report the failure.
 
@@ -243,3 +256,7 @@ backup over later user changes. If permanently retiring it, first disable this
 owned entry, then deliberately retire only its modifier/settings rather than the
 whole user config. No robot firmware restoration is necessary: no device memory
 changed.
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Scoped the October commands and recorded the later host and admission boundary.

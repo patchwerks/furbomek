@@ -46,6 +46,11 @@ reference clock. This is vendor reference evidence, not a measurement of the
 installed board. Do not choose a power-enable pin map merely because the MCU is
 known or because a source library mentions three groups.
 
-The original photographs show USB-C and CH340 enumeration, consistent with the
-newer family, but the exact PCB revision and electrical behavior remain
-unqualified. The new project safety diagnostic does not touch any of these pins.
+Current evidence supersedes the archive's original identity uncertainty: the
+installed board's **V3.1 silkscreen is observed** in the 2026-10-16 evidence.
+Electrical rail/continuity/cutoff qualification remains separate. The selected
+V3.1 schematic, V3 guide and scaled calibration drawing are now also accessible
+through [the schematic reference archive](../../../../.schematics/reference/README.md),
+with the dimensional derivation in [sheet 07](../../../../.schematics/07-chassis-reference-measurements.md).
+The actuator-disabled safety diagnostic still does not drive these pins; the
+installed guard's behavior and pending head extension are separate records.
