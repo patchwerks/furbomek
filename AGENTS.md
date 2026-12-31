@@ -114,6 +114,7 @@ hardware evidence, not an invented `CONTEXT.md` or ADR tree. See
 - Read `services/embodiment-gateway/AGENTS.md` and `docs/operations/hermes-robot.md` before Hermes tool changes. Scope October's eight actions and November's tabletop evidence to their respective builds. Preserve existing hardware, remotes and gait code.
 - Every agent must record hardware/firmware discoveries and changes in those JSON files in the same commit series: date, evidence status/provenance, before/after state, measurements, artifact hashes, verification, safety impact and rollback limits. Append firmware history for writes/configuration changes. Keep unknowns explicit; never infer an installed version from an echo or assign remote-board markings to the robot. Do not repeat established discovery unless needed to verify current state.
 - Preserve operator-designated hardware photographs in `docs/hardware/evidence/` with a manifest mapping original uploads, hashes and observed markings. Review privacy before committing. Read this evidence before requesting photos again; `/tmp` is not durable storage. The Freenove chassis, ESP-01/ESP8266EX and ATmega2560 bootloader identity/readback are already established; exact application release is separate from an installed-image hash. Lack of a release label or readable chip photo is not a reason to restart discovery.
+- Keep raw camera files and frames private. Follow the [camera evidence publication procedure](docs/hardware/evidence/README.md) before pushing media, attaching it to GitHub, or publishing it as a CI artifact. Every frame must be clear of human faces, bodies, limbs, fingers and reflections. Verify staged and outgoing media before a push.
 - No firmware write until actual board/MCU/output mapping, programming method, private preservation of the existing image where supported, reproducible replacement artifact and rollback limits are recorded. No Hermes motion until robot-local TTL/watchdog/STOP and supported-bench/cutoff acceptance pass. Stock-compatible echo alone does not meet these gates.
 - Treat `.schematics/` as navigation and planning aids, never as verified fabrication or wiring drawings.
 - Read `.schematics/README.md` and the paired sheet note before changing a hardware, audio, camera, or control-path claim.
@@ -166,8 +167,11 @@ hardware evidence, not an invented `CONTEXT.md` or ADR tree. See
 snapshot regressions and the real Godot consumer fixtures. Managed media uses
 `bash tools/kinect2/stream.sh`; agents own deployment and private acceptance.
 See `docs/operations/media-integration-2026-10-19.md` for actual results and limits.
-Desktop screenshots remain unqualified and rejected; do not enable them to make
-a screen placeholder look active. No serial/head action is part of media QA.
+Full-desktop screenshots remain rejected. User-approved `app-window` sharing is
+an explicit, identity-bound window capability, not observer-certified pixels.
+Read `docs/operations/window-preview-2026-11-09.md` before operating it. Never
+broaden a selection automatically or claim selected contents are secret-filtered.
+No serial/head action is part of media QA.
 
 ## Legacy prototype commands
 
