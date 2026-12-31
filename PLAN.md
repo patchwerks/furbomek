@@ -1401,3 +1401,12 @@ do not authorize merge or deployment.
   `9271dec7f139748d0dd68572cfc74ab87a7243f3`. Justification: glob patch bump,
   abort-signal fix, hash verified against the registry. Hosted qualification
   and independent review remain pending; no merge or deployment.
+
+- 2026-12-31: Prepared the reviewed [npm_and_yarn group admission](docs/operations/npm-group-admission-2026-12-31.md)
+  for Dependabot PR 68. Restored CRLF `package-lock.json` with the eight
+  reviewed updates and their legitimate transitive changes, then pinned
+  extension-viewer enforcement to that lockfile commit
+  `2389851b7d1351daada6532275f637d7a34c512f`. Justification: security and
+  patch bumps, registry-verified hashes, no unexpected install scripts.
+  Hosted qualification and independent review remain pending; no merge or
+  deployment.
