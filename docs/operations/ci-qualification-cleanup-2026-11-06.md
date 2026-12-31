@@ -81,6 +81,10 @@ runtime. Preserve prior evidence when reviewing any rollback.
 
 ## Changelog
 
+- 2026-12-31T17:50:00Z: Recorded the separately reviewed glob 13.0.7
+  [baseline/admission update](glob-13.0.7-admission-2026-12-31.md) for PR 59.
+  Historical cleanup evidence above is unchanged.
+
 - 2026-11-06T09:47:10Z: Prepared the bounded post-PR-50 cleanup; static syntax checks passed; hosted checks and independent acceptance remain pending.
 
 
