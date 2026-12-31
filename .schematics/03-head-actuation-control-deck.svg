@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">Furb-o-Mek / Sheet 03 / LEGACY HEAD CIRCUIT</title>
+  <desc id="desc">The four-AA holder supplies a relay board separate from the chassis. Two active leads connect to a coupled head. Grouped lines indicate harnesses only. The original control circuitry has no demonstrated computer link.</desc>
+  <defs>
+    <style>
+      text { font-family:"Berkeley Mono","Ioskeley Mono",Hermit,"Caskaydia Cove","CaskaydiaCove Nerd Font",Menlo,monospace; font-size:18px; fill:#d9edf2 }
+      .title { font-size:30px; font-weight:700; letter-spacing:1.8px }
+      .label { font-size:20px; font-weight:700; letter-spacing:.65px }
+      .id { fill:#2de2e6; font-size:16px; font-weight:700; letter-spacing:1.7px }
+      .note { fill:#a8c2cb; font-size:16px }
+      .fine { fill:#a8c2cb; font-size:15px }
+      .strong { font-weight:700 }
+      .signal { fill:#2de2e6 }
+      .end { text-anchor:end }
+      .mid { text-anchor:middle }
+      .panel { fill:#0b171d; stroke:#49636d; stroke-width:1.6 }
+      .unit { fill:#0c2028; stroke:#71909b; stroke-width:2 }
+      .path,.wire,.line,.rule,.ghost,.ref { fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
+      .rule { stroke:#405c66; stroke-width:1.4 }
+      .ghost { stroke:#56727e; stroke-width:1.5; stroke-dasharray:5 7 }
+      .line { stroke:#a8c2cb }
+      .wire,.ref { stroke:#2de2e6; stroke-width:2.5 }
+      .path { stroke:#d9edf2; stroke-width:2.5; marker-end:url(#power) }
+      .wire { marker-end:url(#signal) }
+      .proposed { stroke-dasharray:9 7 }
+      .chip { fill:#0a171d; stroke:#2de2e6; stroke-width:2 }
+    </style>
+    <marker id="signal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#2de2e6" d="M0 0 7 3.5 0 7Z"/></marker>
+    <marker id="power" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#d9edf2" d="M0 0 7 3.5 0 7Z"/></marker>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#17303a" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="#071116"/>
+  <text x="48" y="40" class="id">FURB-O-MEK  /  HARDWARE  +  CONTROL</text>
+  <text x="48" y="84" class="title">SHEET 03 / LEGACY HEAD CIRCUIT</text>
+  <text x="1552" y="40" class="id end">OBSERVED  +  OWNER REPORT</text>
+  <text x="1552" y="82" class="note end">GROUPED CONNECTIONS  /  TERMINAL ORDER UNKNOWN</text>
+  <path class="rule" d="M48 106H1552"/>
+  <path class="ref" d="M48 106H228"/>
+  <g id="deck">
+    <rect x="48" y="132" width="936" height="600" class="panel"/>
+    <text x="74" y="171" class="id">A  /  EXTERNAL YELLOW DECK</text>
+    <text x="956" y="171" class="note end">OPEN BOX  ·  FUNCTIONAL VIEW</text>
+    <path class="rule" d="M48 197H984"/>
+    <rect x="76" y="222" width="880" height="476" rx="25" class="line"/>
+    <path class="rule" d="M416 222V698M428 222V698"/>
+    <text x="105" y="259" class="note">LID  /  INPUTS</text>
+    <text x="460" y="259" class="note">BASE  /  SUPPLY + CONTROLLER</text>
+    <g id="control-parts">
+      <circle cx="150" cy="340" r="32" class="unit"/><circle cx="150" cy="340" r="21" class="line"/>
+      <circle cx="150" cy="438" r="32" class="unit"/><circle cx="150" cy="438" r="21" class="line"/>
+      <circle cx="150" cy="586" r="41" class="unit"/><circle cx="150" cy="586" r="28" class="line"/>
+      <path class="ref" d="M150 586L130 605"/>
+      <text x="203" y="348" class="label">RED</text>
+      <text x="203" y="446" class="label">GREEN</text>
+      <text x="201" y="581" class="label">BLUE</text>
+      <text x="201" y="605" class="fine">Speed pot</text>
+      <path class="ref" d="M301 340H378V486H519M301 438H344V515H519"/>
+      <text x="290" y="382" class="fine">Input</text>
+      <text x="290" y="402" class="fine">groups</text>
+      <path class="ref" d="M307 586H519"/>
+      <text x="105" y="662" class="fine">One line per input group</text>
+    </g>
+    <rect x="519" y="295" width="373" height="104" rx="11" class="unit"/>
+    <path class="line" d="M543 320H590V378H543ZM550 333H583M550 349H583M550 365H583"/>
+    <text x="610" y="337" class="label">FOUR-AA HOLDER</text>
+    <text x="610" y="367" class="note">Cell layout TBD</text>
+    <path class="path" d="M709 399V460"/>
+    <text x="726" y="435" class="fine">Supply pair</text>
+    <rect x="519" y="462" width="373" height="184" class="chip"/>
+    <rect x="547" y="493" width="110" height="53" class="unit"/>
+    <rect x="547" y="558" width="110" height="53" class="unit"/>
+    <text x="602" y="525" class="note mid">Relay 1</text>
+    <text x="602" y="590" class="note mid">Relay 2</text>
+    <rect x="681" y="493" width="93" height="118" class="unit"/>
+    <path class="line" d="M697 495V609M712 495V609M727 495V609M742 495V609M757 495V609"/>
+    <rect x="808" y="491" width="46" height="122" class="unit"/>
+    <circle cx="831" cy="508" r="9" class="line"/>
+    <circle cx="831" cy="537" r="9" class="line"/>
+    <circle cx="831" cy="566" r="9" class="line"/>
+    <circle cx="831" cy="595" r="9" class="line"/>
+    <text x="705" y="674" class="fine mid">2 relays  /  heat sink  /  4 terminals</text>
+  </g>
+  <g id="load">
+    <rect x="1010" y="132" width="542" height="600" class="panel"/>
+    <text x="1036" y="171" class="id">B  /  MODIFIED HEAD</text>
+    <path class="rule" d="M1010 197H1552"/>
+    <text x="1036" y="239" class="label">COUPLED MOVEMENT</text>
+    <text x="1036" y="269" class="note">The dial changes the speed of all three.</text>
+    <path class="line" d="M1135 376L1161 327L1220 344M1427 376L1401 327L1342 344"/>
+    <ellipse cx="1222" cy="379" rx="58" ry="46" class="unit"/>
+    <ellipse cx="1340" cy="379" rx="58" ry="46" class="unit"/>
+    <circle cx="1222" cy="379" r="24" class="line"/><circle cx="1340" cy="379" r="24" class="line"/>
+    <path class="ref" d="M1265 433Q1281 414 1297 433Q1306 454 1281 464Q1256 454 1265 433ZM1264 440H1298"/>
+    <text x="1036" y="321" class="note">Ears</text>
+    <path class="ref" d="M1089 316H1136L1161 327"/>
+    <text x="1524" y="381" class="note end">Eyes</text>
+    <path class="ref" d="M1398 375H1465"/>
+    <text x="1524" y="450" class="note end">Beak</text>
+    <path class="ref" d="M1304 443H1465"/>
+    <path class="ghost" d="M1281 476V513"/>
+    <rect x="1171" y="513" width="350" height="99" class="unit proposed"/>
+    <text x="1192" y="551" class="label">INTERNAL LOAD  ?</text>
+    <text x="1192" y="584" class="note">Motor termination unverified</text>
+    <path class="line" d="M892 551H1030M1046 551H1171M892 578H1030M1046 578H1171"/>
+    <g fill="#0b171d" stroke="#d9edf2" stroke-width="2">
+      <circle cx="1030" cy="551" r="5"/><circle cx="1046" cy="551" r="5"/>
+      <circle cx="1030" cy="578" r="5"/><circle cx="1046" cy="578" r="5"/>
+    </g>
+    <text x="1036" y="526" class="fine">Clips / pins</text>
+    <text x="1036" y="658" class="label">TWO ACTIVE LEADS</text>
+    <text x="1036" y="688" class="note">Neither lead is established as ground.</text>
+  </g>
+  <g id="evidence">
+    <rect x="48" y="754" width="1504" height="139" class="panel"/>
+    <path class="rule" d="M542 775V870M1041 775V870"/>
+    <text x="74" y="789" class="id">OBSERVED  /  OWNER REPORT</text>
+    <text x="74" y="827">Songle SRD-05VDC-SL-C × 2</text>
+    <text x="74" y="858" class="note">The coil code gives no motor rating.</text>
+    <text x="568" y="789" class="id">INFERRED  /  CHECK AT BENCH</text>
+    <text x="568" y="827">Reversible DC drive is plausible.</text>
+    <text x="568" y="858" class="note">Trace the pair. Verify waveform and load.</text>
+    <text x="1067" y="789" class="id">PROPOSED  /  SEE SHEET 08</text>
+    <text x="1067" y="827">Replace the deck after qualification.</text>
+    <text x="1067" y="858" class="note">No external control tether in service.</text>
+  </g>
+  <path class="rule" d="M48 921H1552"/>
+  <text x="48" y="953" class="note">Source   Six traced views and component close-ups   /   03 technical note   /   Electrical tests pending</text>
+  <text x="1552" y="953" class="id end">REV 02  /  2026-12-31</text>
+</svg>

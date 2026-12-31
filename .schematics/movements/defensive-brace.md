@@ -1,4 +1,13 @@
+---
+created: 2026-12-31T13:17:48Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
 # Defensive brace
+
+This trajectory belongs to the November 21 expressive build. The later
+[mixed Mega](README.md#evidence) rejects this command.
 
 ![Defensive Brace, Figs. 1–8, lowering and stepping outward](figures/brace-entry.png)
 
@@ -36,3 +45,7 @@ The local request completed in **2,396 ms** with normal DISARM. The support
 carried the chassis during this pass. The 10 mm drop is the body target
 for planted feet, and loaded displacement remains pending.
 [Evidence](README.md#evidence)
+
+## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Scoped the trajectory to the historical expressive build.

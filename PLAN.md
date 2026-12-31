@@ -138,6 +138,13 @@ Consequently, every physical-control, perception, streaming, deployment, and soc
 
 ### 2.2 Robot identification and confidence
 
+Use the [physical locator](.schematics/01-physical-system-blueprint.md),
+[V3.1 connector map](.schematics/02-onboard-control-electronics.md)
+and [chassis envelope](.schematics/07-chassis-reference-measurements.md)
+together. They distinguish the underside bay, logical servo order and vendor
+drawing from measured mounting space. Connector orientation and available
+payload remain open.
+
 The supplied photo sets (`IMG_5171`-`IMG_5187` and `IMG_5527`-`IMG_5544`) are consistent with a modified **Freenove Hexapod Robot Kit FNK0031**:
 
 - six legs with three hobby servos each (18 degrees of freedom);
@@ -168,6 +175,12 @@ These parts do not provide a Linux-like OS. They run firmware, generally as a si
 
 ### 2.4 Head drive
 
+[Sheet 03](.schematics/03-head-actuation-control-deck.md) documents the legacy
+deck. [Sheet 04](.schematics/04-control-path-blueprint.md) traces the recorded
+command and reply route. [Sheet 08](.schematics/08-head-direct-drive.md)
+describes the proposed replacement. The Mac preflight and normal action
+path both arm the leg banks. Neither may run for a head-only request.
+
 The owner traced one active pair between the head and the yellow controller.
 The existing four-AA holder feeds that controller. The eyes, ears and beak
 move together as the speed setting changes. Two relays and a potentiometer are
@@ -183,7 +196,12 @@ verify a facial position. See the [integration plan](docs/hardware/head-integrat
 
 ### 2.5 Factory audio and speaker evidence
 
-The original-era [US6544098B1 patent](https://patents.google.com/patent/US6544098B1/en) describes an information processor communicating over D0-D3 and CTS with a TI TSP50C04 LPC speech coprocessor, whose internal 10-bit DAC drives a 32-ohm speaker. That is a **patent-described 1998 embodiment**, not proof of the processor, speaker, connector, or board installed here; the patent also does not establish a separate external amplifier IC. A generation-specific [Adopt-a-Furby repair guide](https://www.adoptafurby.com/furbyinfo/speaker.php) reports an approximately 40 mm, 32-ohm, 0.25 W transducer in some original units, but community values cannot replace measurement.
+The [original-era patent](https://patents.google.com/patent/US6544098B1/en)
+describes a TSP50C04 speech coprocessor with a 10-bit DAC driving a
+32 Ω speaker. The [repair guide](https://www.adoptafurby.com/furbyinfo/speaker.php)
+describes a 32 Ω, 0.25 W speaker and an approximately 40 mm **combined
+speaker and tickle-sensor assembly**. The diameter belongs to the assembly.
+These comparisons establish no fitted part, amplifier topology or rating.
 
 The owner reports an external Bluetooth speaker under the head. The built-in
 speaker, its wiring, impedance and drive circuit remain unverified. Keep any
@@ -333,12 +351,16 @@ flowchart LR
   Hermes --> Director[Stream and community director]
   Hermes --> Broker[Embodiment MCP server]
   Broker --> Policy[Offboard deterministic policy service]
-  Policy --> Transport[Host USB bridge and qualified radio link]
-  Transport --> MCU[Robot Mega with local deadlines]
+  Policy --> Edge[Mac edge service]
+  Edge -->|USB| Transport[Handheld radio bridge]
+  Transport -->|RF| MCU[Robot Mega with local deadlines]
+  MCU -->|RF reply| Transport
+  Transport -->|USB reply| Edge
+  Edge -->|Result| Policy
   MCU --> Legs[18 leg servos]
   MCU -->|Control only| HeadIF[Proposed protected H-bridge]
   Battery[Four AA holder and independent cutoff] -->|Motor power| HeadIF
-  HeadIF --> Head[Coupled two-wire head]
+  HeadIF --> Head[Coupled head after load qualification]
   Hermes -->|speech request| Voice
   Voice --> PCM[Timestamped PCM + speech/viseme events]
   PCM --> Character
@@ -1287,6 +1309,8 @@ documentation-head checks and independent review remain pending; these results
 do not authorize merge or deployment.
 
 ## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Aligned the physical sheets, controller paths, speaker dimensions and [movement evidence](.schematics/movements/README.md) with the dated builds.
 
 - 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Added the six hardware review stages and corrected controller and recovery assumptions.
 

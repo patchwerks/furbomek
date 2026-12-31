@@ -121,6 +121,16 @@
         "FNM0019B_V3.1": ["A15", "A14"],
         "FNM0019B_V3.2": ["A15", "A14"]
       },
+      "v3_1_connector_reference": {
+        "map": ".schematics/02-onboard-control-electronics.md",
+        "numbering": "Index 0 corresponds to PDF pin 1. Ascending symbol identifiers only. Physical pin 1, continuity and levels require verification.",
+        "P1": ["GND", "3V3", "D9/CE", "D53/CSN", "D52/SCK", "D51/MOSI", "D50/MISO", "D19/IRQ"],
+        "P2": ["D17/RXD2", "GND", "3V3/CH_PD", "GPIO2/open", "GPIO16/open", "GPIO0/open", "3V3/VCC", "D16/TXD2"],
+        "P3": ["GND", "GND", "GND", "GND", "A1", "A0", "D21/SCL", "D20/SDA", "D15/RXD3", "D14/TXD3", "D2/OC3B", "D3/OC3C", "5V", "5V", "3V3", "3V3"],
+        "joint_signals_by_leg_abc": [[22, 23, 24], [25, 26, 27], [28, 29, 30], [39, 38, 37], [36, 35, 34], [33, 32, 31]],
+        "joint_source": "FNHR/src/FNHRBasic.cpp lines 466-490 in docs/hardware/vendor/freenove/firmware/FNHR.zip. Logical legs 1-6 only. Physical side and harness unverified.",
+        "telemetry": "A7 samples chassis VDC through R14/R15. A6 and A8 support reference calculation. No separate AA sensing is established."
+      },
       "v3_1_enable_reference": {
         "status": "reference/inferred; installed circuitry not electrically measured",
         "source": "vendor/freenove/schematics/FNM0019B_Freenove Crawling Robot Controller V3.1_Schematic.pdf",
@@ -284,7 +294,7 @@
     "evidence": ".schematics/03-head-actuation-control-deck.md and .schematics/05-furby-audio-mechanism.md",
     "owner_clarification": {
       "recorded_on": "2026-10-28",
-      "source": "Owner statements and six traced-path photographs in this conversation; earlier research synthesis dated 2026-10-24",
+      "source": "Owner statements and six traced views summarized in .schematics/03-head-actuation-control-deck.md. No new photo upload.",
       "active_head_conductors": 2,
       "supply": "Existing separate black four-AA holder supplies external yellow controller",
       "movement": "Eyes, ears and beak move together; blue potentiometer varies speed",
@@ -294,7 +304,7 @@
     "preferred_build": {
       "decided_on": "2026-10-28",
       "status": "proposed, not installed or head-qualified",
-      "path": "Existing PC Hermes/MCP -> existing USB/RF bridge -> existing robot Mega -> onboard H-bridge -> existing two motor wires",
+      "path": "Brodex Hermes/MCP -> Mac service -> USB handheld -> RF -> Mega -> proposed onboard H-bridge -> active pair, termination unverified",
       "power": "Relocate existing four-AA holder onboard; keep head motor power separate from chassis battery positive",
       "not_required": [
         "additional MCU/radio",
@@ -304,9 +314,9 @@
         "factory speech electronics",
         "exact original Furby generation for basic motor drive"
       ],
-      "preferred_prototype": "Adafruit DRV8833 #3297, current-limited; Amazon exact listing unavailable on 2026-10-28",
+      "preferred_prototype": "Adafruit DRV8833 #3297 is a conditional reference pending load qualification. Historic availability belongs to the dated budget.",
       "amazon_alternative": "Adafruit TB6612 #2448, conditional on supply/current qualification and default-off standby modification; no adjustable motor current limit",
-      "safety": "Extend local STOP/DISARM/reset/expiry to head PWM and dedicated disable; head-only action must not arm legs",
+      "safety": "Exclude leg power in both preflight and action. Require driver disable and PWM shutdown on DISARM, STOP, reset, fault or loss. Independently cut AA power and prevent backfeed or automatic restart.",
       "evidence": ".schematics/08-head-direct-drive.md"
     }
   },

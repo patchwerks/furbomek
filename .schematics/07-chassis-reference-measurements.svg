@@ -1,9 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc"><title id="title">SHEET 07 / FREENOVE CHASSIS REFERENCE</title><desc id="desc">Approximate body bounding envelope derived from vendor scale bar, with owner-estimated clear half. Not a fabrication outline.</desc>  <defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">Furb-o-Mek / Sheet 07 / CHASSIS ENVELOPE</title>
+  <desc id="desc">Bottom alignment scale from the vendor calibration graph. A conceptual rear-half estimate does not describe a solid mounting surface. No verified upper-plate dimensions, hole coordinates, vertical clearance or payload rating.</desc>
+  <defs>
     <style>
-      .bg{fill:#071116}.panel{fill:#0b171d;stroke:#87a7b2;stroke-width:2}.cyan{stroke:#2de2e6}.white{stroke:#d9edf2}.muted{stroke:#71909b}.dash{stroke-dasharray:10 8}.line{fill:none;stroke-width:2.5}.thin{fill:none;stroke-width:1.5}.node{fill:#0d1c22;stroke:#d9edf2;stroke-width:2}.nodeC{fill:#0b2024;stroke:#2de2e6;stroke-width:2.5}.unknown{fill:#111b20;stroke:#71909b;stroke-width:2;stroke-dasharray:8 6}.txt{fill:#d9edf2;font-family:"Berkeley Mono","Ioskeley Mono",Hermit,"Caskaydia Cove",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px}.small{font-size:15px}.tiny{font-size:13px}.head{font-size:30px;font-weight:700;letter-spacing:2px}.sub{font-size:20px;font-weight:700;letter-spacing:1px}.ref{fill:#2de2e6;font-size:15px;font-weight:700}.note{fill:#9bb3bb;font-size:14px}.cyanFill{fill:#2de2e6}.arrow{marker-end:url(#arrow)}.arrowW{marker-end:url(#arrowW)}
+      text { font-family:"Berkeley Mono","Ioskeley Mono",Hermit,"Caskaydia Cove","CaskaydiaCove Nerd Font",Menlo,monospace; font-size:18px; fill:#d9edf2 }
+      .title { font-size:30px; font-weight:700; letter-spacing:1.8px }
+      .label { font-size:20px; font-weight:700; letter-spacing:.65px }
+      .id { fill:#2de2e6; font-size:16px; font-weight:700; letter-spacing:1.7px }
+      .note { fill:#a8c2cb; font-size:16px }
+      .fine { fill:#a8c2cb; font-size:15px }
+      .strong { font-weight:700 }
+      .signal { fill:#2de2e6 }
+      .end { text-anchor:end }
+      .mid { text-anchor:middle }
+      .panel { fill:#0b171d; stroke:#49636d; stroke-width:1.6 }
+      .unit { fill:#0c2028; stroke:#71909b; stroke-width:2 }
+      .path,.wire,.line,.rule,.ghost,.ref { fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
+      .rule { stroke:#405c66; stroke-width:1.4 }
+      .ghost { stroke:#56727e; stroke-width:1.5; stroke-dasharray:5 7 }
+      .line { stroke:#a8c2cb }
+      .wire,.ref { stroke:#2de2e6; stroke-width:2.5 }
+      .path { stroke:#d9edf2; stroke-width:2.5; marker-end:url(#power) }
+      .wire { marker-end:url(#signal) }
+      .proposed { stroke-dasharray:9 7 }
+      .chip { fill:#0a171d; stroke:#2de2e6; stroke-width:2 }
     </style>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2de2e6"/></marker>
-    <marker id="arrowW" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#d9edf2"/></marker>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#16313a" stroke-width="1"/></pattern>
-  </defs><rect class="bg" width="1600" height="1000"/><text class="txt head" x="55" y="65">SHEET 07 / FREENOVE CHASSIS REFERENCE</text><text class="txt note" x="55" y="105">SOURCE-LED DESIGN / 2026-10-28 / NOT INSTALLED ACCEPTANCE</text><rect class="panel" x="45" y="145" width="665" height="730"/><text class="txt sub" x="80" y="185">A / BODY BOUNDING ENVELOPE</text><rect x="140" y="240" width="500" height="500" fill="none" stroke="#71909b" stroke-width="2" stroke-dasharray="12 8"/><rect x="141" y="241" width="498" height="249" fill="#0b2024"/><path class="thin muted dash" d="M140 490H640"/><text class="txt" x="190" y="345">REAR HALF ASSUMPTION</text><text class="txt sub" x="205" y="385">~115 x 57 mm</text><text class="txt" x="190" y="610">HEAD / COVERED REGION</text><text class="txt note" x="175" y="650">CUTOUT / OVERLAP NOT DRAWN</text><path class="thin white" d="M140 785v20 M640 785v20 M140 795H640"/><text class="txt" x="230" y="834">~113 mm source outline</text><text class="txt note" x="150" y="225">DIAGRAMMATIC / NO HOLES IMPLIED</text><rect class="panel" x="750" y="145" width="805" height="730"/><text class="txt sub" x="780" y="190" style="font-size:20px">B / REFERENCE DERIVATION</text><text class="txt" x="780" y="233" style="font-size:18px">Official V3 CalibrationGraph PDF</text><text class="txt" x="780" y="276" style="font-size:18px">90 mm scale bar / A4 at 100%</text><text class="txt" x="780" y="319" style="font-size:18px">Reinspection at 1500 px render width:</text><text class="txt" x="780" y="362" style="font-size:18px">scale ~455 px; outline ~572 x 581 px</text><text class="txt" x="780" y="405" style="font-size:18px">width  = 90 x 572 / 455 = 113.1 mm</text><text class="txt" x="780" y="448" style="font-size:18px">length = 90 x 581 / 455 = 114.9 mm</text><text class="txt" x="780" y="491" style="font-size:18px">Plan with ~115 x 115 mm body envelope.</text><text class="txt" x="780" y="534" style="font-size:18px">Use 110-120 mm as a reference range.</text><text class="txt" x="780" y="577" style="font-size:18px">Alignment/bottom outline is NOT an</text><text class="txt" x="780" y="620" style="font-size:18px">exact upper-deck cut or hole drawing.</text><text class="txt" x="780" y="663" style="font-size:18px">No spare payload / vertical clearance</text><text class="txt" x="780" y="706" style="font-size:18px">or head/leg sweep is established.</text><text class="txt" x="780" y="749" style="font-size:18px">V3.1 PCB schematic is archived locally.</text><text class="txt note" x="55" y="920">Sources: reference/freenove/CalibrationGraph-for-V3.pdf / Tutorial-for-V3.pdf</text><text class="txt note" x="55" y="950">Full derivation and revision limits: 07-chassis-reference-measurements.md</text></svg>
+    <marker id="signal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#2de2e6" d="M0 0 7 3.5 0 7Z"/></marker>
+    <marker id="power" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#d9edf2" d="M0 0 7 3.5 0 7Z"/></marker>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#17303a" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="#071116"/>
+  <text x="48" y="40" class="id">FURB-O-MEK  /  HARDWARE  +  CONTROL</text>
+  <text x="48" y="84" class="title">SHEET 07 / CHASSIS ENVELOPE</text>
+  <text x="1552" y="40" class="id end">DERIVED  +  OWNER ESTIMATE</text>
+  <text x="1552" y="82" class="note end">REFERENCE DIMENSIONS  /  NO CUT TEMPLATE</text>
+  <path class="rule" d="M48 106H1552"/>
+  <path class="ref" d="M48 106H228"/>
+  <g id="outline">
+    <rect class="panel" x="48" y="132" width="746" height="760"/>
+    <text class="id" x="74" y="171">A  /  ALIGNMENT ENVELOPE</text>
+    <text class="note end" x="768" y="171">BOTTOM REFERENCE</text>
+    <path class="rule" d="M48 197H794"/>
+    <rect x="120" y="240" width="582" height="582" fill="url(#grid)"/>
+    <rect class="ghost" x="165" y="291" width="502" height="510"/>
+    <path class="unit" d="M260 329Q273 291 293 291H539Q559 291 573 329L646 524Q688 546 646 568L573 763Q559 801 539 801H293Q273 801 260 763L186 568Q144 546 186 524Z"/>
+    <path d="M260 329Q273 291 293 291H539Q559 291 573 329L646 524Q667 535 667 546H165Q165 535 186 524Z" fill="#102e35"/>
+    <path d="M166 546H667" class="ref proposed"/>
+    <text x="417" y="394" class="label mid">REAR HALF</text>
+    <text x="417" y="436" class="title mid signal">~115 × 57 mm</text>
+    <text x="417" y="473" class="note mid">Owner estimate × reference size</text>
+    <text x="416" y="634" class="label mid">HEAD SIDE</text>
+    <text x="416" y="675" class="note mid">Cutouts and sweep unknown</text>
+    <text x="416" y="708" class="note mid">Front holes partly obscured</text>
+    <path class="line" d="M165 278V242M667 278V242M165 255H339M493 255H667M159 261L171 249M661 261L673 249"/>
+    <text class="label mid" x="416" y="262">~113 mm</text>
+    <path class="line" d="M678 291H743M678 801H743M725 291V473M725 619V801M719 297L731 285M719 807L731 795"/>
+    <text class="label mid" transform="translate(732 546) rotate(-90)">~115 mm</text>
+    <text x="74" y="854" class="note">Conceptual perimeter · no hole positions or CAD scale</text>
+  </g>
+  <g id="evidence">
+    <rect class="panel" x="820" y="132" width="732" height="404"/>
+    <text class="id" x="846" y="171">B  /  SOURCE SCALE</text>
+    <text class="note end" x="1526" y="171">V3 CALIBRATION GRAPH</text>
+    <path class="rule" d="M820 197H1552"/>
+    <text x="847" y="240" class="label">90 mm reference bar</text>
+    <text x="847" y="273" class="note">At 1500 px page width, the bar spans about 455 px.</text>
+    <path class="ref" d="M850 318H1305M850 308V328M1305 308V328"/>
+    <text x="1344" y="324" class="note">455 px</text>
+    <text x="847" y="379" class="id">WIDTH</text>
+    <text x="978" y="379">90 × 572 / 455</text>
+    <text x="1518" y="379" class="label end">113.1 mm</text>
+    <text x="847" y="424" class="id">LENGTH</text>
+    <text x="978" y="424">90 × 581 / 455</text>
+    <text x="1518" y="424" class="label end">114.9 mm</text>
+    <path class="rule" d="M846 450H1526"/>
+    <text x="846" y="481" class="note">Rounded planning box · 115 × 115 mm</text>
+    <text x="846" y="512" class="note">110–120 mm is a planning range, not a tolerance.</text>
+    <rect class="panel" x="820" y="558" width="732" height="334"/>
+    <text class="id" x="846" y="598">C  /  FIT DECISION</text>
+    <text class="note end" x="1526" y="598">UPPER PLATE UNMEASURED</text>
+    <path class="rule" d="M820 624H1552"/>
+    <text x="847" y="666" class="label">No verified mounting rectangle</text>
+    <text x="847" y="704">The AA holder and removable cover need separate</text>
+    <text x="847" y="732">clearance and retention checks on the actual deck.</text>
+    <text x="847" y="781" class="note">01  Measure openings, fasteners and access.</text>
+    <text x="847" y="818" class="note">02  Allow for linkage, cables, both radios and airflow.</text>
+    <text x="847" y="855" class="note">03  Check loaded mass, balance and motion before print.</text>
+  </g>
+  <path class="rule" d="M48 921H1552"/>
+  <text x="48" y="953" class="note">V3 calibration graph  /  A4 at 100% for vendor calibration only  /  See 07 technical note</text>
+  <text x="1552" y="953" class="id end">REV 02  /  2026-12-31</text>
+</svg>

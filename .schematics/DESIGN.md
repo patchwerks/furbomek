@@ -1,7 +1,13 @@
+---
+created: 2026-12-31T13:17:48Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
 # Schematic drawing conventions
 
 ## Purpose
-Static engineering evidence/design sheets continuing sheets 05/06; no application UI.
+Static engineering evidence and design sheets 01–08. The movement section uses a separate white-background convention.
 
 ## Accuracy
 Distinguish observed, source-derived, proposed and unknown. Preserve source PDFs. Derived dimensions are not fabrication tolerances; block diagrams are not verified connector wiring.
@@ -22,4 +28,23 @@ Static selectable text with SVG title/description; no animation. Paths distingui
 Parse XML, render through rsvg-convert and inspect PNGs for clipping, collisions and false geometry.
 
 ## Limits
-The source index links the original publications. Historical generated PNG labels yield to updated paired notes.
+Keep the SVG as the editable source for sheets 01–08. For sheets 01–04,
+retain the existing PNG paths as direct exports of the SVGs. Render at
+1600 × 1000 with the first available listed font. The approved exports used
+librsvg 2.63.5, the fontconfig backend and Ioskeley Mono. The macOS CoreText
+backend can resolve the same stack to Menlo. Check the rendered type and
+layout before registering replacement bytes. Run from this directory.
+
+```sh
+PANGOCAIRO_BACKEND=fc rsvg-convert -w 1600 -h 1000 -o 02-onboard-control-electronics.png 02-onboard-control-electronics.svg
+```
+
+Inspect the final pixels. Keep the [illustration history](movements/prompts.md)
+and [media registry](../docs/hardware/evidence/reviewed-media.sha256) synchronized.
+The [publication procedure](../docs/hardware/evidence/README.md) applies to
+rendered exports as well as camera evidence. Never embed a source photograph in
+an SVG. Link to the reviewed evidence or its written description.
+
+## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Defined the source and review process for vector sheets and PNG exports.

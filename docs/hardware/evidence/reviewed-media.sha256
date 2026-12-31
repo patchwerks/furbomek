@@ -1,7 +1,7 @@
-30cd9118f0076fa1daeed54931a3bcb5656367d6bea13ccfec146ac89cc32998  .schematics/01-physical-system-blueprint.png
-483725a879ca6b4bba0f10ee12e6c1b0f9d20e8fb9b54d464c586a4c75695b77  .schematics/02-onboard-control-electronics.png
-9c53dc9eaaf0e6328578d15d80625fce093f8208b12ba1c13f3e2642e3b7376d  .schematics/03-head-actuation-control-deck.png
-239b3873d4d8d7a7256f0db7d1c542a17850be21d77cb987a5bc3309ff0abcc5  .schematics/04-control-path-blueprint.png
+eff5e83df4f03821502df2d431bdccfd089a216f7075e964b7bc64c9e8e30ae4  .schematics/01-physical-system-blueprint.png
+020c74cb29cb502a3b87c17fd2960a9b05b22e198fa0b4d82902c8cf6c1e30f7  .schematics/02-onboard-control-electronics.png
+12b58785590abc6d2d8ae8cdea751fcf026928ced472bebe32a2197f7b724785  .schematics/03-head-actuation-control-deck.png
+62716a8fa42731adb4d44f415bc1423c0fce8d3881d58d4a78d7bb2e76219864  .schematics/04-control-path-blueprint.png
 e1697d0fa190cc598100a6e4ba89582b48deaf9cfca5bbbb2ab1007164e0d98a  .schematics/movements/figures/brace-entry.png
 bf9afdaac03c9de3b94b5e0e2f24ab6669f52018af514cfadda43df9a165d3b0  .schematics/movements/figures/brace-return.png
 3a89730a45f9f73c0e1deb9a92b29393546efd1c1010c967784a0674825995ed  .schematics/movements/figures/forward.png
@@ -11,7 +11,7 @@ ab3095080cf5eddb1680cce996dbd0aff3b5392cf824775fbfee352ab20a6383  .schematics/mo
 477fea20abb0abd5d2046edd413240f4516a4b41de15eea489dd085b46ac979e  .schematics/movements/figures/tuck-entry.png
 bc8b31fdd4b8f2489067c2aca43cd34437bca460d75d426f6a78a1415343caff  .schematics/movements/figures/tuck-return.png
 291916b34e8ac9e768d75634b3d9cf05115cc6ed7d905e104c596fabc8e600dc  .schematics/movements/figures/turns-second-phase.png
-78c4499a2baef8185a664ef4a59c0acecc116a4cda52c93aae1d7a6dfaf8b3ed  .schematics/movements/figures/turns.png
+c1d931c8023cb900901ca462dcfa864598b9b006d8c2418b54f405bbe8ac42af  .schematics/movements/figures/turns.png
 f051a4d65e1eae1b630522e4e79938ad5ebc7498dbdca90b1791d2c26f9405a5  docs/hardware/evidence/2026-10-15/remote-board-v4.1-marking.jpg
 4d610a6519399273b00371a103bae519d42bf4cfb2319962d33795381227884d  docs/hardware/evidence/2026-10-15/remote-control-board-side.jpg
 8c5b98d602ed3bc8938b4e5c603f16bc41157bdcd8e4be6dcac55012c8055bd6  docs/hardware/evidence/2026-10-15/remote-shield-overview.jpg

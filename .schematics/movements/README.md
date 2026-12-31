@@ -1,6 +1,22 @@
+---
+created: 2026-12-31T13:17:48Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
 # Furb-o-Mek movement schematics
 
-These plates document the November 2026 bench configurations on the expressive-motion, joint-bench and macOS development branches. The qualification scope on `main` is recorded separately in [the robot operations guide](../../docs/operations/hermes-robot.md).
+Use these figures to interpret the **dated trials**. They span different
+firmware builds. Current state is unknown. Do not treat this index as
+a command allowlist. See the [November baseline](../../docs/hardware/controller-baseline.md#supervised-motion)
+and [hardware review plan](../../docs/hardware/head-integration-plan.md).
+
+| Recorded configuration | Use of these plates |
+|---|---|
+| November 20 legacy gait | Active/Sleep, plain forward, backward, strafes and the earlier one-phase turn observation. |
+| November 21 larger expressive Mega | Supported Poke, Brace and Tuck Preview. These are historical reference trajectories. |
+| November 22 mixed Mega and retained handheld | Active, backward, both strafes and turns are admitted alongside separate bench presets. Plain forward, sleep and the three expressive IDs are rejected by the mixed action filter. |
+| November 23 Mac follow-up | A turn request sends two phases and verifies one final DISARM. The tabletop forward preset is separate from the historical plain-forward example. |
 
 The plates follow the recorded controller commands, from the starting
 stance through each change in foot target. The geometry is schematic. The
@@ -11,7 +27,7 @@ Each movement page pairs an ImageGen illustration with an exact target
 map. Use the target map or phase data to check small shifts and starting
 markers that can be simplified in the illustrated plate.
 
-| Movement | Figures | What is implemented |
+| Movement | Figures | Illustrated command |
 | --- | --- | --- |
 | [Poke](poke.md) | 1–5 | Lift one leg, reach, hold, retract while lifted, plant. |
 | [Defensive brace](defensive-brace.md) | 1–15 | Lower, widen by tripod, hold, restore width, rise. |
@@ -33,9 +49,13 @@ markers that can be simplified in the illustrated plate.
 - In foot coordinates, positive Z is upward. Positive Y is forward. Positive
   X points left on these top-view plates, following the firmware convention.
   A body lowering appears as an upward foot offset in the body frame.
+- The top-view convention places leg 4 at positive X and Y, upper left
+  on the page. The historical source calls index 3 `kFrontRightIndex`.
+  Use the [logical leg number](../02-onboard-control-electronics.md#servo-banks).
+  Physical registration to the face, camera and cable routing is unverified.
 - **Commanded millimeters** describe offsets computed by the firmware.
   **Measured pixels** are from a particular camera view and describe image
-  motion. Joint angle measurements on this unit are unavailable. The plates
+  motion. Absolute joint angles remain uncalibrated. The plates
   use the commanded Cartesian paths and supported observations as their scale
   of evidence. Their geometry is a visualization rather than a fabrication
   template or confirmation of foot contact.
@@ -45,13 +65,15 @@ markers that can be simplified in the illustrated plate.
 
 ## Evidence
 
-The most recent verified Mega application for this set is the larger-gesture
-image, HEX SHA-256
+The three expressive trajectories below belong to the November 21
+larger-gesture application. Its historical Mega HEX SHA-256 is
 `07f2e7149bf6945c4b9b9015a70e536a6639e28ea768d6eb2a44dd7f13a06ca3`.
 The exact Poke, Brace, and Tuck commands come from
 `firmware/freenove-guard/src/expressive_motion.cpp` in the expressive motion
 worktree, cross-checked against the emitted nominal trajectory and the
-installed-image record.
+dated installation record. The [phase data](phase-data.json) version 2 scopes
+that hash to the expressive set and records the mixed pair and host separately.
+The nominal XYZ coordinates and step parameters have not changed.
 
 The 2026-11-21 Kinect pass shows the larger gestures on the center support.
 Its installation and measurements are recorded in the macOS worktree at
@@ -69,3 +91,7 @@ were recorded on 2026-11-20 in the macOS worktree at
 The private tabletop recording SHA-256 is
 `b247947c71306b17b1502504ba3d7d8046a7fce777e49b46ce636de81b8522c7`.
 Original recordings stay in private evidence storage.
+
+## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Bound each illustrated action to its bench configuration and distinguished firmware labels from physical sidedness.

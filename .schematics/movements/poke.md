@@ -1,8 +1,19 @@
+---
+created: 2026-12-31T13:17:48Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
 # Poke
 
 ![Five numbered side-projection drawings of the Poke foot path](figures/poke.png)
 
 [Exact projected targets](target-maps/poke.svg)
+
+This is the supported November 21 expressive build. The mixed build rejects
+this command. [Leg 4](../02-onboard-control-electronics.md#servo-banks) means
+zero-based index 3. The source name `kFrontRightIndex` does not establish
+which physical leg a camera sees. Keep the logical index until registration.
 
 Only leg 4 is shown, with its servo and coxa pivot, femur, knee, tibia
 and foot. The forward direction is right in the side projection. The
@@ -24,3 +35,7 @@ at peak, and the local request completed in **889 ms** with normal DISARM.
 That tracking value is a projected region displacement. The table gives
 commanded foot offsets. The loaded check for this larger path is pending.
 [Evidence](README.md#evidence)
+
+## Changelog
+
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Identified the historical build and explained the leg-number convention.

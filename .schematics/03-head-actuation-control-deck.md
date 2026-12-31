@@ -1,61 +1,63 @@
-# Sheet 03 — Head actuation control deck
+---
+created: 2026-09-22T00:00:17Z
+branch: work/62-hardware-schematics
+author: patchWERKS / Codex
+status: active
+---
+# Sheet 03 — Legacy head circuit
 
-**2026-10-28 correction:** [Sheet 08](08-head-direct-drive.md) supersedes button emulation as the preferred build. The owner confirms only two active head conductors, four-AA controller power and coupled facial motion. Replace the yellow PCB with onboard H-bridge drive from the existing Mega/RF. The characterization procedure below applies ONLY to the legacy-PCB fallback: USB discovery, button truth tables, potentiometer emulation and another MCU/radio are not mandatory steps for the replacement path.
+[Open the vector drawing](03-head-actuation-control-deck.svg) · [PNG export](03-head-actuation-control-deck.png) · [Proposed replacement](08-head-direct-drive.md)
 
-Companion image: [03-head-actuation-control-deck.png](./03-head-actuation-control-deck.png)
+## What the photographs establish
 
-## Purpose
+The owner traced the two active conductors between the modified head and
+the output of a separate yellow deck. The black holder inside the deck
+supplies four AA cells. The owner observed that the blue dial varies the
+speed of the eyes, ears and beak together. No additional control cable to
+the robot or movement handheld is established.
 
-Document the observed yellow deck as an object to characterize and retire from external runtime, not as a human interface the finished robot requires.
+| Drawing feature | Source and confidence | Still unknown |
+|---|---|---|
+| Black holder and board | Traced views 3–5 show a pair from the holder and a second pair exiting the enclosure. The owner identifies the cells. | Chemistry, arrangement, loaded voltage and polarity |
+| Lid controls | Traced views 4–6 and the lid photograph show two colored controls and a three-terminal potentiometer. Each input group is represented by one line. | Contact truth table, electrical levels and potentiometer taper |
+| Relay board | Close-ups show two Songle SRD-05VDC-SL-C relays, heat sink, four screw terminals and control connectors. | Actual terminal order and switching waveform. The relay coil marking does not rate the motor. |
+| Paired clips and pins | Traced views 1–2 show the two ends. This is an observed two-conductor interface. | Neither color establishes a permanent ground, polarity or safe test voltage. |
+| Coupled movement | One reversible motor and cam train is a plausible explanation. | Internal termination, remaining circuitry, reversal, PWM, sensor and safe duty cycle |
 
-## Observed and inferred elements
+A loose multipin plug in an earlier photograph does not establish a second
+active input. The [patent family](reference/README.md) illustrates a possible
+mechanism. Its processor, motor, optical encoder and original generation remain
+unconfirmed on this modified head. The [audio path](05-furby-audio-mechanism.md)
+uses a separate owner-reported speaker.
 
-The photographs show red/green momentary controls, a speed potentiometer, a reversible PWM motor-control board, two `SRD-05VDC-SL-C` relays, and a cable to a coupled head mechanism. These observations do not establish button voltage, polarity, logic topology, shared ground, relay contacts, motor voltage/current, potentiometer taper, or safe travel.
+## Evidence needed before replacement
 
-The original-era Furby patent family describes a reversible motor and cam/gear train coordinating multiple facial/body motions, with position sensing in the cited embodiment. The installed generation and presence of its original sensor remain TBD ([US6149490A](https://patents.google.com/patent/US6149490A/en), [US6497607B1](https://patents.google.com/patent/US6497607B1/en)).
+1. With all energy sources isolated, trace where the pair terminates. Identify
+   the cell configuration, wire condition and any surviving control electronics.
+2. Characterize the separate working deck under controlled conditions with
+   suitable instruments. Record loaded supply, differential output across
+   the pair, direction, waveform, startup demand and duration, running current
+   across the cam, stopping and temperature. Avoid a forced stall. Do not
+   connect either lead to a GPIO, servo header or assumed ground.
+3. If direct drive is supported, qualify [sheet 08](08-head-direct-drive.md)
+   independently. Use only one driver on the pair. No tether or manual
+   action belongs in normal operation. Timed pulses cannot verify position.
 
-## Characterize, then internalize or replace
+## Legacy fallback only
 
-### Separate host bridge inspection, 2026-10-19
+[Issue 10](https://github.com/patchwerks/furbomek/issues/10) concerns the old
+interface. A USB data interface has never been established on this deck.
+Do not transfer the handheld's USB or MCU identity to it. If the original
+board must be retained, characterize its contacts, voltages, reference,
+reversal, speed control and fault behavior before selecting a protected
+electrical interface. Any retained board belongs inside the robot.
 
-The user plans to inspect the separate head-control device for a possible USB
-link to Brodex while preparing eventual internal wiring. This is not the Freenove
-chassis handheld whose USB/RF bridge is already verified. The documented head
-device is the yellow wired deck above; if another controller is present, identify
-it separately. USB data capability and a host protocol are **unknown**, not absent
-and not established by a connector's shape. No head probe or movement occurred.
+Both alternatives require inactive boot and reset, bounded motion, release
+on timeout or link loss, interlocked direction changes, jam protection and an
+independent cutoff. Log actual test conditions and measured limits. No such
+head acceptance is recorded. See [hardware observations](../docs/hardware/hardware.json)
+and [the physical gate](../docs/hardware/head-integration-plan.md#3-measure-the-head-and-mounting-envelope).
 
-Only after motor-power isolation and device identification should an agent inspect
-enumeration/protocol non-destructively. Do not apply chassis firmware or assumed
-GPIO voltage to the head device. A temporary verified bridge is a bench integration
-step, not a revision of the final untethered/internalized runtime plan. Bounded
-pulses, mutually exclusive directions, local STOP/expiry and measured electrical
-compatibility remain required before Hermes head actuation.
+## Changelog
 
-1. Remove power and photograph every board face, connector, wire color, motor label, and control marking.
-2. With current-limited power, record button-released/pressed voltages relative to every plausible reference; then map continuity unpowered.
-3. Measure output polarity, PWM/frequency, speed range, no-load and stall current, relay truth table, and both-buttons behavior.
-4. Identify any home/limit/Hall/optical/encoder signal and its full-cycle waveform.
-5. If input topology, reference, voltage, or polarity is unknown, make no connection.
-6. After measuring, default to an optocoupler, PhotoMOS, or dry-contact relay rated for the measured signal.
-7. An open-drain or transistor output is permitted only after a compatible shared reference and voltage/current levels are confirmed.
-8. Choose one measured path: retain the useful PCB entirely inside the robot and drive it through the selected interface, or replace it with a project driver sized for the measured motor and protected by current limiting and interlocks.
-9. Remove the yellow enclosure, external cable, buttons, and knob from normal operation.
-
-An electrically emulated legacy button input is a circuit interface, not an instruction for a person to press a button.
-
-## Required interlocks
-
-- Hardware and firmware prevent forward and reverse from being active together.
-- Boot, reset, heartbeat loss, TTL expiry, and process/radio failure release both outputs.
-- A command has maximum pulse duration and cooldown; measured current/temperature limits abort motion.
-- The independent actuator cutoff interrupts motor power.
-- Open-loop timing is labeled approximate. Repeatable named expressions require reliable position feedback and homing.
-
-## Acceptance evidence
-
-Record schematics, measurements, scope/logic traces, selected component ratings, fault-injection results, and a 1,000-cycle heat/travel test. A photo of motion or a successful single pulse is not sufficient.
-
-## Stop conditions
-
-Never attach MCU GPIO directly from photographs, share grounds by assumption, route motor current through logic pins, energize both directions, or buy the final driver/fuse before voltage and stall current are known.
+- 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Replaced speculative control wiring with the traced power and output groups.

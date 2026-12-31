@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">Furb-o-Mek / Sheet 02 / CONTROLLER NET MAP</title>
+  <desc id="desc">FNM0019B revision 3.1. Two eight-contact radio sockets, the sixteen-contact expansion header and two nine-channel servo power banks. Tables use schematic pin numbers only.</desc>
+  <defs>
+    <style>
+      text { font-family:"Berkeley Mono","Ioskeley Mono",Hermit,"Caskaydia Cove","CaskaydiaCove Nerd Font",Menlo,monospace; font-size:18px; fill:#d9edf2 }
+      .title { font-size:30px; font-weight:700; letter-spacing:1.8px }
+      .label { font-size:20px; font-weight:700; letter-spacing:.65px }
+      .id { fill:#2de2e6; font-size:16px; font-weight:700; letter-spacing:1.7px }
+      .note { fill:#a8c2cb; font-size:16px }
+      .fine { fill:#a8c2cb; font-size:15px }
+      .strong { font-weight:700 }
+      .signal { fill:#2de2e6 }
+      .end { text-anchor:end }
+      .mid { text-anchor:middle }
+      .panel { fill:#0b171d; stroke:#49636d; stroke-width:1.6 }
+      .unit { fill:#0c2028; stroke:#71909b; stroke-width:2 }
+      .path,.wire,.line,.rule,.ghost,.ref { fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
+      .rule { stroke:#405c66; stroke-width:1.4 }
+      .ghost { stroke:#56727e; stroke-width:1.5; stroke-dasharray:5 7 }
+      .line { stroke:#a8c2cb }
+      .wire,.ref { stroke:#2de2e6; stroke-width:2.5 }
+      .path { stroke:#d9edf2; stroke-width:2.5; marker-end:url(#power) }
+      .wire { marker-end:url(#signal) }
+      .proposed { stroke-dasharray:9 7 }
+      .chip { fill:#0a171d; stroke:#2de2e6; stroke-width:2 }
+    </style>
+    <marker id="signal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#2de2e6" d="M0 0 7 3.5 0 7Z"/></marker>
+    <marker id="power" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#d9edf2" d="M0 0 7 3.5 0 7Z"/></marker>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#17303a" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="#071116"/>
+  <text x="48" y="40" class="id">FURB-O-MEK  /  HARDWARE  +  CONTROL</text>
+  <text x="48" y="84" class="title">SHEET 02 / CONTROLLER NET MAP</text>
+  <text x="1552" y="40" class="id end">V3.1  /  REFERENCE NETS</text>
+  <text x="1552" y="82" class="note end">SOCKET COUNTS ONLY  /  NO MATING ORIENTATION</text>
+  <path class="rule" d="M48 106H1552"/>
+  <path class="ref" d="M48 106H228"/>
+  <g id="radio-headers">
+    <rect x="48" y="132" width="406" height="488" class="panel"/>
+    <text x="72" y="169" class="id">P1  /  ROBOT RF</text>
+    <path d="M48 191H454" class="rule"/>
+    <g transform="translate(72 210)"><rect x="0" y="0" width="146" height="74" class="unit"/><circle cx="25" cy="21" r="7" class="chip"/><circle cx="57" cy="21" r="7" class="chip"/><circle cx="89" cy="21" r="7" class="chip"/><circle cx="121" cy="21" r="7" class="chip"/><circle cx="25" cy="53" r="7" class="chip"/><circle cx="57" cy="53" r="7" class="chip"/><circle cx="89" cy="53" r="7" class="chip"/><circle cx="121" cy="53" r="7" class="chip"/></g>
+    <text x="239" y="232" class="note">2 × 4 contacts</text>
+    <text x="239" y="261" class="note">NRF24L01 ref.</text>
+    <path d="M72 306H430" class="rule"/>
+    <g id="p1">
+      <text x="77" y="338" class="signal">01</text><text x="126" y="338">GND</text>
+      <text x="77" y="369" class="signal">02</text><text x="126" y="369">3V3</text>
+      <text x="77" y="400" class="signal">03</text><text x="126" y="400">CE   / D9</text>
+      <text x="77" y="431" class="signal">04</text><text x="126" y="431">CSN  / D53</text>
+      <text x="77" y="462" class="signal">05</text><text x="126" y="462">SCK  / D52</text>
+      <text x="77" y="493" class="signal">06</text><text x="126" y="493">MOSI / D51</text>
+      <text x="77" y="524" class="signal">07</text><text x="126" y="524">MISO / D50</text>
+      <text x="77" y="555" class="signal">08</text><text x="126" y="555">IRQ  / D19</text>
+    </g>
+    <text x="73" y="596" class="fine">SPI · installed silicon TBD</text>
+    <rect x="474" y="132" width="438" height="488" class="panel"/>
+    <text x="498" y="169" class="id">P2  /  ESP-01</text>
+    <path d="M474 191H912" class="rule"/>
+    <g transform="translate(498 210)"><rect x="0" y="0" width="146" height="74" class="unit"/><circle cx="25" cy="21" r="7" class="chip"/><circle cx="57" cy="21" r="7" class="chip"/><circle cx="89" cy="21" r="7" class="chip"/><circle cx="121" cy="21" r="7" class="chip"/><circle cx="25" cy="53" r="7" class="chip"/><circle cx="57" cy="53" r="7" class="chip"/><circle cx="89" cy="53" r="7" class="chip"/><circle cx="121" cy="53" r="7" class="chip"/></g>
+    <text x="670" y="232" class="note">2 × 4 contacts</text>
+    <text x="670" y="261" class="note">ESP8266EX marked</text>
+    <path d="M498 306H888" class="rule"/>
+    <g id="p2">
+      <text x="502" y="338" class="signal">01</text><text x="551" y="338">UTXD / D17 RX2</text>
+      <text x="502" y="369" class="signal">02</text><text x="551" y="369">GND</text>
+      <text x="502" y="400" class="signal">03</text><text x="551" y="400">CH_PD / 3V3</text>
+      <text x="502" y="431" class="signal">04</text><text x="551" y="431">GPIO2 / open</text>
+      <text x="502" y="462" class="signal">05</text><text x="551" y="462">GPIO16 / open</text>
+      <text x="502" y="493" class="signal">06</text><text x="551" y="493">GPIO0 / open</text>
+      <text x="502" y="524" class="signal">07</text><text x="551" y="524">VCC / 3V3</text>
+      <text x="502" y="555" class="signal">08</text><text x="551" y="555">URXD / D16 TX2</text>
+    </g>
+    <text x="498" y="596" class="fine">UART2 · diagnostics in Guard</text>
+  </g>
+  <g id="p3">
+    <rect x="932" y="132" width="620" height="488" class="panel"/>
+    <text x="956" y="169" class="id">P3  /  EXPANSION</text>
+    <text x="1527" y="169" class="note end">2 × 8 contacts</text>
+    <path d="M932 191H1552" class="rule"/>
+    <text x="956" y="219" class="note">PDF symbol order · physical pin 1 unverified</text>
+    <rect x="1179" y="240" width="132" height="305" class="unit"/>
+    <g>
+      <text x="1136" y="272" class="end">GND</text>
+      <path class="rule" d="M1150 266H1202M1288 266H1340"/>
+      <circle cx="1214" cy="266" r="11" class="chip"/><circle cx="1276" cy="266" r="11" class="chip"/>
+      <text x="1214" y="271" class="fine mid">1</text><text x="1276" y="271" class="fine mid">16</text>
+      <text x="1354" y="272">3V3</text>
+    </g>
+    <g>
+      <text x="1136" y="308" class="end">GND</text>
+      <path class="rule" d="M1150 302H1202M1288 302H1340"/>
+      <circle cx="1214" cy="302" r="11" class="chip"/><circle cx="1276" cy="302" r="11" class="chip"/>
+      <text x="1214" y="307" class="fine mid">2</text><text x="1276" y="307" class="fine mid">15</text>
+      <text x="1354" y="308">3V3</text>
+    </g>
+    <g>
+      <text x="1136" y="344" class="end">GND</text>
+      <path class="rule" d="M1150 338H1202M1288 338H1340"/>
+      <circle cx="1214" cy="338" r="11" class="chip"/><circle cx="1276" cy="338" r="11" class="chip"/>
+      <text x="1214" y="343" class="fine mid">3</text><text x="1276" y="343" class="fine mid">14</text>
+      <text x="1354" y="344">5V</text>
+    </g>
+    <g>
+      <text x="1136" y="380" class="end">GND</text>
+      <path class="rule" d="M1150 374H1202M1288 374H1340"/>
+      <circle cx="1214" cy="374" r="11" class="chip"/><circle cx="1276" cy="374" r="11" class="chip"/>
+      <text x="1214" y="379" class="fine mid">4</text><text x="1276" y="379" class="fine mid">13</text>
+      <text x="1354" y="380">5V</text>
+    </g>
+    <g>
+      <text x="1136" y="416" class="end">A1 / PF1</text>
+      <path class="rule" d="M1150 410H1202M1288 410H1340"/>
+      <circle cx="1214" cy="410" r="11" class="chip"/><circle cx="1276" cy="410" r="11" class="chip"/>
+      <text x="1214" y="415" class="fine mid">5</text><text x="1276" y="415" class="fine mid">12</text>
+      <text x="1354" y="416">D3 / OC3C</text>
+    </g>
+    <g>
+      <text x="1136" y="452" class="end">A0 / PF0</text>
+      <path class="rule" d="M1150 446H1202M1288 446H1340"/>
+      <circle cx="1214" cy="446" r="11" class="chip"/><circle cx="1276" cy="446" r="11" class="chip"/>
+      <text x="1214" y="451" class="fine mid">6</text><text x="1276" y="451" class="fine mid">11</text>
+      <text x="1354" y="452">D2 / OC3B</text>
+    </g>
+    <g>
+      <text x="1136" y="488" class="end">D21 / SCL</text>
+      <path class="rule" d="M1150 482H1202M1288 482H1340"/>
+      <circle cx="1214" cy="482" r="11" class="chip"/><circle cx="1276" cy="482" r="11" class="chip"/>
+      <text x="1214" y="487" class="fine mid">7</text><text x="1276" y="487" class="fine mid">10</text>
+      <text x="1354" y="488">D14 / TX3</text>
+    </g>
+    <g>
+      <text x="1136" y="524" class="end">D20 / SDA</text>
+      <path class="rule" d="M1150 518H1202M1288 518H1340"/>
+      <circle cx="1214" cy="518" r="11" class="chip"/><circle cx="1276" cy="518" r="11" class="chip"/>
+      <text x="1214" y="523" class="fine mid">8</text><text x="1276" y="523" class="fine mid">9</text>
+      <text x="1354" y="524">D15 / RX3</text>
+    </g>
+    <text x="956" y="575" class="note">D2 / D3 are candidates only. Confirm Timer3,</text>
+    <text x="956" y="598" class="note">continuity and connector view before use.</text>
+  </g>
+  <g id="banks">
+    <rect x="48" y="642" width="1504" height="252" class="panel"/>
+    <text x="72" y="681" class="id">U8  /  ATmega2560     ·     TD1583 SERVO BANKS</text>
+    <text x="1527" y="681" class="note end">D = Arduino signal number   /   A · B · C = joint order</text>
+    <path d="M48 705H1552M796 705V894" class="rule"/>
+    <g id="servo-bank-1" transform="translate(0 0)">
+      <text x="74" y="739" class="label">U3   /   A15 · PK7</text>
+      <text x="768" y="739" class="note end">EN high  ·  R4 10 kΩ to GND</text>
+      <text x="74" y="777" class="id">LEG 1</text>
+      <text x="74" y="812">D22 · D23 · D24</text>
+      <text x="74" y="849" class="fine">Servo 1 / 2 / 3</text>
+      <text x="310" y="777" class="id">LEG 2</text>
+      <text x="310" y="812">D25 · D26 · D27</text>
+      <text x="310" y="849" class="fine">Servo 4 / 5 / 6</text>
+      <text x="546" y="777" class="id">LEG 3</text>
+      <text x="546" y="812">D28 · D29 · D30</text>
+      <text x="546" y="849" class="fine">Servo 7 / 8 / 9</text>
+    </g>
+    <g id="servo-bank-2" transform="translate(749 0)">
+      <text x="74" y="739" class="label">U4   /   A14 · PK6</text>
+      <text x="768" y="739" class="note end">EN high  ·  R7 10 kΩ to GND</text>
+      <text x="74" y="777" class="id">LEG 4</text>
+      <text x="74" y="812">D39 · D38 · D37</text>
+      <text x="74" y="849" class="fine">Servo 18 / 17 / 16</text>
+      <text x="310" y="777" class="id">LEG 5</text>
+      <text x="310" y="812">D36 · D35 · D34</text>
+      <text x="310" y="849" class="fine">Servo 15 / 14 / 13</text>
+      <text x="546" y="777" class="id">LEG 6</text>
+      <text x="546" y="812">D33 · D32 · D31</text>
+      <text x="546" y="849" class="fine">Servo 12 / 11 / 10</text>
+    </g>
+    <text x="74" y="879" class="fine">D22–D30 · supply from U3 through L1</text>
+    <text x="823" y="879" class="fine">D31–D39 · U4 via L2 · joint order reversed</text>
+  </g>
+  <path class="rule" d="M48 921H1552"/>
+  <text x="48" y="953" class="note">FNM0019B V3.1  ·  FNHRBasic.cpp 473–490  /  Check physical orientation and rails on the unit.</text>
+  <text x="1552" y="953" class="id end">REV 02  /  2026-12-31</text>
+</svg>
