@@ -1,3 +1,9 @@
+---
+created: 2026-09-08T02:09:02Z
+branch: work/61-robot-evidence
+author: patchWERKS / Codex
+status: active
+---
 # Furb-o-Mek agent guide
 
 ## Mandatory patchWERKS Agentile entrypoint
@@ -8,7 +14,14 @@ Every agent harness must follow the [pinned patchWERKS coordination and Agentile
 
 This repository is the source of truth for Furb-o-Mek: an offboard Hermes-controlled, fully autonomous streaming robot built around a modified Freenove-style hexapod and Furby-like head mechanism.
 
-Current reality is smaller than the target architecture. The Nuxt/Express prototype and separate Kinect/Godot/OBS pipeline are not an autonomous character broker; `firmware/robot-safety/` remains actuator-disabled. The installed `firmware/freenove-guard/` and handheld USB/RF bridge now provide repeatable normal DISARM without clearing faults. Forty motor-off cycles, recorded native powered checks and actual Hermes session `20261017_115945_c654b1` passed all eight bounded actions: Active, Sleep, forward/backward/left/right and both turns, followed by verified emergency STOP. The existing Hermes `furbomek` profile is enrolled for operator-present supported powered control; default-profile hardware access remains disabled. Normal success requires no reset; emergency STOP/faults remain latched until deliberate reset. Floor travel, raw/per-leg control, watchdog-reset behavior and unattended autonomy are not qualified. Preserve the method-scoped rear-right restoration report; read current records before action. After the final STOP test, the user confirmed POWER OFF and an agent deliberately reset the robot over USB; RF STATUS verified BOOT/sequence0/fault0/notbusy. This is the last verified checkpoint, not a live-state guarantee; no further movement is scheduled.
+The [controller baseline](docs/hardware/controller-baseline.md) supersedes
+October handoff wording. The November 23 supervised tabletop record used a
+mixed Mega and the retained three-cycle handheld. Source on main differs.
+Do not flash the October STOP artifact, restore a handheld EEPROM capture or
+transmit before resolving the radio hold. No session inherits authorization.
+Preserve the supported ARM/Active rear-right report and normal DISARM versus
+latched emergency STOP distinction. The separate robot-safety diagnostic has
+zero actuator capabilities. No unattended operation or watchdog reset is qualified.
 
 ## Current map
 
@@ -98,7 +111,7 @@ hardware evidence, not an invented `CONTEXT.md` or ADR tree. See
 - Read `docs/hardware/hardware.json`, `docs/hardware/firmware.json`, and `docs/hardware/README.md` before robot hardware or firmware work. These are the current evidence records, not permission to activate actuators.
 - Official offline manuals/schematics and the unmodified vendor firmware reference are under `docs/hardware/vendor/freenove/INDEX.md`, with a pinned source and checksum manifest. Read the correct revision: V2.0 and V3.2 power-group mappings differ. Do not treat archived vendor code as licensed commercial runtime or link it into the independent diagnostic.
 - Read `firmware/robot-safety/AGENTS.md` before safety-code work. Its capability bitmap is zero and its native protocol harness is not a robot simulator/HIL. Keep finite sequence ordering separate from authentication, inherited watchdog state unqualified, and installed firmware separate from unflashed build artifacts.
-- Read `services/embodiment-gateway/AGENTS.md` and `docs/operations/hermes-robot.md` before Hermes robot-tool changes. Eight bounded powered actions are accepted only on the supported operator-present bench; this is not floor/autonomy qualification. Preserve working hardware, remotes and stock gait code. Do not infer that future safety qualification requires throwing out the controller or replacing all factory firmware.
+- Read `services/embodiment-gateway/AGENTS.md` and `docs/operations/hermes-robot.md` before Hermes tool changes. Scope October's eight actions and November's tabletop evidence to their respective builds. Preserve existing hardware, remotes and gait code.
 - Every agent must record hardware/firmware discoveries and changes in those JSON files in the same commit series: date, evidence status/provenance, before/after state, measurements, artifact hashes, verification, safety impact and rollback limits. Append firmware history for writes/configuration changes. Keep unknowns explicit; never infer an installed version from an echo or assign remote-board markings to the robot. Do not repeat established discovery unless needed to verify current state.
 - Preserve operator-designated hardware photographs in `docs/hardware/evidence/` with a manifest mapping original uploads, hashes and observed markings. Review privacy before committing. Read this evidence before requesting photos again; `/tmp` is not durable storage. The Freenove chassis, ESP-01/ESP8266EX and ATmega2560 bootloader identity/readback are already established; exact application release is separate from an installed-image hash. Lack of a release label or readable chip photo is not a reason to restart discovery.
 - Keep raw camera files and frames private. Follow the [camera evidence publication procedure](docs/hardware/evidence/README.md) before pushing media, attaching it to GitHub, or publishing it as a CI artifact. Every frame must be clear of human faces, bodies, limbs, fingers and reflections. Verify staged and outgoing media before a push.
@@ -116,10 +129,9 @@ hardware evidence, not an invented `CONTEXT.md` or ADR tree. See
 
 ## Autonomous runtime topology
 
-- Normal operation is untethered from both the handheld movement remote and the yellow facial-control box. Neither retains external cable or runtime authority.
-- No person operates a legacy button or speed knob during runtime. Legacy inputs may be characterized and then emulated electrically.
-- The yellow box may be removed after reverse-engineering. A useful PCB may remain only if mounted inside the robot and driven through a measured, protected interface.
-- “Isolated microcontroller gateway” means a **physical robot-mounted** MCU, robot-side radio, independent watchdog, power conditioning, and isolation/level/driver board.
+- The robot runs without controller tethers. The handheld electronics remain a host-side USB radio bridge. No human input is required at runtime.
+- Follow the [head integration plan](docs/hardware/head-integration-plan.md). The proposed protected driver replaces the external yellow control path. Characterizing its inputs applies only to a fallback retaining that PCB.
+- The existing Mega and radio serve the robot-side gateway role. Verify power conditioning, fault isolation and driver disable independently. No additional MCU or radio is presumed.
 - The robot-mounted gateway is distinct from the offboard Linux embodiment-gateway service. The offboard service applies semantic policy; the robot-mounted MCU owns final TTL expiry, interlocks, and stop behavior.
 - The current external OBS camera is the near-term vision source. Embedded eye/forehead cameras and 1–3 mile links are gated proposals, not established capabilities.
 - Factory-speaker reuse is TBD until its label, conductors, DC resistance/impedance, rating, and drive topology are measured.
@@ -207,3 +219,7 @@ Before committing:
 6. Update the nearest `AGENTS.md` when a directory's role or conventions materially change.
 7. For documentation changes, validate relative links and SVG XML/rendering, then scan staged public text for secrets and PII.
 8. Preserve `HERMES.md` and `docs/operations/hermes-one-shot.md` as honest end-to-end entrypoints: never document a command as runnable before it exists and passes its stated gate.
+
+## Changelog
+
+- 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Linked the November deployment limits and the host-side radio bridge.
