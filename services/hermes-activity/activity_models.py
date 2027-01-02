@@ -26,6 +26,8 @@ class TimelineEntry(BaseModel):
     detail: str = Field(max_length=60)
     status: TimelineStatus
     event_ts_ms: int = Field(default=0, ge=0, exclude=True)
+    # Private per-call correlation; never serialized into the public payload.
+    call: str = Field(default="", max_length=64, exclude=True)
 
 
 class ScreenState(BaseModel):

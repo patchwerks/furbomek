@@ -33,6 +33,7 @@ class TimelineCheckpoint(BaseModel):
     detail: str = Field(max_length=60)
     status: TimelineStatus
     event_ts_ms: int = Field(ge=0)
+    call: str = Field(default="", max_length=64)
 
 
 class BrokerCheckpoint(BaseModel):
@@ -167,6 +168,7 @@ def restore_snapshot(checkpoint: Checkpoint) -> RuntimeSnapshot:
             detail=item.detail,
             status=item.status,
             event_ts_ms=item.event_ts_ms,
+            call=item.call,
         )
         for item in checkpoint.broker.timeline
     )
@@ -227,6 +229,7 @@ def _checkpoint(snapshot: RuntimeSnapshot) -> Checkpoint:
                 detail=item.detail,
                 status=item.status,
                 event_ts_ms=item.event_ts_ms,
+                call=item.call,
             )
             for item in snapshot.broker.timeline
         ),

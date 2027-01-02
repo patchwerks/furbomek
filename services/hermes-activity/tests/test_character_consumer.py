@@ -77,9 +77,9 @@ def test_scoped_hooks_reach_read_only_control(tmp_path: Path, monkeypatch: pytes
         observer.on_pre_llm_call(session_id=HERMES_SESSION, prompt=CANARIES[0])
         observer.on_session_end(session_id="other-session", failed=True)
         snapshot("THINKING")
-        observer.on_pre_approval(session_key=HERMES_SESSION)
+        observer.on_pre_approval(session_key="default", session_id=HERMES_SESSION)
         snapshot("AWAITING APPROVAL")
-        observer.on_post_approval(session_key=HERMES_SESSION)
+        observer.on_post_approval(session_key="default", session_id=HERMES_SESSION)
         snapshot("IDLE")
         observer.on_pre_tool_call(
             tool_name="browser_type", args={"text": CANARIES[0]}, session_id=HERMES_SESSION, tool_call_id=CALL

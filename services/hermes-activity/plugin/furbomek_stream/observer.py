@@ -269,14 +269,14 @@ def on_session_end(
     _emit(EventDraft("session_end", _bounded(session_id, 64), phase=phase))
 
 
-def on_pre_approval(*, session_key: str = "", **_ignored: JsonValue) -> None:
-    """Record an approval request."""
-    _emit(EventDraft("approval", _bounded(session_key, 64), phase="waiting"))
+def on_pre_approval(*, session_id: str = "", session_key: str = "", **_ignored: JsonValue) -> None:
+    """Record an approval request for the Hermes session, not its approval context key."""
+    _emit(EventDraft("approval", _bounded(session_id or session_key, 64), phase="waiting"))
 
 
-def on_post_approval(*, session_key: str = "", **_ignored: JsonValue) -> None:
-    """Record an approval response."""
-    _emit(EventDraft("approval", _bounded(session_key, 64), phase="resolved"))
+def on_post_approval(*, session_id: str = "", session_key: str = "", **_ignored: JsonValue) -> None:
+    """Record an approval response for the Hermes session, not its approval context key."""
+    _emit(EventDraft("approval", _bounded(session_id or session_key, 64), phase="resolved"))
 
 
 def register(ctx: HookContext) -> None:

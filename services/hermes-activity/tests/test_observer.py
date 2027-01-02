@@ -367,3 +367,26 @@ def test_end_metadata_is_boolean_only_and_redacted(
     assert row.kind == "session_end"
     assert row.phase == phase
     assert "private-" not in raw
+
+
+@pytest.mark.parametrize(
+    ("hook_args", "session"),
+    [
+        ({"session_key": "default", "session_id": "bound-session"}, "bound-session"),
+        ({"session_key": "legacy-key"}, "legacy-key"),
+    ],
+)
+def test_approval_records_session_id_before_session_key(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, hook_args: dict[str, str], session: str
+) -> None:
+    spool = tmp_path / "events.jsonl"
+    monkeypatch.setenv("FURBOMEK_ACTIVITY_SPOOL", str(spool))
+
+    assert observer.on_pre_approval(**hook_args) is None
+    assert observer.on_post_approval(**hook_args) is None
+
+    rows = [SpoolEvent.model_validate_json(line) for line in spool.read_text(encoding="utf-8").splitlines()]
+    assert [(row.kind, row.phase, row.session) for row in rows] == [
+        ("approval", "waiting", session),
+        ("approval", "resolved", session),
+    ]

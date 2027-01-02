@@ -128,7 +128,7 @@ def refresh_timeline(state: BrokerState, now_ms: int) -> BrokerState:
 
 
 def _timeline(state: BrokerState, event: SpoolEvent, event_ms: int) -> tuple[TimelineEntry, ...]:
-    rows = [row for row in state.timeline if row.status != "running" or row.action != event.action]
+    rows = [row for row in state.timeline if row.status != "running" or not _same_call(row, event)]
     status = "running" if event.phase == "running" else "error" if event.phase == "error" else "ok"
     rows.insert(
         0,
@@ -139,9 +139,17 @@ def _timeline(state: BrokerState, event: SpoolEvent, event_ms: int) -> tuple[Tim
             detail=event.detail,
             status=status,
             event_ts_ms=event_ms,
+            call=event.call,
         ),
     )
     return tuple(rows[:TIMELINE_LIMIT])
+
+
+def _same_call(row: TimelineEntry, event: SpoolEvent) -> bool:
+    """Correlate by private call identity; rows or events without one fall back to the action."""
+    if row.call and event.call:
+        return row.call == event.call
+    return row.action == event.action
 
 
 def unavailable_hermes(state: BrokerState, *, failed: bool = False) -> BrokerState:
@@ -178,6 +186,11 @@ def expire_hermes(state: BrokerState, now_ms: int, *, uncertain: bool = False) -
     live_rows = tuple(
         row for row in state.timeline if row.status != "running" or now_ms - row.event_ts_ms < IDLE_AFTER_MS
     )
+    if state.phase == "acting" and _running(state.timeline) and not _running(live_rows):
+        # The calls that kept this turn acting expired without completion evidence.
+        return replace(
+            state, phase="idle", title="Idle", summary="No recent Hermes activity", tool="AGENT", timeline=live_rows
+        )
     return replace(state, timeline=live_rows)
 
 
@@ -197,17 +210,46 @@ def apply_hermes(state: BrokerState, event: SpoolEvent, now_ms: int) -> tuple[Br
     if event.kind != "session_start" and not hermes.started:
         return state, False
     if event.kind == "tool":
-        # Keep original privacy evidence in the caller. Only project fixed labels.
+        # Keep original privacy evidence in the caller. Only project fixed labels; the private
+        # call identity stays on the event so overlapping calls in one category remain distinct.
         event = event.model_copy(
             update={"action": _BOUND_ACTIONS[event.category], "detail": _BOUND_OUTCOMES[event.phase]}
         )
     reduced = apply_event(state, event, now_ms)
     reduced = replace(reduced, hermes=hermes.model_copy(update={"observed_ms": event.ts_ms, "started": True}))
+    return _bound_phase(state, reduced, event), True
+
+
+def _bound_phase(previous: BrokerState, reduced: BrokerState, event: SpoolEvent) -> BrokerState:
+    """Keep the bound status truthful while other calls run or an approval is pending."""
     if event.kind == "approval" and event.phase == "resolved":
-        reduced = replace(reduced, phase="idle", summary="Waiting for the next observation")
-    elif event.kind == "turn_done" or (event.kind == "tool" and event.phase != "running"):
-        reduced = replace(reduced, phase="idle")
-    return reduced, True
+        return _settle_bound(reduced, "Waiting for the next observation")
+    if previous.phase == "awaiting approval" and event.kind != "approval":
+        # Parallel observations cannot answer a pending approval.
+        return replace(
+            reduced, phase=previous.phase, title=previous.title, summary=previous.summary, tool=previous.tool
+        )
+    if event.kind == "turn_done" or (event.kind == "tool" and event.phase != "running"):
+        return _settle_bound(reduced, reduced.summary)
+    return reduced
+
+
+def _running(timeline: tuple[TimelineEntry, ...]) -> TimelineEntry | None:
+    return next((row for row in timeline if row.status == "running"), None)
+
+
+def _settle_bound(state: BrokerState, idle_summary: str) -> BrokerState:
+    """Show the newest call still running; settle idle only once none remain."""
+    running = _running(state.timeline)
+    if running is None:
+        return replace(state, phase="idle", summary=idle_summary)
+    return replace(
+        state,
+        phase="acting",
+        title=f"{running.category.title()} · {running.action}",
+        summary=running.detail,
+        tool=running.category,
+    )
 
 
 def _end_hermes(state: BrokerState, event: SpoolEvent) -> BrokerState:

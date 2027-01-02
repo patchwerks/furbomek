@@ -140,6 +140,7 @@ def test_desktop_env_requires_bot_display(tmp_path: Path) -> None:
 # Synthetic offline evidence stops at activity.json, without live Hermes or pixels.
 SESSION = "offline-source-session-canary"
 CALL = "offline-source-call-canary"
+OTHER_CALL = "offline-source-other-call-canary"
 CANARIES = (
     "synthetic-secret-text-canary",
     "synthetic-result-canary",
@@ -177,6 +178,7 @@ def _assert_redacted(raw: bytes, *, public: bool) -> None:
     if public:
         assert SESSION.encode() not in raw
         assert CALL.encode() not in raw
+        assert OTHER_CALL.encode() not in raw
 
 
 def _public_step(broker: ActivityBroker, now_ms: int, previous_seq: int = -1) -> ActivityEvent:
@@ -670,6 +672,132 @@ def test_bound_tool_completion_is_idle_with_actual_outcome(
         broker.reader.close()
 
 
+def _bound_tool(tool_name: str, call: str, status: str = "") -> None:
+    if status:
+        observer.on_post_tool_call(tool_name=tool_name, args={}, session_id=SESSION, tool_call_id=call, status=status)
+    else:
+        observer.on_pre_tool_call(tool_name=tool_name, args={}, session_id=SESSION, tool_call_id=call)
+
+
+def _rows(document: ActivityEvent) -> list[tuple[str, str, str]]:
+    return [(row.category, row.action, row.status) for row in document.payload.timeline]
+
+
+def test_bound_overlapping_same_category_calls_settle_by_private_call(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    clock = FixedClock()
+    config = _bound_config(tmp_path, monkeypatch, clock)
+    broker = ActivityBroker(config, clock)
+    try:
+        observer.on_session_start(session_id=SESSION)
+        _bound_tool("browser_navigate", CALL)
+        _bound_tool("browser_snapshot", OTHER_CALL)
+        document = _bound_public_step(broker, NOW)
+        assert _rows(document) == [("BROWSER", "browsing", "running")] * 2
+        _bound_tool("browser_navigate", CALL, "ok")
+        document = _bound_public_step(broker, NOW + 1, document.seq)
+        assert _rows(document) == [("BROWSER", "browsing", "ok"), ("BROWSER", "browsing", "running")]
+        assert document.payload.status == "ACTING"
+    finally:
+        broker.reader.close()
+    restarted = ActivityBroker(config, clock)
+    try:
+        _bound_tool("browser_snapshot", OTHER_CALL, "ok")
+        document = _bound_public_step(restarted, NOW + 2, document.seq)
+        assert _rows(document) == [("BROWSER", "browsing", "ok")] * 2
+        assert document.payload.status == "IDLE"
+    finally:
+        restarted.reader.close()
+
+
+def test_bound_call_identity_stays_private(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    clock = FixedClock()
+    config = _bound_config(tmp_path, monkeypatch, clock)
+    broker = ActivityBroker(config, clock)
+    try:
+        observer.on_session_start(session_id=SESSION)
+        _bound_tool("browser_navigate", CALL)
+        _bound_tool("terminal", OTHER_CALL)
+        _bound_tool("browser_navigate", CALL, "ok")
+        document = _bound_public_step(broker, NOW)
+        raw = (config.out_dir / "activity.json").read_bytes()
+        assert b'"call"' not in raw
+        assert all("call" not in row.model_dump() for row in broker.snapshot.broker.timeline)
+        assert '"call"' not in document.payload.model_dump_json()
+        saved = load_checkpoint(config.out_dir / "activity.state.json")
+        assert saved is not None
+        assert [row.call for row in saved.broker.timeline] == [CALL, OTHER_CALL]
+    finally:
+        broker.reader.close()
+
+
+def test_bound_cross_category_completion_stays_acting(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    clock = FixedClock()
+    config = _bound_config(tmp_path, monkeypatch, clock)
+    broker = ActivityBroker(config, clock)
+    try:
+        observer.on_session_start(session_id=SESSION)
+        _bound_tool("terminal", CALL)
+        document = _bound_public_step(broker, NOW)
+        clock.milliseconds += 30_000
+        _bound_tool("browser_navigate", OTHER_CALL)
+        _bound_tool("browser_navigate", OTHER_CALL, "ok")
+        document = _bound_public_step(broker, clock.milliseconds, document.seq)
+        assert document.payload.status == "ACTING"
+        assert document.payload.tool == "TERMINAL"
+        assert _rows(document) == [("BROWSER", "browsing", "ok"), ("TERMINAL", "running a command", "running")]
+        observer.on_post_llm_call(session_id=SESSION)
+        assert _bound_public_step(broker, clock.milliseconds + 1).payload.status == "ACTING"
+        document = _bound_public_step(broker, NOW + 90_000, document.seq)
+        assert _rows(document) == [("BROWSER", "browsing", "ok")]
+        assert document.payload.status == "IDLE"
+    finally:
+        broker.reader.close()
+
+
+def test_bound_pending_approval_survives_parallel_completion(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    clock = FixedClock()
+    config = _bound_config(tmp_path, monkeypatch, clock)
+    broker = ActivityBroker(config, clock)
+    try:
+        observer.on_session_start(session_id=SESSION)
+        _bound_tool("terminal", CALL)
+        _bound_tool("browser_navigate", OTHER_CALL)
+        observer.on_pre_approval(session_key=SESSION, session_id=SESSION)
+        _bound_tool("browser_navigate", OTHER_CALL, "ok")
+        document = _bound_public_step(broker, NOW)
+        assert document.payload.status == "AWAITING APPROVAL"
+        assert _rows(document) == [("BROWSER", "browsing", "ok"), ("TERMINAL", "running a command", "running")]
+        observer.on_post_approval(session_key=SESSION, session_id=SESSION)
+        document = _bound_public_step(broker, NOW + 1, document.seq)
+        assert document.payload.status == "ACTING"
+        _bound_tool("terminal", CALL, "ok")
+        document = _bound_public_step(broker, NOW + 2, document.seq)
+        assert document.payload.status == "IDLE"
+    finally:
+        broker.reader.close()
+
+
+def test_bound_approval_uses_hook_session_id_over_default_key(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    clock = FixedClock()
+    config = _bound_config(tmp_path, monkeypatch, clock)
+    broker = ActivityBroker(config, clock)
+    try:
+        observer.on_session_start(session_id=SESSION)
+        observer.on_pre_llm_call(session_id=SESSION)
+        observer.on_pre_approval(session_key="default", session_id=SESSION)
+        document = _bound_public_step(broker, NOW)
+        assert document.payload.status == "AWAITING APPROVAL"
+        observer.on_post_approval(session_key="default", session_id=SESSION)
+        document = _bound_public_step(broker, NOW + 1, document.seq)
+        assert (document.payload.status, document.payload.title) == ("IDLE", "Approval resolved")
+        assert broker.snapshot.broker.hermes is not None
+        assert not broker.snapshot.broker.hermes.failed
+    finally:
+        broker.reader.close()
+
+
 def test_bound_foreign_completion_cannot_release_hold(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     clock = FixedClock()
     config = _bound_config(tmp_path, monkeypatch, clock)
@@ -963,7 +1091,7 @@ def test_running_row_expires_after_approval_even_across_restart(
         observer.on_pre_approval(session_key=SESSION)
         observer.on_post_approval(session_key=SESSION)
         document = _bound_public_step(broker, NOW + 89_999)
-        assert document.payload.status == "IDLE"
+        assert document.payload.status == "ACTING"
         assert document.payload.timeline[0].status == "running"
         assert document.ttl_ms == 1
     finally:
