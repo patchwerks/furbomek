@@ -6,19 +6,29 @@ import os
 import re
 import stat
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, ClassVar, Self
+from typing import TYPE_CHECKING, Annotated, ClassVar, Self
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, model_validator
 
-from activity_models import BrokerState, TimelineEntry, TimelineStatus
+from activity_models import (
+    ACTIVE_CALL_LIMIT,
+    MAX_CALL_ID,
+    ActiveCall,
+    BrokerState,
+    HermesState,
+    TimelineEntry,
+    TimelineStatus,
+    active_call_key,
+)
 from character_state import CharacterState
 from cursor import CursorSnapshot
 from privacy import HoldKey, PrivacyState
 
 MAX_CHECKPOINT_BYTES = 262_144
+HERMES_CHECKPOINT_VERSION = 3
 
 
 class TimelineCheckpoint(BaseModel):
@@ -32,6 +42,7 @@ class TimelineCheckpoint(BaseModel):
     detail: str = Field(max_length=60)
     status: TimelineStatus
     event_ts_ms: int = Field(ge=0)
+    call: str = Field(default="", max_length=64)
 
 
 class BrokerCheckpoint(BaseModel):
@@ -48,6 +59,10 @@ class BrokerCheckpoint(BaseModel):
     session_open: bool
     last_event_ms: int
     character: CharacterState | None = None
+    hermes: HermesState | None = None
+    active_calls: dict[Annotated[str, Field(max_length=MAX_CALL_ID + 1 + 48)], ActiveCall] = Field(
+        default_factory=dict, max_length=ACTIVE_CALL_LIMIT
+    )
 
     @model_validator(mode="after")
     def require_complete_character(self, info: ValidationInfo) -> Self:
@@ -58,6 +73,13 @@ class BrokerCheckpoint(BaseModel):
             and self.character.model_fields_set != set(CharacterState.model_fields)
         ):
             msg = "persisted character state requires every authority field"
+            raise ValueError(msg)
+        if (
+            info.mode == "json"
+            and self.hermes is not None
+            and self.hermes.model_fields_set != set(HermesState.model_fields)
+        ):
+            msg = "persisted Hermes state requires every authority field"
             raise ValueError(msg)
         return self
 
@@ -91,13 +113,23 @@ class Checkpoint(BaseModel):
 
     model_config: ClassVar[ConfigDict] = ConfigDict(frozen=True)
 
-    version: int = Field(default=2, ge=1, le=2)
+    version: int = Field(default=2, ge=1, le=HERMES_CHECKPOINT_VERSION, strict=True)
     cursor_inode: int | None
     cursor_offset: int = Field(ge=0)
     publication_seq: int = Field(ge=0)
     screen_seq: int = Field(ge=0)
     broker: BrokerCheckpoint
     privacy: PrivacyCheckpoint
+
+    @model_validator(mode="after")
+    def require_binding_version(self) -> Self:
+        """Never reconstruct bound authority from older checkpoint versions."""
+        if self.broker.hermes is not None and (
+            self.version != HERMES_CHECKPOINT_VERSION or "version" not in self.model_fields_set
+        ):
+            msg = "Hermes authority requires checkpoint version 3"
+            raise ValueError(msg)
+        return self
 
 
 @dataclass(frozen=True, slots=True)
@@ -138,6 +170,28 @@ def save_checkpoint(path: Path, snapshot: RuntimeSnapshot) -> None:
     pending.replace(path)
 
 
+def _restore_active_calls(checkpoint: BrokerCheckpoint) -> dict[str, ActiveCall]:
+    """Restore private call authority, migrating checkpoints written before it existed."""
+    if "active_calls" in checkpoint.model_fields_set:
+        return dict(checkpoint.active_calls)
+    hermes = checkpoint.hermes
+    if hermes is None or hermes.ended or hermes.failed:
+        return {}
+    restored: dict[str, ActiveCall] = {}
+    for item in checkpoint.timeline:
+        if item.status == "running":
+            restored.setdefault(
+                active_call_key(item.call, item.action),
+                ActiveCall(
+                    category=item.category,
+                    action=item.action,
+                    detail=item.detail,
+                    event_ts_ms=item.event_ts_ms,
+                ),
+            )
+    return dict(list(restored.items())[:ACTIVE_CALL_LIMIT])
+
+
 def restore_snapshot(checkpoint: Checkpoint) -> RuntimeSnapshot:
     """Rebuild typed runtime values from a validated checkpoint."""
     timeline = tuple(
@@ -148,6 +202,7 @@ def restore_snapshot(checkpoint: Checkpoint) -> RuntimeSnapshot:
             detail=item.detail,
             status=item.status,
             event_ts_ms=item.event_ts_ms,
+            call=item.call,
         )
         for item in checkpoint.broker.timeline
     )
@@ -162,6 +217,8 @@ def restore_snapshot(checkpoint: Checkpoint) -> RuntimeSnapshot:
         checkpoint.broker.session_open,
         checkpoint.broker.last_event_ms,
         checkpoint.broker.character,
+        checkpoint.broker.hermes,
+        active_calls=_restore_active_calls(checkpoint.broker),
     )
     privacy = PrivacyState(
         checkpoint.privacy.latched,
@@ -207,6 +264,7 @@ def _checkpoint(snapshot: RuntimeSnapshot) -> Checkpoint:
                 detail=item.detail,
                 status=item.status,
                 event_ts_ms=item.event_ts_ms,
+                call=item.call,
             )
             for item in snapshot.broker.timeline
         ),
@@ -214,6 +272,8 @@ def _checkpoint(snapshot: RuntimeSnapshot) -> Checkpoint:
         session_open=snapshot.broker.session_open,
         last_event_ms=snapshot.broker.last_event_ms,
         character=snapshot.broker.character,
+        hermes=snapshot.broker.hermes,
+        active_calls=dict(snapshot.broker.active_calls),
     )
     privacy = PrivacyCheckpoint(
         latched=snapshot.privacy.latched,
@@ -226,6 +286,7 @@ def _checkpoint(snapshot: RuntimeSnapshot) -> Checkpoint:
         holds=tuple(HoldCheckpoint(session=item.session, call=item.call) for item in snapshot.privacy.holds),
     )
     return Checkpoint(
+        version=HERMES_CHECKPOINT_VERSION if broker.hermes is not None else 2,
         cursor_inode=snapshot.cursor.inode,
         cursor_offset=snapshot.cursor.offset,
         publication_seq=snapshot.publication_seq,
@@ -238,3 +299,38 @@ def _checkpoint(snapshot: RuntimeSnapshot) -> Checkpoint:
 def _number(raw: str, pattern: str) -> int:
     match = re.search(pattern, raw)
     return int(match.group(1)) if match is not None else 0
+
+
+def load_hermes_binding(path: Path) -> HermesState:
+    """Read immutable private binding evidence, refusing incomplete authority."""
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, "rb") as stream:
+        metadata = os.fstat(stream.fileno())
+        if (
+            not stat.S_ISREG(metadata.st_mode)
+            or metadata.st_uid != os.getuid()
+            or metadata.st_mode & 0o077
+            or metadata.st_nlink != 1
+            or path != path.resolve()
+        ):
+            msg = "Hermes binding marker must be a private unaliased regular file"
+            raise ValueError(msg)
+        raw = stream.read(MAX_CHECKPOINT_BYTES + 1)
+    if len(raw) > MAX_CHECKPOINT_BYTES:
+        msg = "Hermes binding marker exceeds its size limit"
+        raise ValueError(msg)
+    binding = HermesState.model_validate_json(raw)
+    if binding.model_fields_set != set(HermesState.model_fields) or binding != binding.model_copy(
+        update={"observed_ms": 0, "clock_ms": 0, "started": False, "ended": False, "failed": False}
+    ):
+        msg = "Hermes binding marker must contain complete pristine authority"
+        raise ValueError(msg)
+    return binding
+
+
+def save_hermes_binding(path: Path, binding: HermesState) -> None:
+    """Create identity proof once; an incomplete crash is never adopted."""
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+        os.fchmod(stream.fileno(), 0o600)
+        stream.write(binding.model_dump_json())

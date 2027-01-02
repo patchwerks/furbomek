@@ -62,6 +62,7 @@ class RunConfig:
     screen_policy: ScreenPolicy = ScreenPolicy.OFF
     character_session: str | None = None
     window_id: int | None = None
+    hermes_session: str | None = None
 
 
 def run(config: RunConfig, clock: Clock | None = None) -> None:

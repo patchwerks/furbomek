@@ -161,7 +161,7 @@ def _emit(draft: EventDraft) -> None:
 
 
 def _bounded(value: JsonValue, limit: int) -> str:
-    return value[:limit] if isinstance(value, str) else ""
+    return value if isinstance(value, str) and len(value) <= limit else ""
 
 
 def _duration(value: JsonValue) -> int:
@@ -261,19 +261,22 @@ def on_session_start(*, session_id: str = "", **_ignored: JsonValue) -> None:
     _emit(EventDraft("session_start", _bounded(session_id, 64)))
 
 
-def on_session_end(*, session_id: str = "", **_ignored: JsonValue) -> None:
-    """Record a session end."""
-    _emit(EventDraft("session_end", _bounded(session_id, 64)))
+def on_session_end(
+    *, session_id: str = "", failed: JsonValue = False, interrupted: JsonValue = False, **_ignored: JsonValue
+) -> None:
+    """Record only bounded Boolean end metadata, never raw reasons."""
+    phase = "error" if failed is True else "interrupted" if interrupted is True else "ok"
+    _emit(EventDraft("session_end", _bounded(session_id, 64), phase=phase))
 
 
-def on_pre_approval(*, session_key: str = "", **_ignored: JsonValue) -> None:
-    """Record an approval request."""
-    _emit(EventDraft("approval", _bounded(session_key, 64), phase="waiting"))
+def on_pre_approval(*, session_id: str = "", session_key: str = "", **_ignored: JsonValue) -> None:
+    """Record an approval request for the Hermes session, not its approval context key."""
+    _emit(EventDraft("approval", _bounded(session_id or session_key, 64), phase="waiting"))
 
 
-def on_post_approval(*, session_key: str = "", **_ignored: JsonValue) -> None:
-    """Record an approval response."""
-    _emit(EventDraft("approval", _bounded(session_key, 64), phase="resolved"))
+def on_post_approval(*, session_id: str = "", session_key: str = "", **_ignored: JsonValue) -> None:
+    """Record an approval response for the Hermes session, not its approval context key."""
+    _emit(EventDraft("approval", _bounded(session_id or session_key, 64), phase="resolved"))
 
 
 def register(ctx: HookContext) -> None:

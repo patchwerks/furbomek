@@ -37,18 +37,29 @@ def run(godot: Path, output: Path, *, full_canvas: bool = False) -> None:
         )
     )
     log = (output / "godot.log").open("w")
+    renderer = (
+        [
+            "-ApplePersistenceIgnoreState",
+            "YES",
+            "--rendering-method",
+            "mobile",
+            "--rendering-driver",
+            "metal",
+        ]
+        if sys.platform == "darwin"
+        else ["--rendering-method", "gl_compatibility"]
+    )
     process = subprocess.Popen(
         [
             str(godot),
+            *renderer,
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            str(ROOT / "tools/kinect2/godot"),
             "--windowed",
             "--resolution",
             "1280x720",
-            "--path",
-            str(ROOT / "tools/kinect2/godot"),
-            "--rendering-method",
-            "gl_compatibility",
-            "--audio-driver",
-            "Dummy",
             "--script",
             "res://character_render_runner.gd",
             "--",
@@ -56,6 +67,8 @@ def run(godot: Path, output: Path, *, full_canvas: bool = False) -> None:
             str(captures),
             "full" if full_canvas else "focus",
         ],
+        cwd=private,
+        stdin=subprocess.DEVNULL,
         stdout=log,
         stderr=subprocess.STDOUT,
     )
@@ -63,7 +76,14 @@ def run(godot: Path, output: Path, *, full_canvas: bool = False) -> None:
         deadline = time.monotonic() + 20
         while not (captures / "ready").exists():
             if process.poll() is not None or time.monotonic() > deadline:
-                raise RuntimeError("Renderer did not become ready; inspect godot.log")
+                reason = (
+                    "timeout"
+                    if process.returncode is None
+                    else f"exit {process.returncode}"
+                )
+                raise RuntimeError(
+                    f"Renderer did not become ready ({reason}); inspect godot.log"
+                )
             time.sleep(0.025)
         # Arrival offsets deliberately differ from the broker's 120ms poll period.
         cases = [
