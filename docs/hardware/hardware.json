@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-12-31",
+  "updated_on": "2027-01-02",
   "maintenance": {
     "protocol": "docs/operations/robot-wired-maintenance.md",
     "latest_software_record": "docs/hardware/controller-baseline.md",
@@ -286,6 +286,7 @@
       "scope": "External yellow deck excluded from the preferred runtime. No human button or dial operation required.",
       "no_changes": "No head USB connection, electrical measurement, firmware write, wire attachment or movement was performed in this software slice"
     },
+    "measurement_record": "docs/hardware/head-measurements.json",
     "electrical_interface_measured": false,
     "driver_pin_map": null,
     "motor_current": null,

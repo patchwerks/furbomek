@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "updated_on": "2027-01-02",
+  "issue": "https://github.com/patchwerks/furbomek/issues/63",
+  "handoff": {
+    "status": "incomplete",
+    "direct_drive_compatible": null,
+    "next": "hold"
+  },
+  "owner_report": {
+    "source": "docs/hardware/hardware.json#/head/owner_clarification",
+    "recorded_on": "2026-10-28",
+    "active_head_conductors": 2,
+    "supply": "Existing separate black four-AA holder supplies external yellow controller",
+    "movement": "Eyes, ears and beak move together; blue potentiometer varies speed"
+  },
+  "reference_only": {
+    "source": "docs/hardware/hardware.json#/robot/chassis_reference_geometry",
+    "status": "reference/inferred",
+    "bottom_outline_mm": [113.1, 114.9]
+  },
+  "unpowered": {
+    "lead_a_trace": null,
+    "lead_b_trace": null,
+    "pair_termination": null,
+    "holder_and_wire_condition": null,
+    "cell_chemistry": null,
+    "cell_arrangement": null,
+    "holder_polarity": null
+  },
+  "isolated_load": {
+    "setup": null,
+    "loaded_supply_v": null,
+    "differential_output_v": null,
+    "polarity": null,
+    "waveform": null,
+    "startup_peak_a": null,
+    "startup_duration_ms": null,
+    "running_current_a": null,
+    "hardest_cam_position": null,
+    "hardest_cam_current_a": null,
+    "cycle_duration_ms": null,
+    "duty_percent": null,
+    "stopping_behavior": null,
+    "stopping_time_ms": null,
+    "trial_duration_s": null,
+    "ambient_temperature_c": null,
+    "peak_temperature_c": null
+  },
+  "mounting": {
+    "datum_and_deck_profile": null,
+    "usable_deck_width_mm": null,
+    "usable_deck_depth_mm": null,
+    "overhead_clearance_mm": null,
+    "attachment_hole_pattern": null,
+    "hole_diameter_mm": null,
+    "hole_spacing_mm": null,
+    "pack_width_mm": null,
+    "pack_depth_mm": null,
+    "pack_height_mm": null,
+    "cell_removal_clearance_mm": null,
+    "connector_access_mm": null,
+    "cutoff_access_mm": null,
+    "cable_sweep_clearance_mm": null,
+    "leg_joint_sweep_clearance_mm": null,
+    "head_sweep_clearance_mm": null,
+    "rf_antenna_clearance_mm": null,
+    "esp_antenna_clearance_mm": null,
+    "mockup_fit": null,
+    "loaded_pack_mass_g": null,
+    "added_mass_g": null,
+    "payload_limit_g": null,
+    "load_margin_g": null,
+    "balance": null
+  }
+}

@@ -57,7 +57,12 @@ firmware write or an unattended run.
 
 ## 3. Measure the head and mounting envelope
 
-[Issue 63](https://github.com/patchwerks/furbomek/issues/63) · Physical gate
+[Issue 63](https://github.com/patchwerks/furbomek/issues/63) · Physical gate ·
+[Inspection and measurement record](head-measurements.md)
+
+**Open, 2027-01-02.** External routing is documented. Both internal endpoints,
+the isolated load and the actual mounting envelope remain unverified. Keep
+Stage 4 on hold until the physical record is reviewed and accepted.
 
 - Start unpowered. Trace only the two active leads, confirm whether a motor or
   electronics terminate them, document the holder, chemistry and cell wiring,
