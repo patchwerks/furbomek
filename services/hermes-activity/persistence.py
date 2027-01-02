@@ -6,14 +6,23 @@ import os
 import re
 import stat
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, ClassVar, Self
+from typing import TYPE_CHECKING, Annotated, ClassVar, Self
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, model_validator
 
-from activity_models import BrokerState, HermesState, TimelineEntry, TimelineStatus
+from activity_models import (
+    ACTIVE_CALL_LIMIT,
+    MAX_CALL_ID,
+    ActiveCall,
+    BrokerState,
+    HermesState,
+    TimelineEntry,
+    TimelineStatus,
+    active_call_key,
+)
 from character_state import CharacterState
 from cursor import CursorSnapshot
 from privacy import HoldKey, PrivacyState
@@ -51,6 +60,9 @@ class BrokerCheckpoint(BaseModel):
     last_event_ms: int
     character: CharacterState | None = None
     hermes: HermesState | None = None
+    active_calls: dict[Annotated[str, Field(max_length=MAX_CALL_ID + 1 + 48)], ActiveCall] = Field(
+        default_factory=dict, max_length=ACTIVE_CALL_LIMIT
+    )
 
     @model_validator(mode="after")
     def require_complete_character(self, info: ValidationInfo) -> Self:
@@ -158,6 +170,28 @@ def save_checkpoint(path: Path, snapshot: RuntimeSnapshot) -> None:
     pending.replace(path)
 
 
+def _restore_active_calls(checkpoint: BrokerCheckpoint) -> dict[str, ActiveCall]:
+    """Restore private call authority, migrating checkpoints written before it existed."""
+    if "active_calls" in checkpoint.model_fields_set:
+        return dict(checkpoint.active_calls)
+    hermes = checkpoint.hermes
+    if hermes is None or hermes.ended or hermes.failed:
+        return {}
+    restored: dict[str, ActiveCall] = {}
+    for item in checkpoint.timeline:
+        if item.status == "running":
+            restored.setdefault(
+                active_call_key(item.call, item.action),
+                ActiveCall(
+                    category=item.category,
+                    action=item.action,
+                    detail=item.detail,
+                    event_ts_ms=item.event_ts_ms,
+                ),
+            )
+    return dict(list(restored.items())[:ACTIVE_CALL_LIMIT])
+
+
 def restore_snapshot(checkpoint: Checkpoint) -> RuntimeSnapshot:
     """Rebuild typed runtime values from a validated checkpoint."""
     timeline = tuple(
@@ -184,6 +218,7 @@ def restore_snapshot(checkpoint: Checkpoint) -> RuntimeSnapshot:
         checkpoint.broker.last_event_ms,
         checkpoint.broker.character,
         checkpoint.broker.hermes,
+        active_calls=_restore_active_calls(checkpoint.broker),
     )
     privacy = PrivacyState(
         checkpoint.privacy.latched,
@@ -238,6 +273,7 @@ def _checkpoint(snapshot: RuntimeSnapshot) -> Checkpoint:
         last_event_ms=snapshot.broker.last_event_ms,
         character=snapshot.broker.character,
         hermes=snapshot.broker.hermes,
+        active_calls=dict(snapshot.broker.active_calls),
     )
     privacy = PrivacyCheckpoint(
         latched=snapshot.privacy.latched,

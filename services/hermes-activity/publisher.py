@@ -30,6 +30,7 @@ def publish(state: BrokerState, now_ms: int, screen: ScreenState, out_dir: Path)
     ttl_ms = PUBLIC_TTL_MS
     if state.hermes is not None:
         active_since = [row.event_ts_ms for row in state.timeline if row.status == "running"]
+        active_since.extend(call.event_ts_ms for call in state.active_calls.values())
         if state.phase in {"thinking", "acting", "awaiting approval"}:
             active_since.append(state.hermes.observed_ms)
         if active_since:

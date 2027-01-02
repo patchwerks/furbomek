@@ -5,7 +5,15 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING, assert_never
 
-from activity_models import BrokerState, TimelineEntry, event_time
+from activity_models import (
+    ACTIVE_CALL_LIMIT,
+    MAX_CALL_ID,
+    ActiveCall,
+    BrokerState,
+    TimelineEntry,
+    active_call_key,
+    event_time,
+)
 
 if TYPE_CHECKING:
     from hermes_feed import SpoolEvent
@@ -165,6 +173,7 @@ def unavailable_hermes(state: BrokerState, *, failed: bool = False) -> BrokerSta
         summary="Activity unavailable",
         tool="AGENT",
         timeline=tuple(row for row in state.timeline if row.status != "running"),
+        active_calls={},
     )
 
 
@@ -186,12 +195,19 @@ def expire_hermes(state: BrokerState, now_ms: int, *, uncertain: bool = False) -
     live_rows = tuple(
         row for row in state.timeline if row.status != "running" or now_ms - row.event_ts_ms < IDLE_AFTER_MS
     )
-    if state.phase == "acting" and _running(state.timeline) and not _running(live_rows):
+    live_calls = {key: call for key, call in state.active_calls.items() if now_ms - call.event_ts_ms < IDLE_AFTER_MS}
+    if state.phase == "acting" and state.active_calls and not live_calls:
         # The calls that kept this turn acting expired without completion evidence.
         return replace(
-            state, phase="idle", title="Idle", summary="No recent Hermes activity", tool="AGENT", timeline=live_rows
+            state,
+            phase="idle",
+            title="Idle",
+            summary="No recent Hermes activity",
+            tool="AGENT",
+            timeline=live_rows,
+            active_calls=live_calls,
         )
-    return replace(state, timeline=live_rows)
+    return replace(state, timeline=live_rows, active_calls=live_calls)
 
 
 def apply_hermes(state: BrokerState, event: SpoolEvent, now_ms: int) -> tuple[BrokerState, bool]:
@@ -217,6 +233,12 @@ def apply_hermes(state: BrokerState, event: SpoolEvent, now_ms: int) -> tuple[Br
         )
     reduced = apply_event(state, event, now_ms)
     reduced = replace(reduced, hermes=hermes.model_copy(update={"observed_ms": event.ts_ms, "started": True}))
+    if event.kind == "tool":
+        active = _active_calls(state, event, now_ms)
+        if len(active) > ACTIVE_CALL_LIMIT:
+            # Do not forget a possibly running call and later claim that the turn is idle.
+            return unavailable_hermes(reduced, failed=True), True
+        reduced = replace(reduced, active_calls=active)
     return _bound_phase(state, reduced, event), True
 
 
@@ -234,13 +256,30 @@ def _bound_phase(previous: BrokerState, reduced: BrokerState, event: SpoolEvent)
     return reduced
 
 
-def _running(timeline: tuple[TimelineEntry, ...]) -> TimelineEntry | None:
-    return next((row for row in timeline if row.status == "running"), None)
+def _active_calls(state: BrokerState, event: SpoolEvent, now_ms: int) -> dict[str, ActiveCall]:
+    """Update private active-call authority independently of the bounded timeline."""
+    active: dict[str, ActiveCall] = {}
+    for key, call in state.active_calls.items():
+        if now_ms - call.event_ts_ms >= IDLE_AFTER_MS:
+            continue
+        identity = key if len(key) <= MAX_CALL_ID else ""
+        same = identity == event.call if identity and event.call else call.action == event.action
+        if not same:
+            active[key] = call
+    if event.phase == "running":
+        started = ActiveCall(
+            category=event.category,
+            action=event.action,
+            detail=event.detail,
+            event_ts_ms=event_time(event, now_ms),
+        )
+        return {active_call_key(event.call, event.action): started, **active}
+    return active
 
 
 def _settle_bound(state: BrokerState, idle_summary: str) -> BrokerState:
     """Show the newest call still running; settle idle only once none remain."""
-    running = _running(state.timeline)
+    running = next(iter(state.active_calls.values()), None)
     if running is None:
         return replace(state, phase="idle", summary=idle_summary)
     return replace(
@@ -269,4 +308,5 @@ def _end_hermes(state: BrokerState, event: SpoolEvent) -> BrokerState:
         tool="AGENT",
         session_open=False,
         timeline=tuple(row for row in state.timeline if row.status != "running"),
+        active_calls={},
     )

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -11,6 +11,8 @@ if TYPE_CHECKING:
     from character_state import CharacterState
     from hermes_feed import SpoolEvent
 
+ACTIVE_CALL_LIMIT = 64
+MAX_CALL_ID = 64
 TimelineStatus = Literal["ok", "error", "running"]
 ScreenKind = Literal["live", "shuttered", "offline"]
 
@@ -28,6 +30,22 @@ class TimelineEntry(BaseModel):
     event_ts_ms: int = Field(default=0, ge=0, exclude=True)
     # Private per-call correlation; never serialized into the public payload.
     call: str = Field(default="", max_length=64, exclude=True)
+
+
+class ActiveCall(BaseModel):
+    """Private record of one bound tool call that has not ended."""
+
+    model_config: ClassVar[ConfigDict] = ConfigDict(frozen=True, extra="forbid")
+
+    category: str = Field(min_length=1, max_length=12)
+    action: str = Field(min_length=1, max_length=48)
+    detail: str = Field(max_length=60)
+    event_ts_ms: int = Field(ge=0)
+
+
+def active_call_key(call: str, action: str) -> str:
+    """Key identified calls by ID; anonymous calls cannot collide with permitted call IDs."""
+    return call if call else "~" * (MAX_CALL_ID + 1) + action
 
 
 class ScreenState(BaseModel):
@@ -110,6 +128,8 @@ class BrokerState:
     last_event_ms: int
     character: CharacterState | None = None
     hermes: HermesState | None = None
+    # Private bound-call authority, newest first; never part of the public timeline.
+    active_calls: dict[str, ActiveCall] = field(default_factory=dict, repr=False)
 
     @classmethod
     def initial(cls, now_ms: int) -> BrokerState:

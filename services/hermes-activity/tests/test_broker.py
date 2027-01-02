@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 import os
 from dataclasses import replace
@@ -17,7 +18,7 @@ from broker import (
     apply_event,
     idle_state,
 )
-from activity_models import ActivityEvent, ScreenState
+from activity_models import ACTIVE_CALL_LIMIT, ActiveCall, ActivityEvent, ScreenState
 from cursor import MAX_POLL_BYTES, CursorSnapshot, IncrementalSpoolReader
 from furbomek_stream import observer
 from hermes_feed import SpoolCategory, SpoolEvent, SpoolKind, SpoolPhase
@@ -25,7 +26,8 @@ from privacy import HoldKey, PrivacyState, apply_privacy_event
 from publisher import publish
 from runtime import ActivityBroker, RunConfig
 from cli import app
-from persistence import load_checkpoint
+from persistence import BrokerCheckpoint, load_checkpoint
+from pydantic import ValidationError
 from screen import ScreenPolicy, desktop_health, offline_screen, read_desktop_env
 
 NOW = 1_700_000_000_000
@@ -796,6 +798,169 @@ def test_bound_approval_uses_hook_session_id_over_default_key(tmp_path: Path, mo
         assert not broker.snapshot.broker.hermes.failed
     finally:
         broker.reader.close()
+
+
+@pytest.mark.parametrize("outcome", ["ok", "error"])
+def test_bound_evicted_running_call_survives_restart(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, outcome: str
+) -> None:
+    clock = FixedClock()
+    config = _bound_config(tmp_path, monkeypatch, clock)
+    broker = ActivityBroker(config, clock)
+    try:
+        observer.on_session_start(session_id=SESSION)
+        _bound_tool("terminal", CALL)
+        for index in range(6):
+            clock.milliseconds += 1_000
+            other = f"{OTHER_CALL}-{index}"
+            _bound_tool("browser_navigate", other)
+            _bound_tool("browser_navigate", other, "ok")
+        document = _bound_public_step(broker, clock.milliseconds)
+        assert _rows(document) == [("BROWSER", "browsing", "ok")] * 6
+        raw = (config.out_dir / "activity.json").read_bytes()
+        assert b"active_calls" not in raw
+        assert "active_calls" not in json.dumps(document.model_dump(mode="json"))
+        assert document.payload.status == "ACTING"
+        assert document.payload.tool == "TERMINAL"
+        saved = load_checkpoint(config.out_dir / "activity.state.json")
+        assert saved is not None
+        assert saved.broker.active_calls == {
+            CALL: ActiveCall(category="TERMINAL", action="running a command", detail="Tool running", event_ts_ms=NOW)
+        }
+    finally:
+        broker.reader.close()
+
+    restarted = ActivityBroker(config, clock)
+    try:
+        clock.milliseconds = NOW + 30_000
+        _bound_tool("browser_navigate", OTHER_CALL)
+        _bound_tool("browser_navigate", OTHER_CALL, "ok")
+        document = _bound_public_step(restarted, clock.milliseconds, document.seq)
+        assert len(document.payload.timeline) == 6
+        assert all(row.status == "ok" for row in document.payload.timeline)
+        assert document.payload.status == "ACTING"
+        assert document.payload.tool == "TERMINAL"
+
+        clock.milliseconds = NOW + 89_999
+        document = _bound_public_step(restarted, clock.milliseconds, document.seq)
+        assert document.payload.status == "ACTING"
+        assert document.ttl_ms == 1
+
+        _bound_tool("terminal", CALL, outcome)
+        document = _bound_public_step(restarted, clock.milliseconds, document.seq)
+        assert document.payload.status == "IDLE"
+        assert document.payload.timeline[0].status == outcome
+    finally:
+        restarted.reader.close()
+
+
+def _evict_bound_call() -> None:
+    for index in range(6):
+        other = f"{OTHER_CALL}-{index}"
+        _bound_tool("browser_navigate", other)
+        _bound_tool("browser_navigate", other, "ok")
+
+
+@pytest.mark.parametrize("ending", ["expiry", "session_end"])
+def test_bound_evicted_call_expiry_and_session_end(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, ending: str
+) -> None:
+    clock = FixedClock()
+    config = _bound_config(tmp_path, monkeypatch, clock)
+    broker = ActivityBroker(config, clock)
+    try:
+        observer.on_session_start(session_id=SESSION)
+        _bound_tool("terminal", CALL)
+        clock.milliseconds = NOW + 30_000
+        _evict_bound_call()
+        assert _bound_public_step(broker, clock.milliseconds).payload.status == "ACTING"
+        if ending == "expiry":
+            clock.milliseconds = NOW + 89_999
+            assert _bound_public_step(broker, clock.milliseconds).payload.status == "ACTING"
+            clock.milliseconds = NOW + 90_000
+        else:
+            observer.on_session_end(session_id=SESSION)
+            clock.milliseconds += 1
+        document = _bound_public_step(broker, clock.milliseconds)
+        assert document.payload.status == "IDLE"
+        assert broker.snapshot.broker.active_calls == {}
+    finally:
+        broker.reader.close()
+    saved = load_checkpoint(config.out_dir / "activity.state.json")
+    assert saved is not None
+    assert saved.broker.active_calls == {}
+    restarted = ActivityBroker(config, clock)
+    try:
+        assert restarted.snapshot.broker.active_calls == {}
+        assert _bound_public_step(restarted, clock.milliseconds).payload.status == "IDLE"
+    finally:
+        restarted.reader.close()
+
+
+def test_bound_legacy_checkpoint_restores_running_calls(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    clock = FixedClock()
+    config = _bound_config(tmp_path, monkeypatch, clock)
+    broker = ActivityBroker(config, clock)
+    try:
+        observer.on_session_start(session_id=SESSION)
+        _bound_tool("terminal", CALL)
+        _bound_public_step(broker, NOW)
+    finally:
+        broker.reader.close()
+    path = config.out_dir / "activity.state.json"
+    saved = load_checkpoint(path)
+    assert saved is not None
+    path.write_text(saved.model_dump_json(exclude={"broker": {"active_calls"}}))
+    legacy = load_checkpoint(path)
+    assert legacy is not None
+    assert legacy.broker.active_calls == {}
+
+    restarted = ActivityBroker(config, clock)
+    try:
+        assert list(restarted.snapshot.broker.active_calls) == [CALL]
+        clock.milliseconds += 1
+        _evict_bound_call()
+        document = _bound_public_step(restarted, clock.milliseconds)
+        assert document.payload.status == "ACTING"
+        assert document.payload.tool == "TERMINAL"
+    finally:
+        restarted.reader.close()
+
+
+def test_bound_active_call_limit_fails_unavailable(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    clock = FixedClock()
+    config = _bound_config(tmp_path, monkeypatch, clock)
+    broker = ActivityBroker(config, clock)
+    try:
+        observer.on_session_start(session_id=SESSION)
+        for index in range(ACTIVE_CALL_LIMIT):
+            _bound_tool("terminal", f"call-{index}")
+        document = _bound_public_step(broker, NOW)
+        assert document.payload.status == "ACTING"
+        assert len(broker.snapshot.broker.active_calls) == ACTIVE_CALL_LIMIT
+        saved = load_checkpoint(config.out_dir / "activity.state.json")
+        assert saved is not None
+        assert len(saved.broker.active_calls) == ACTIVE_CALL_LIMIT
+
+        oversized = dict(saved.broker.active_calls)
+        oversized["overflow"] = saved.broker.active_calls["call-0"]
+        with pytest.raises(ValidationError):
+            BrokerCheckpoint.model_validate({**saved.broker.model_dump(), "active_calls": oversized})
+
+        _bound_tool("terminal", "overflow")
+        clock.milliseconds += 1
+        document = _bound_public_step(broker, clock.milliseconds, document.seq)
+        assert document.payload.status == "UNKNOWN"
+        assert broker.snapshot.broker.active_calls == {}
+        assert broker.snapshot.broker.hermes is not None
+        assert broker.snapshot.broker.hermes.failed
+    finally:
+        broker.reader.close()
+    restarted = ActivityBroker(config, clock)
+    try:
+        assert _bound_public_step(restarted, clock.milliseconds).payload.status == "UNKNOWN"
+    finally:
+        restarted.reader.close()
 
 
 def test_bound_foreign_completion_cannot_release_hold(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

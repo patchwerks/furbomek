@@ -90,8 +90,10 @@ binding permanently, even if delayed. A clean end shows `IDLE`, cancellation
 `INTERRUPTED` and failure `ERROR`. Missing end evidence never implies success.
 Tool rows are matched by their private call ID, so overlapping calls with the
 same public label stay distinct. A completion shows `IDLE` only when no other
-call is running. A pending approval stays `AWAITING APPROVAL` until it is
-resolved. Approval hooks record the Hermes `session_id`, falling back to
+call is running. Up to 64 active calls are kept in the private checkpoint,
+independently of the six public timeline rows, and expire after the same 90 s.
+Exceeding that limit makes the binding unavailable. A pending approval stays
+`AWAITING APPROVAL` until it is resolved. Approval hooks record the Hermes `session_id`, falling back to
 `session_key` only when `session_id` is absent.
 Current work and running rows expire on their own producer clocks at 90 s.
 An expired active state shows `UNKNOWN`. New timely observations can resume
