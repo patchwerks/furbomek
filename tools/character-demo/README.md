@@ -20,6 +20,12 @@ for readability, with an explicit fixture caption. `--full-canvas` preserves the
 native broadcast layout for comparison. Neither changes the production Control.
 No desktop screenshot permission is used: captured PNGs come
 only from the fixture's own viewport after `RenderingServer.frame_post_draw`.
+The window displays the same always-updating [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html)
+that supplies those pixels. The first successful PNG precedes readiness.
+On macOS the demo uses Metal with the mobile renderer and disables window
+restoration for its own process. The compatibility renderer failed during
+texture creation on the test Mac. Other systems retain the compatibility
+renderer.
 
 The six inputs show idle, thinking, speaking, interruption, a rejected attempt to
 revive the cancelled speaking identity, and error. Producer arrival offsets vary
