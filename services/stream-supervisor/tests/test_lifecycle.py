@@ -30,19 +30,23 @@ if TYPE_CHECKING:
     from furbomek_stream_supervisor.processes import ManagedProcess
 
 
+def fixture_paths(tmp_path: Path) -> RuntimePaths:
+    return RuntimePaths.from_environment(
+        tmp_path,
+        {
+            "FURBOMEK_MEDIA_ROOT": str(tmp_path / "media"),
+            "FURBOMEK_KINECT_DIR": str(tmp_path / "kinect"),
+            "FURBOMEK_ACTIVITY_SPOOL": str(tmp_path / "spool/events.jsonl"),
+        },
+    )
+
+
 def test_startup_child_failure_restarts_within_readiness_deadline(tmp_path: Path) -> None:
     kinect = tmp_path / "kinect"
     kinect.mkdir()
     restarted = tmp_path / "restarted.marker"
     observed_ready = tmp_path / "observed-ready.json"
-    paths = RuntimePaths.from_environment(
-        tmp_path,
-        {
-            "FURBOMEK_MEDIA_ROOT": str(tmp_path / "media"),
-            "FURBOMEK_KINECT_DIR": str(kinect),
-            "FURBOMEK_ACTIVITY_SPOOL": str(tmp_path / "spool"),
-        },
-    )
+    paths = fixture_paths(tmp_path)
     stable = command("import time; time.sleep(30)")
     crash_once = command(
         f"""import time
@@ -124,10 +128,7 @@ def test_immediate_obs_exit_never_publishes_ready(tmp_path: Path) -> None:
             starts_after_configure=True,
         ),
     )
-    paths = RuntimePaths.from_environment(
-        tmp_path,
-        {"FURBOMEK_MEDIA_ROOT": str(tmp_path / "media"), "FURBOMEK_KINECT_DIR": str(kinect)},
-    )
+    paths = fixture_paths(tmp_path)
     result = run_session(
         RuntimeSettings(readiness_timeout_s=2),
         paths,
@@ -144,13 +145,7 @@ def test_immediate_obs_exit_never_publishes_ready(tmp_path: Path) -> None:
 
 
 def test_stale_prelaunch_artifacts_do_not_ready(tmp_path: Path) -> None:
-    paths = RuntimePaths.from_environment(
-        tmp_path,
-        {
-            "FURBOMEK_MEDIA_ROOT": str(tmp_path / "media"),
-            "FURBOMEK_KINECT_DIR": str(tmp_path / "kinect"),
-        },
-    )
+    paths = fixture_paths(tmp_path)
     paths.kinect_dir.mkdir()
     fresh_artifacts(paths.kinect_dir)
     stable = command("import time; time.sleep(30)")
@@ -204,10 +199,7 @@ time.sleep(30)"""
         stop_event_seen.append(stop_event.wait(1))
         return False
 
-    paths = RuntimePaths.from_environment(
-        tmp_path,
-        {"FURBOMEK_MEDIA_ROOT": str(tmp_path / "media"), "FURBOMEK_KINECT_DIR": str(kinect)},
-    )
+    paths = fixture_paths(tmp_path)
     result = run_session(
         RuntimeSettings(readiness_timeout_s=2),
         paths,
@@ -243,10 +235,7 @@ def test_false_record_finalizer_fails_health_but_cleans(tmp_path: Path) -> None:
         ),
         WorkerDefinition("obs", stable, "obs.log", starts_after_configure=True),
     )
-    paths = RuntimePaths.from_environment(
-        tmp_path,
-        {"FURBOMEK_MEDIA_ROOT": str(tmp_path / "media"), "FURBOMEK_KINECT_DIR": str(kinect)},
-    )
+    paths = fixture_paths(tmp_path)
 
     def false_finalizer(child: ManagedProcess, env: Mapping[str, str], timeout_s: float) -> bool:
         _ = child, env, timeout_s
@@ -293,10 +282,7 @@ def test_stopping_health_publication_failure_still_cleans_children(
         original_publish(session)
 
     monkeypatch.setattr(Session, "publish", failing_stopping_publish)
-    paths = RuntimePaths.from_environment(
-        tmp_path,
-        {"FURBOMEK_MEDIA_ROOT": str(tmp_path / "media"), "FURBOMEK_KINECT_DIR": str(kinect)},
-    )
+    paths = fixture_paths(tmp_path)
     result = run_session(
         RuntimeSettings(readiness_timeout_s=2),
         paths,
