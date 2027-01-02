@@ -60,6 +60,46 @@ enabled by the media supervisor. Read [CHARACTER.md](CHARACTER.md) for its stric
 input, private-file authorization, cancellation/checkpoint semantics and offline
 qualification limits. It does not establish real Hermes or speech integration.
 
+## One scoped Hermes turn
+
+For [issue 6](https://github.com/patchwerks/furbomek/issues/6), the existing
+broker also accepts `--hermes-session OPAQUE_ID --screen-policy off`. This
+selects the observer path directly. No character rows, renderer credentials,
+new model tools, listener or additional broker are needed. Neither the CLI
+nor the Python entry point allows combining it with `--character-session` or
+window capture. The supervisor leaves this option off.
+
+1. Use one dedicated profile, a new opaque ID (1–64 ASCII letters, digits,
+   underscores, periods or hyphens, starting with a letter or digit) and a
+   fresh owner-only output directory per turn. Create an empty, private
+   regular spool before launching. Use canonical absolute paths, directory
+   mode 0700 and file mode 0600. The spool and its immediate parent must
+   belong to the current UID. Keep its path distinct from output files.
+2. Point that profile's `FURBOMEK_ACTIVITY_SPOOL` at the same file. Start
+   the broker before the producer. The [qualification record](../../docs/operations/hermes-activity-2027-01-02.md)
+   documents the exercised invocation. The profile argument alone cannot
+   prove which process wrote a row. Owner-only local files and a trusted
+   launcher select the writer. Another process with that UID is trusted.
+3. Give the renderer only `activity.json`. Keep the checkpoint, binding,
+   source rows and logs private. Session and call IDs are never public.
+   The public output uses fixed labels for tool categories and outcomes.
+   A snapshot can combine multiple events from one poll.
+
+A fresh matching start admits work. The first matching end retires this
+binding permanently, even if delayed. A clean end shows `IDLE`, cancellation
+`INTERRUPTED` and failure `ERROR`. Missing end evidence never implies success.
+Current work and running rows expire on their own producer clocks at 90 s.
+An expired active state shows `UNKNOWN`. New timely observations can resume
+an unended turn. Heartbeats cannot extend a running claim past its deadline.
+The snapshot TTL is at most five seconds. No timeout releases privacy holds.
+
+Spool loss, malformed complete input, discontinuity or a backwards clock
+can invalidate the binding. Restart with the same flag, source identity,
+private binding marker and complete version 3 checkpoint, or start a fresh
+run in new directories. A failed binding stays unavailable across restart.
+Do not clear its evidence to replay a session. Unbound and character modes
+continue writing version 2 checkpoints in their own output directories.
+
 ## Privacy and observer contract
 
 The standard-library-only plugin is under `plugin/furbomek_stream/`. Install only

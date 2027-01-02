@@ -412,9 +412,16 @@ OpenGolem contributes orchestration vocabulary, not a second authority. Any futu
 
 ### 4.3 Character and HUD event contract
 
-Hermes is the reasoning authority, but it is not exposed directly to renderers. A narrow loopback adapter subscribes to Hermes' run/session lifecycle and emits project events to the character broker. The broker is the sole media/presence state authority; the HUD, avatar, physical-face adapter, and stream director are consumers. Hermes' API bearer key and tool surface never enter a browser source or renderer process. Hermes documents run lifecycle SSE and authenticated API surfaces, but not a stable viseme/emotion protocol, so Furb-o-Mek owns that translation layer ([Hermes programmatic integration](https://hermes-agent.nousresearch.com/docs/developer-guide/programmatic-integration), [Hermes API server](https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server)).
+**Implemented for a single isolated turn.** The [observer and broker](services/hermes-activity/README.md#one-scoped-hermes-turn)
+read a private spool, select one Hermes session and publish a reduced
+`agent.activity` snapshot. Godot receives only the public projection. Its
+sequence identifies a publication. The session, tool-call identities and
+cursor remain private. [Windowed evidence](docs/operations/hermes-activity-2027-01-02.md)
+covers local completion, interruption and provider failure with no model tools.
 
-Every event carries at least:
+**Target architecture.** Hermes is the reasoning authority, but it is not exposed directly to renderers. A proposed loopback adapter subscribes to Hermes' run/session lifecycle and emits project events to the character broker. The broker is the sole media/presence state authority; the HUD, avatar, physical-face adapter, and stream director are consumers. Hermes' API bearer key and tool surface never enter a browser source or renderer process. Hermes documents run lifecycle SSE and authenticated API surfaces, but not a stable viseme/emotion protocol, so Furb-o-Mek owns that translation layer ([Hermes programmatic integration](https://hermes-agent.nousresearch.com/docs/developer-guide/programmatic-integration), [Hermes API server](https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server)).
+
+The proposed wider contract carries at least the following fields.
 
 ```json
 {
@@ -1090,6 +1097,13 @@ Acceptance:
 
 ### 9.1 Tonight: Hermes + avatar + OBS vertical slice
 
+**2027-01-02.** [Issue 6](https://github.com/patchwerks/furbomek/issues/6)
+adds an opt-in binding for one observed Hermes turn. The
+[private run](docs/operations/hermes-activity-2027-01-02.md) used the existing
+broker and actual Godot activity panel. The managed supervisor still launches
+its original mode. Multi-turn routing, audio, OBS and deployment require
+separate verification.
+
 **Existing-work completion, 2026-10-20:** the relevant drafts under
 `services/hermes-activity/`, `services/stream-supervisor/`, `tools/kinect2/stream.sh`
 and Godot were retained and integrated, not discarded or recreated. The missing
@@ -1309,6 +1323,8 @@ documentation-head checks and independent review remain pending; these results
 do not authorize merge or deployment.
 
 ## Changelog
+
+- 2027-01-02 · [#6](https://github.com/patchwerks/furbomek/issues/6) · Separated the observed single-turn projection from the proposed character bus.
 
 - 2026-12-31 · [#62](https://github.com/patchwerks/furbomek/issues/62) · Aligned the physical sheets, controller paths, speaker dimensions and [movement evidence](.schematics/movements/README.md) with the dated builds.
 

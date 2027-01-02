@@ -7,6 +7,11 @@ does not connect a real Hermes lifecycle or jabberWERK speech, implement a PCM
 clock, start media, or grant robot/OBS/tool authority. Those integrations retain
 their own issue dependencies and acceptance gates in [PLAN](../../PLAN.md).
 
+For one actual Hermes turn use the separate
+[scoped observer mode](README.md#one-scoped-hermes-turn) of the same broker.
+Its hook events, binding and terminal outcomes are distinct from this
+character fixture input. The flags are mutually exclusive.
+
 ## One broker, explicit local authority
 
 The existing broker accepts `--character-session OPAQUE_ID` in addition to its
@@ -169,8 +174,7 @@ consumer state-application time in microseconds. That measurement excludes poll
 wait, rendering, display scanout and OBS; **it is not event-to-visible latency**.
 The fixture does not launch the viewer's camera scene or any media service.
 
-This foundation alone does not close #2. Visible-state timing below one second,
-the full non-live media gate and independent acceptance remain necessary. It
-does not satisfy #6 real Hermes lifecycle, #7 shared PCM/OBS speech, or #8 private
-soak. No live producer, physical audibility, hardware, deployment or public
-broadcast qualification is implied.
+The [foundation](https://github.com/patchwerks/furbomek/pull/21) and the
+[isolated Hermes run](../../docs/operations/hermes-activity-2027-01-02.md)
+have separate evidence. Neither establishes shared PCM/OBS speech (#7),
+private soak (#8), hardware readiness or public broadcast qualification.
