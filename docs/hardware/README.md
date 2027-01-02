@@ -12,6 +12,10 @@ evidence is from November 23. No capture, USB access or RF operation follows
 from this record. Quarantine handheld EEPROM captures from the serial
 bootloader. Never use them as a backup.
 
+[Stage 3 inspection record](head-measurements.md) · [Structured findings](head-measurements.json).
+The head pair is traced only as far as the external connection. No measured
+load or usable mounting envelope has been established.
+
 ## Hardware and firmware records, version 2
 
 The v1 October fields moved to dated historical entries. Read the new
@@ -129,5 +133,7 @@ fault handling are host-tested and cross-compiled; physical actuation and
 watchdog-reset behavior still need separate acceptance.
 
 ## Changelog
+
+- 2027-01-02 · [#63](https://github.com/patchwerks/furbomek/issues/63) · Added the open head inspection and measurement record.
 
 - 2026-12-31 · [#61](https://github.com/patchwerks/furbomek/issues/61) · Documented version 2, controller verification and EEPROM recovery limits.
